@@ -1212,6 +1212,21 @@ video.gallery__media { width: 100%; aspect-ratio: 16 / 9; }
   .faq__item[open]::details-content { block-size: auto; }
 }
 
+/* AI & workflow */
+.workflow__lede {
+  margin: clamp(1.25rem, 1rem + 1vw, 2rem) 0 0;
+  max-width: 30em;
+  font-weight: 500;
+  font-size: clamp(1.125rem, 0.95rem + 0.5vw, 1.3125rem);
+  line-height: 1.45;
+}
+.workflow__list {
+  margin-top: 1.75rem;
+  max-width: var(--measure);
+  font-size: var(--text-body);
+  columns: 1;
+}
+
 .approach .testimonial {
   margin-top: clamp(4rem, 3rem + 4vw, 7rem);
 }
