@@ -1,6 +1,6 @@
 # robhelsby.com
 
-Personal site for Rob Helsby, Strategy & Experience Director, trading as Beyond the Studio Ltd.
+Personal site for Rob Helsby, Independent Design Director, trading as Beyond the Studio Ltd.
 
 A single, hand-built page: plain HTML, CSS and JavaScript with no framework and no build step. Edit a file, push it, and Netlify deploys it.
 
