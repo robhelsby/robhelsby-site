@@ -90,9 +90,9 @@ ffmpeg -i input.mp4 -c:v copy -an -movflags +faststart client-NN.mp4
 - **Speed:** in `script.js`, `FRAME_MS` (0.5 seconds per face).
 
 ### Portrait and testimonial photo
-- **Portrait:** `assets/images/about/portrait.webp`, 600×600.
+- **Portrait:** `assets/images/about/portrait.webp`, 600×600. After replacing it, bump the `?v=` number on its `src` in `index.html`.
 - **Testimonial:** `assets/images/testimonials/<name>.webp`, 240×240.
-- **Preparing the files:** export them clean, in colour or black and white. The greyscale and live dither texture are added in code (the `--dither-*` settings in `styles.css` control the tones, texture strength, brightness and how much the static moves).
+- **Preparing the files:** export them square and clean, in colour or black and white. The black and white is applied in code.
 
 ### Services, prices and FAQs
 - **Services:** the "What to hire me for" section (`#services`). Each service starts with the problem it solves, quoted above its name. Prices appear only in the FAQ answer "What is your pricing?". Each service ends with a "Typically…" line on length instead. Service names also appear in the meta description and the FAQs "We're not sure which service we need" and "Do you offer ongoing support or retainers?".
@@ -128,7 +128,7 @@ Please keep these habits; they're why the page is fast.
 ## Accessibility
 
 - **Text alternatives:** every case study image needs meaningful `alt` text. Decorative images (hero slides, headshot frames) use `alt=""` on purpose.
-- **Reduced motion:** all motion respects the reduced-motion setting. The slideshow, ticker, zoom, photo static and marker loops either stop or stay still.
+- **Reduced motion:** all motion respects the reduced-motion setting. The slideshow, ticker, zoom and marker loops either stop or stay still.
 - **Pause control:** the button at the bottom right of the hero pauses the slideshow and ticker.
 
 ---
