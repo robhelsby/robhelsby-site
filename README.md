@@ -106,7 +106,7 @@ Add `data-reveal` to anything that should animate in as it scrolls into view: `l
 - **Calendly:** the link is in the contact section. `href` is the plain link (the fallback). `data-calendly` is the pop-up version with the site's colours.
 
 ### Colours and type
-- **Tokens:** at the top of `styles.css` under `:root`: `--ink` (black), `--paper` (off-white) and `--pink` (accent).
+- **Tokens:** at the top of `styles.css` under `:root`: `--ink` (black), `--paper` (off-white), `--pink` (accent) and `--glass` (the nav bar).
 - **Weights:** PolySans Slim Wide for text and big titles, Relax Wide (`font-weight: 500`) for headings and lead lines.
 
 ---

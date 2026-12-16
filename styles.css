@@ -37,6 +37,11 @@
   --pink: #f1c8cf;
   --pink-hover: #f8dfe3;
   --paper-muted: rgb(244 242 237 / 0.9);
+  /* Glass: a dark tint over a heavy blur, so it takes on the colour behind it.
+     The slight dimming keeps the text readable over the off-white sections */
+  --glass: linear-gradient(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03)), rgb(13 16 14 / 0.64);
+  --glass-blur: blur(36px) saturate(2) brightness(0.78);
+  --glass-edge: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.1);
   --ring: var(--pink);            /* focus outline; ink on light sections */
 
   --font: "PolySans Wide", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -240,7 +245,6 @@ a { color: inherit; }
   width: max-content;
   animation: ticker var(--ticker-duration, 40s) linear infinite;
 }
-.ticker:hover .ticker__track,
 .ticker.is-paused .ticker__track { animation-play-state: paused; }
 
 .ticker__list {
@@ -351,28 +355,32 @@ a { color: inherit; }
 .tape {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
   margin-top: 2rem;
-  padding: 0.25rem;
-  border-radius: 1px;
-  background: var(--pink);
-  color: var(--ink);
+  height: 2.75rem;
+  border-radius: 2px;
+  background: linear-gradient(rgb(241 200 207 / 0.17), rgb(241 200 207 / 0.1));   /* pink-tinted glass */
+  box-shadow: inset 0 0 0 1px rgb(241 200 207 / 0.14), inset 0 1px 0 rgb(241 200 207 / 0.14);
+  color: var(--pink);
   cursor: pointer;
+  transition: background-color 0.4s ease;
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;
           user-select: none;
+}
+@media (hover: hover) {
+  .tape:hover { background-color: rgb(241 200 207 / 0.07); }
 }
 .tape__window {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 0.5rem, #000 calc(100% - 1.5rem), transparent 100%);
-          mask-image: linear-gradient(to right, transparent 0, #000 0.5rem, #000 calc(100% - 1.5rem), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 1rem, #000 calc(100% - 3rem), transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 1rem, #000 calc(100% - 3rem), transparent 100%);
 }
 .tape__track {
   display: flex;
   width: max-content;
-  padding-left: 0.5rem;
+  padding-left: 1rem;
 }
 .tape__group { display: flex; flex: 0 0 auto; }
 .tape__group span {
@@ -385,10 +393,6 @@ a { color: inherit; }
 }
 /* Holds still for a moment so the first result can be read, then rolls */
 .case.is-live .tape__track { animation: tape var(--tape-time, 20s) linear 1.8s infinite; }
-.tape.is-paused .tape__track { animation-play-state: paused; }
-@media (hover: hover) {
-  .tape:hover .tape__track { animation-play-state: paused; }
-}
 @keyframes tape {
   to { transform: translateX(calc(var(--tape-shift) * -1)); }
 }
@@ -397,22 +401,24 @@ a { color: inherit; }
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 100%;
   padding: 0;
   border: 0;
-  border-radius: 2px;
-  background: rgb(244 242 237 / 0.8);
+  background: none;
   color: inherit;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
 }
-.tape:hover .tape__btn { background: var(--paper); }
+.tape:hover .tape__btn,
+.tape.is-paused .tape__btn,
+.tape__btn:focus-visible { opacity: 1; }
 .tape__btn:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: -3px;
+  outline: 2px solid var(--ring);
+  outline-offset: -4px;
 }
-.tape__btn svg { width: 0.9375rem; height: 0.9375rem; }
+.tape__btn svg { width: 0.75rem; height: 0.75rem; fill: currentColor; }
 .tape__play,
 .tape.is-paused .tape__pause { display: none; }
 .tape.is-paused .tape__play { display: block; }
@@ -536,7 +542,7 @@ a { color: inherit; }
   .work.is-enhanced .tape,
   .work.is-enhanced .case.is-active .tape {
     transform: none;
-    transition: opacity 0s linear 0.2s, visibility 0s linear 0.2s;
+    transition: opacity 0s linear 0.2s, visibility 0s linear 0.2s, background-color 0.4s ease;
   }
   .work.is-enhanced .tape__window {
     opacity: 0;
@@ -1360,12 +1366,11 @@ a { color: inherit; }
   .site-nav__bar {
     position: relative;
     overflow: hidden;
-    border: 1px solid rgb(244 242 237 / 0.35);
     border-radius: 2px;
-    background: rgb(13 16 14 / 0.85);
-    -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
-    box-shadow: 0 10px 30px rgb(0 0 0 / 0.3);
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+            backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-edge), 0 10px 30px rgb(0 0 0 / 0.18);
   }
 
   .site-nav__list {
@@ -1458,10 +1463,11 @@ a { color: inherit; }
 
   .site-nav__bar {
     padding: 0 1.5rem;
-    border-radius: 1px;
-    background: rgb(13 16 14 / 0.75);
-    -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
+    border-radius: 2px;
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+            backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-edge);
   }
 
   .site-nav__current { display: none; }

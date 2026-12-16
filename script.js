@@ -103,10 +103,44 @@
      --------------------------------------------------------- */
   const TICKER_SPEED = 45; // pixels per second
 
+  // Tickers slow to a stop and ease back up to speed, rather than halting dead.
+  // Hovering stops them; hold(true) keeps them stopped until hold(false)
+  function glider(root, moving) {
+    const EASE_MS = 600;
+    let held = false;
+    let hovered = false;
+    let frame;
+    const animation = () => moving.getAnimations?.()[0];
+
+    function settle(instant) {
+      const anim = animation();
+      if (!anim) return;
+      window.cancelAnimationFrame(frame);
+      const from = anim.playbackRate;
+      const to = held || hovered ? 0 : 1;
+      if (instant || from === to) { anim.playbackRate = to; return; }
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / EASE_MS);
+        anim.playbackRate = from + (to - from) * (1 - (1 - t) ** 3);
+        if (t < 1) frame = window.requestAnimationFrame(step);
+      };
+      frame = window.requestAnimationFrame(step);
+    }
+
+    root.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") { hovered = true; settle(); }
+    });
+    root.addEventListener("pointerleave", () => { hovered = false; settle(); });
+    moving.addEventListener("animationstart", () => settle(true));
+    return { hold(on) { held = on; settle(); } };
+  }
+
   const ticker = document.querySelector("[data-ticker]");
   const track = ticker?.querySelector(".ticker__track");
   const list = track?.querySelector(".ticker__list");
   const originals = list ? [...list.children] : [];
+  if (track) glider(ticker, track);
 
   // Paused when the hero is off screen or the pause button is on
   function syncTicker() {
@@ -402,8 +436,8 @@
     tape.innerHTML = `
       <div class="tape__window" aria-hidden="true"><div class="tape__track"></div></div>
       <button class="tape__btn" type="button" aria-label="Pause results">
-        <svg class="tape__pause" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M6.25 5.250v5.500M9.750 5.250v5.500" stroke="#f4f2ed" stroke-width="1.750" stroke-linecap="round"/></svg>
-        <svg class="tape__play" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M6.500 4.900v6.200L11.300 8z" fill="#f4f2ed"/></svg>
+        <svg class="tape__pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.5" height="9" rx="0.5"/><rect x="7.5" y="1.5" width="2.5" height="9" rx="0.5"/></svg>
+        <svg class="tape__play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.500v9l7.500-4.500z"/></svg>
       </button>`;
     const tapeTrack = tape.querySelector(".tape__track");
     const button = tape.querySelector(".tape__btn");
@@ -434,9 +468,11 @@
     document.fonts?.ready.then(fill);
     window.addEventListener("resize", fill);
 
+    const glide = glider(tape, tapeTrack);
     tape.addEventListener("click", () => {
       if (reduceMotion.matches) return;
       const paused = tape.classList.toggle("is-paused");
+      glide.hold(paused);
       button.setAttribute("aria-label", paused ? "Play results" : "Pause results");
     });
   });
