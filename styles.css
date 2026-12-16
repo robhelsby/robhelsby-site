@@ -1883,8 +1883,8 @@ a { color: inherit; }
   .site-nav {
     left: 50%;
     bottom: calc(clamp(1rem, 6vw, 2.5rem) + env(safe-area-inset-bottom, 0px));
-    width: calc(100% - var(--pad) * 2);
-    max-width: 24rem;         /* caps the bar on tablets */
+    width: max-content;       /* only as wide as its links, spaced as on desktop */
+    max-width: calc(100% - var(--pad) * 2);
     transform: translateX(-50%);
   }
 
@@ -1899,16 +1899,16 @@ a { color: inherit; }
   }
 
   .site-nav__list {
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    padding: 0 clamp(0.5rem, 2.4vw, 1.25rem);
+    padding: 0 0.5rem;
   }
 
   .site-nav__link {
     display: flex;
     align-items: center;
     min-height: 2.75rem;        /* 44px */
-    padding: 0 0.5rem;
+    padding: 0 clamp(0.625rem, 3.7vw, 1rem);   /* all of it is tappable */
     font-size: clamp(0.8125rem, 0.7rem + 0.6vw, 1rem);
   }
 
