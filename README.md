@@ -167,7 +167,6 @@ Please keep these habits; they're why the page is fast.
 
 ## Still to do
 
-- [ ] Confirm the privacy notice: how long enquiries are kept (it says two years).
 - [ ] Test on iPhone Safari, an Android phone, an iPad and desktop Safari, including the three case study videos.
 - [ ] Refresh the link preview with LinkedIn's Post Inspector.
 
