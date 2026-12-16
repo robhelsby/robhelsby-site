@@ -165,12 +165,10 @@ Please keep these habits; they're why the page is fast.
 
 ---
 
-## Before launch
+## Still to do
 
 - [ ] Confirm the privacy notice: how long enquiries are kept (it says two years).
 - [ ] Test on iPhone Safari, an Android phone, an iPad and desktop Safari, including the three case study videos.
-- [ ] Test copying the email address, Calendly booking, and the portfolio and CV downloads.
-- [ ] Merge `redesign-2026` into `main`.
 - [ ] Refresh the link preview with LinkedIn's Post Inspector.
 
 Analytics is parked. If it's added later, update the privacy notice first.
