@@ -60,23 +60,31 @@ Search for `Available for collaborations`. It sits under the hero button.
 - **Optical size:** `style="--s: 0.83"` shrinks a heavy logo and `1.15` enlarges a light one. Leave it off for 1.
 - **Speed:** in `script.js`, `TICKER_SPEED` (pixels per second).
 
-### Case studies
-Each case study is an `<article class="case">`. To change its media:
+### Case studies (Selected Experience)
+Each case is an `<article class="case">` with the text first, then its images.
 
-1. Export the image at **1600×900** and at **960×540**, as WebP, roughly 100–200KB and 30–90KB respectively. Name them `client-NN.webp` and `client-NN-960.webp` (e.g. `army-06.webp` and `army-06-960.webp`) and add them to that client's folder in `assets/images/work/`.
-2. Copy an existing `<figure class="carousel__slide">` line and update the file names and the `alt` text, which should describe what the image shows.
-   - **First slide in a carousel:** use `src` / `srcset`.
-   - **Every other slide:** use `data-src` / `data-srcset`, so it loads only when needed.
+- **How it works:** on desktop the text locks on the left while the images scroll. When the next image passes half way up the window, the text switches over. The trigger points are `SWITCH_AT`, `FADE_FROM` and `FADE_TO` in `script.js`. On phones and tablets it's a simple stack.
+- **Results ticker tape:** built from the `<ul aria-label="Results">` list in each case. Edit the list and the ticker follows. Speed is `TAPE_SPEED` in `script.js`.
+- **Adding or removing a case:** also change `repeat(7, auto)` in the WORK section of `styles.css` to the new number.
+- **Logos:** `assets/images/logos/case-<name>.png`, trimmed with no padding. `--w` on the image sets its width.
+- **Placeholders:** swap any `carousel__slide--placeholder` figure for a normal one:
 
-The dots under each carousel are generated automatically from the number of slides.
+```
+<figure class="carousel__slide"><img data-src="/assets/images/work/lexus/lexus-02.webp" data-srcset="/assets/images/work/lexus/lexus-02-960.webp 960w, /assets/images/work/lexus/lexus-02.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="Describe the image" width="1600" height="900" decoding="async"></figure>
+```
 
-**Video slides:** MP4 (H.264), 1280×720 or 1600×900, 5–30 second loops, no audio, ideally under 4MB, plus a 1600×900 poster image named `client-NN-poster.webp`. Videos play muted, only while their slide is showing. To strip audio and make a video start faster:
+The first slide uses `src` and `srcset` plus `loading="lazy"`; the rest use `data-src` and `data-srcset` so they load only when needed. The dots are generated automatically.
+
+**Images:** 1600x900 plus a 960x540 version, WebP, roughly 100-200KB and 30-90KB.
+
+**Video slides:** MP4 (H.264), 1280x720 or 1600x900, 5-30 second loops, no audio, ideally under 4MB, plus a 1600x900 poster named `client-NN-poster.webp`. To strip audio and make a video start faster:
 
 ```
 ffmpeg -i input.mp4 -c:v copy -an -movflags +faststart client-NN.mp4
 ```
 
-**Case study logos** reuse the white ticker logos; the code recolours them to dark green, so there's no need for separate files.
+### Portfolio download
+The "Download my portfolio" link expects `assets/rob-helsby-portfolio.pdf`. **Not added yet.**
 
 ### Headshot medley (hover on the portrait)
 - **Files:** `assets/images/about/headshots/headshot-01.webp` to `headshot-24.webp`, 480×480.

@@ -325,128 +325,125 @@
   });
 
   /* ---------------------------------------------------------
-     4. Media carousels - tap, drag or use the pips
+     4. Work - locked text, scrolling images
      --------------------------------------------------------- */
-  /* ---------------------------------------------------------
-     Case study gallery - full-screen view of carousel media
-     --------------------------------------------------------- */
-  const gallery = (() => {
-    const ICONS = {
-      close: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>',
-      prev: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>',
-      next: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>',
-    };
-    let dialog, stage, counter;
-    let slides = [];
-    let index = 0;
-    let label = "";
-    let onClose = null;
-    let swipeX = null;
-    let swiped = false;
-    let openedAt = 0;
+  const work = document.querySelector(".work");
 
-    function build() {
-      dialog = document.createElement("dialog");
-      dialog.className = "gallery";
-      dialog.innerHTML = `
-        <div class="gallery__stage"></div>
-        <p class="gallery__count" aria-live="polite"></p>
-        <button class="gallery__btn gallery__close" type="button" aria-label="Close">${ICONS.close}</button>
-        <button class="gallery__btn gallery__prev" type="button" aria-label="Previous">${ICONS.prev}</button>
-        <button class="gallery__btn gallery__next" type="button" aria-label="Next">${ICONS.next}</button>`;
-      document.body.appendChild(dialog);
-      stage = dialog.querySelector(".gallery__stage");
-      counter = dialog.querySelector(".gallery__count");
+  if (work) {
+    const SWITCH_AT = 0.5;    // the next case takes over when its image passes half way up the window
+    const FADE_FROM = 0.44;   // the text fades in as the first image rises between these two points
+    const FADE_TO = 0.3;
 
-      dialog.querySelector(".gallery__close").addEventListener("click", () => dialog.close());
-      dialog.querySelector(".gallery__prev").addEventListener("click", () => show(index - 1));
-      dialog.querySelector(".gallery__next").addEventListener("click", () => show(index + 1));
+    const grid = work.querySelector(".work__grid");
+    const cases = [...work.querySelectorAll(".case")].map((el) => ({
+      el,
+      text: el.querySelector(".case__text"),
+      media: el.querySelector(".case__media"),
+    }));
 
-      dialog.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight") { e.preventDefault(); show(index + 1); }
-        if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); }
-      });
+    const updateWork = () => {
+      const vh = window.innerHeight;
 
-      // Clicking the dark area around the media closes it (but not straight after a swipe)
-      dialog.addEventListener("click", (e) => {
-        if (swiped) { swiped = false; return; }
-        if (performance.now() - openedAt < 400) return; // the tap that opened it
-        if (e.target === dialog || e.target === stage) dialog.close();
-      });
+      if (desktop.matches) {
+        const tops = cases.map((c) => c.media.getBoundingClientRect().top / vh);
+        const panel = Math.min(1, Math.max(0, (FADE_FROM - tops[0]) / (FADE_FROM - FADE_TO)));
+        grid.style.setProperty("--panel", panel.toFixed(3));
 
-      // Swipe left / right on touch
-      stage.addEventListener("pointerdown", (e) => {
-        if (e.pointerType !== "mouse") swipeX = { x: e.clientX, y: e.clientY };
-      });
-      stage.addEventListener("pointerup", (e) => {
-        if (!swipeX) return;
-        const dx = e.clientX - swipeX.x;
-        const dy = e.clientY - swipeX.y;
-        swipeX = null;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-          swiped = true;
-          show(index + (dx < 0 ? 1 : -1));
-        }
-      });
-      stage.addEventListener("pointercancel", () => { swipeX = null; });
-
-      dialog.addEventListener("close", () => {
-        stage.replaceChildren();
-        docEl.classList.remove("gallery-open");
-        onClose?.(index);
-      });
-    }
-
-    function media(s) {
-      let el;
-      if (s.type === "video") {
-        el = document.createElement("video");
-        el.src = s.src;
-        if (s.poster) el.poster = s.poster;
-        el.muted = true;
-        el.loop = true;
-        el.playsInline = true;
-        el.setAttribute("aria-label", s.alt);
-        if (reduceMotion.matches) el.controls = true;
-        else el.autoplay = true;
+        let active = 0;
+        tops.forEach((t, i) => { if (t <= SWITCH_AT) active = i; });
+        const onScreen = panel > 0 && work.getBoundingClientRect().bottom > 0;
+        cases.forEach((c, i) => {
+          c.el.classList.toggle("is-active", i === active);
+          c.el.classList.toggle("is-prev", i < active);
+          c.el.classList.toggle("is-live", i === active && onScreen);
+        });
       } else {
-        el = new Image();
-        el.src = s.src;
-        el.alt = s.alt;
-        el.decoding = "async";
+        // Stacked: each case's text rises in once, as it scrolls into view
+        cases.forEach((c) => {
+          const r = c.text.getBoundingClientRect();
+          if (r.top < vh * 0.88) c.el.classList.add("is-active");
+          c.el.classList.remove("is-prev");
+          c.el.classList.toggle("is-live", r.top < vh && r.bottom > 0);
+        });
       }
-      el.className = "gallery__media";
-      el.draggable = false;
-      return el;
-    }
+    };
 
-    function show(i) {
-      index = (i + slides.length) % slides.length;
-      const el = media(slides[index]);
-      stage.replaceChildren(el);
-      if (el.tagName === "VIDEO" && el.autoplay) el.play().catch(() => {});
-      counter.textContent = `${label} – ${index + 1} / ${slides.length}`;
-      // Fetch the neighbours so moving on is instant
-      [index + 1, index - 1].forEach((n) => {
-        const s = slides[(n + slides.length) % slides.length];
-        if (s.type === "image") new Image().src = s.src;
+    let workTicking = false;
+    const queueWork = () => {
+      if (workTicking) return;
+      workTicking = true;
+      window.requestAnimationFrame(() => {
+        workTicking = false;
+        updateWork();
       });
-    }
+    };
 
-    function open(items, start, name, done) {
-      if (!dialog) build();
-      slides = items;
-      label = name;
-      onClose = done;
-      docEl.classList.add("gallery-open");
-      openedAt = performance.now();
-      dialog.showModal();
-      show(start);
-    }
+    work.classList.add("is-enhanced");
+    updateWork();
+    window.addEventListener("scroll", queueWork, { passive: true });
+    window.addEventListener("resize", queueWork);
+    window.addEventListener("load", queueWork, { once: true });
+    desktop.addEventListener("change", () => {
+      cases.forEach((c) => c.el.classList.remove("is-active", "is-prev", "is-live"));
+      updateWork();
+    });
+  }
 
-    return { open };
-  })();
+  /* ---------------------------------------------------------
+     Results ticker tape - built from each case's results list.
+     Hover holds it; a tap or click pauses it until tapped again
+     --------------------------------------------------------- */
+  const TAPE_SPEED = 38; // pixels per second
 
+  document.querySelectorAll("[data-tape]").forEach((tape) => {
+    const results = [...tape.parentElement.querySelectorAll("li")].map((li) => li.textContent);
+    if (!results.length) { tape.remove(); return; }
+
+    tape.innerHTML = `
+      <div class="tape__window" aria-hidden="true"><div class="tape__track"></div></div>
+      <button class="tape__btn" type="button" aria-label="Pause results">
+        <svg class="tape__pause" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M6.25 5.250v5.500M9.750 5.250v5.500" stroke="#f4f2ed" stroke-width="1.750" stroke-linecap="round"/></svg>
+        <svg class="tape__play" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M6.500 4.900v6.200L11.300 8z" fill="#f4f2ed"/></svg>
+      </button>`;
+    const tapeTrack = tape.querySelector(".tape__track");
+    const button = tape.querySelector(".tape__btn");
+
+    const addGroup = () => {
+      const group = document.createElement("div");
+      group.className = "tape__group";
+      results.forEach((text) => {
+        const item = document.createElement("span");
+        item.textContent = text;
+        group.appendChild(item);
+      });
+      tapeTrack.appendChild(group);
+      return group;
+    };
+    const first = addGroup();
+
+    // Enough copies to fill the bar however short the results are
+    const fill = () => {
+      const width = first.offsetWidth;
+      if (!width) return;
+      const copies = Math.ceil(tape.clientWidth / width) + 1;
+      while (tapeTrack.children.length < copies) addGroup();
+      tape.style.setProperty("--tape-shift", `${width}px`);
+      tape.style.setProperty("--tape-time", `${width / TAPE_SPEED}s`);
+    };
+    fill();
+    document.fonts?.ready.then(fill);
+    window.addEventListener("resize", fill);
+
+    tape.addEventListener("click", () => {
+      if (reduceMotion.matches) return;
+      const paused = tape.classList.toggle("is-paused");
+      button.setAttribute("aria-label", paused ? "Play results" : "Pause results");
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Media carousels - drag, tap or use the pips
+     --------------------------------------------------------- */
   function initCarousel(root) {
     const viewport = root.querySelector(".carousel__viewport");
     const track = root.querySelector(".carousel__track");
@@ -483,7 +480,7 @@
       root.classList.add("is-single");
     } else {
       viewport.tabIndex = 0;
-      viewport.setAttribute("aria-label", `${label} media. Use the arrow keys to browse, or Enter to enlarge.`);
+      viewport.setAttribute("aria-label", `${label} media. Use the arrow keys to browse.`);
     }
 
     // Only the visible slide's video plays, and only while on screen
@@ -525,22 +522,7 @@
       syncVideos();
     }
 
-    // Open the full-screen gallery at the current slide
-    function enlarge() {
-      const list = items.map((item) => {
-        const m = item.querySelector("img, video");
-        return {
-          type: m.tagName === "VIDEO" ? "video" : "image",
-          src: m.dataset.src || m.getAttribute("src"),          // the full 1600px file
-          poster: m.dataset.poster || m.getAttribute("poster"),
-          alt: m.getAttribute("alt") || m.getAttribute("aria-label") || "",
-        };
-      });
-      items.forEach((item) => item.querySelector("video")?.pause());
-      gallery.open(list, index, label, (last) => goTo(last, last !== index));
-    }
-
-    // Pointer handling: a tap opens the gallery, a horizontal drag swipes
+    // Pointer handling: drag sideways to move through the slides
     let pointerId = null;
     let startX = 0;
     let startY = 0;
@@ -600,11 +582,11 @@
       axis = null;
     }
 
-    // A tap or click (not the end of a drag) opens the gallery
+    // A tap or click (not the end of a drag) moves on to the next slide
     let dragged = false;
     viewport.addEventListener("click", () => {
       if (dragged) { dragged = false; return; }
-      enlarge();
+      if (count > 1) goTo(index + 1);
     });
 
     viewport.addEventListener("pointerup", (e) => release(e, false));
@@ -613,7 +595,6 @@
     viewport.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") { e.preventDefault(); goTo(index + 1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); goTo(index - 1); }
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); enlarge(); }
     });
 
     if ("IntersectionObserver" in window) {
@@ -628,7 +609,7 @@
       const cursor = document.createElement("span");
       cursor.className = "carousel__cursor";
       cursor.setAttribute("aria-hidden", "true");
-      cursor.textContent = "View";
+      cursor.textContent = "Drag";
       viewport.appendChild(cursor);
       root.classList.add("has-cursor");
 
