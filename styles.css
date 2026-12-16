@@ -212,12 +212,29 @@ a { color: inherit; }
   .hero__meta { margin-top: 1.25rem; }
 }
 
+/* Tall phones (Pro Max and similar): a little higher, so the logos stay clear of the nav */
+@media (max-width: 47.99em) and (min-height: 48.01em) and (max-height: 56em) {
+  .hero__body { padding-block: 14svh 2.5rem; }
+  .hero__intro { margin-top: 5.25svh; }
+  .hero__meta { margin-top: 5svh; }
+}
+
 /* Phones with the browser bars showing: closer together, so the logos stay clear of the nav */
 @media (max-width: 47.99em) and (max-height: 48em) {
   .hero__body { padding-block: 9svh 2.5rem; }
   .hero__intro { margin-top: 3.5svh; }
   .hero__actions { margin-top: 3.2svh; }
   .hero__meta { margin-top: 3.2svh; }
+}
+
+/* The smallest phones (iPhone SE): smaller type and logos, so it all still fits */
+@media (orientation: portrait) and (max-width: 47.99em) and (max-height: 39.5em) {
+  .hero { --logo-h: 3.5rem; }
+  .hero__body { padding-block: 5.5svh 2.375rem; }
+  .hero__title { font-size: min(8.4vw, 2.25rem); }
+  .hero__intro { margin-top: 2.6svh; font-size: 1.0625rem; }
+  .hero__actions { margin-top: 2.4svh; }
+  .hero__meta { margin-top: 2.2svh; font-size: 0.8125rem; line-height: 1.4; }
 }
 
 /* Phones on their side: smaller, so the button sits clear of the nav */
