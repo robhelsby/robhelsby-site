@@ -53,7 +53,7 @@
   --text-small: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);  /* 15 to 16px */                                /* max width of the content column */
 
   --logo-h: clamp(3rem, 2.85rem + 0.8vw, 3.5rem);   /* height of each logo canvas */
-  --ticker-gap: clamp(1rem, -0.2rem + 5.75vw, 4.5rem);   /* canvases carry their own padding */
+  --ticker-gap: clamp(0.2rem, -0.5rem + 2.85vw, 1.75rem);   /* on top of the padding inside each canvas */
   --ticker-fade: clamp(2.5rem, 1.25rem + 5.5vw, 6.75rem);
 
   --bar-space: 6rem;              /* room left for the mobile nav bar */
@@ -679,6 +679,13 @@ a { color: inherit; }
   transform: translateY(1rem);
   transition: transform 0.2s cubic-bezier(0.6, 0, 0.85, 1), opacity 0.16s linear;
 }
+/* The first image arrives together with the text */
+.work.is-enhanced .case:first-of-type .case__media {
+  opacity: 0;
+  transition: opacity 0.6s linear 0.14s;
+}
+.work.is-enhanced .case:first-of-type.is-active .case__media { opacity: 1; }
+
 /* Cases already passed leave upwards, so scrolling back brings them in from above */
 .work.is-enhanced .case.is-prev .case__name span { transform: translateY(-105%); }
 .work.is-enhanced .case.is-prev :is(.case__body, .case__meta) { transform: translateY(-1rem); }
@@ -740,6 +747,7 @@ a { color: inherit; }
     letter-spacing: 0.01em;
     text-decoration: none;
     pointer-events: auto;
+    opacity: var(--brand, 0);     /* waits for the hero logos to scroll clear */
   }
   .work__brand:focus-visible {
     outline: 2px solid var(--ring);
@@ -792,7 +800,7 @@ a { color: inherit; }
     transition: opacity 0.45s linear 0.3s, transform 0.8s var(--ease-out) 0.3s;
   }
 
-  .work.is-enhanced .case__media {
+  .work.is-enhanced .case .case__media {
     grid-column: 2;
     margin-bottom: 3rem;
     pointer-events: auto;
@@ -800,7 +808,14 @@ a { color: inherit; }
     transition: opacity 0.25s linear;
   }
   .work.is-enhanced .case.is-active .case__media { opacity: 1; }
-  .work.is-enhanced .case:first-of-type .case__media { margin-top: calc(20svh + var(--line)); }
+  .work.is-enhanced .case:first-of-type .case__media {
+    margin-top: calc(20svh + var(--line));
+    opacity: 0.25;
+    transition: opacity 0.25s linear;
+  }
+  .work.is-enhanced .case:first-of-type.is-active .case__media { opacity: 1; }
+  /* Same scroll-linked fade as the text */
+  .work.is-enhanced .case:first-of-type .case__media > * { opacity: var(--panel, 0); }
   /* The last image can reach the line before everything moves on */
   .work.is-enhanced .case:last-of-type .case__media {
     margin-bottom: max(6rem, 100svh - var(--line) - var(--img-h));

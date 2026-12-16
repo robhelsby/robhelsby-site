@@ -331,8 +331,8 @@
 
   if (work) {
     const SWITCH_AT = 0.5;    // the next case takes over when its image passes half way up the window
-    const FADE_FROM = 0.44;   // the text fades in as the first image rises between these two points
-    const FADE_TO = 0.3;
+    const FADE_FROM = 0.56;   // the text and the first image fade in together as that image
+    const FADE_TO = 0.34;     // rises between these two points
 
     const grid = work.querySelector(".work__grid");
     const cases = [...work.querySelectorAll(".case")].map((el) => ({
@@ -348,6 +348,7 @@
         const tops = cases.map((c) => c.media.getBoundingClientRect().top / vh);
         const panel = Math.min(1, Math.max(0, (FADE_FROM - tops[0]) / (FADE_FROM - FADE_TO)));
         grid.style.setProperty("--panel", panel.toFixed(3));
+        grid.style.setProperty("--brand", Math.min(1, Math.max(0, (0.42 - tops[0]) / 0.1)).toFixed(3));
 
         let active = 0;
         tops.forEach((t, i) => { if (t <= SWITCH_AT) active = i; });
@@ -359,9 +360,10 @@
         });
       } else {
         // Stacked: each case's text rises in once, as it scrolls into view
-        cases.forEach((c) => {
+        cases.forEach((c, i) => {
           const r = c.text.getBoundingClientRect();
-          if (r.top < vh * 0.88) c.el.classList.add("is-active");
+          const first = i === 0 && c.media.getBoundingClientRect().top < vh * 0.62;   // image and text together
+          if (i === 0 ? first : r.top < vh * 0.88) c.el.classList.add("is-active");
           c.el.classList.remove("is-prev");
           c.el.classList.toggle("is-live", r.top < vh && r.bottom > 0);
         });
