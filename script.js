@@ -902,6 +902,90 @@
   });
 
   /* ---------------------------------------------------------
+     Goals: hand-drawn marker loops around each key phrase
+     --------------------------------------------------------- */
+  const goals = document.querySelector(".goals");
+  const marks = goals ? [...goals.querySelectorAll(".goal__mark")] : [];
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  // Small repeatable wobble, so every loop is a little different but stable
+  const wobble = (seed, i) => {
+    const x = Math.sin(seed * 97.13 + i * 13.7) * 43758.5453;
+    return (x - Math.floor(x)) * 2 - 1; // -1 to 1
+  };
+
+  // A loose loop that starts top right, goes round anticlockwise and
+  // overshoots past where it began, like a quick circle with a marker
+  function loopPath(W, H, seed) {
+    const j = (i, amt) => wobble(seed, i) * amt;
+    const p = (x, y, i) => `${(W * x + j(i, W * 0.015)).toFixed(1)} ${(H * y + j(i + 50, H * 0.04)).toFixed(1)}`;
+    return [
+      `M ${p(0.8, 0.12, 1)}`,
+      `C ${p(0.55, 0.0, 2)}, ${p(0.12, 0.03, 3)}, ${p(0.035, 0.46, 4)}`,
+      `C ${p(0.0, 0.8, 5)}, ${p(0.26, 0.99, 6)}, ${p(0.53, 0.96, 7)}`,
+      `C ${p(0.83, 0.93, 8)}, ${p(1.0, 0.7, 9)}, ${p(0.97, 0.38, 10)}`,
+      `C ${p(0.95, 0.12, 11)}, ${p(0.74, 0.03, 12)}, ${p(0.5, 0.06, 13)}`,
+    ].join(" ");
+  }
+
+  function drawLoops() {
+    marks.forEach((mark, n) => {
+      mark.querySelector(".goal__loop")?.remove();
+      const w = mark.offsetWidth;
+      const h = mark.offsetHeight;
+      if (!w || !h) return;
+
+      const padX = Math.max(8, h * 0.32);
+      const padY = h * 0.34;
+      const W = w + padX * 2;
+      const H = h + padY * 2;
+
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("class", "goal__loop");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.setAttribute("width", W);
+      svg.setAttribute("height", H);
+      svg.style.left = `${-padX}px`;
+      svg.style.top = `${-padY}px`;
+      svg.style.rotate = `${(wobble(n + 1, 99) * 1.6).toFixed(2)}deg`;
+
+      const path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute("d", loopPath(W, H, n + 1));
+      svg.appendChild(path);
+      mark.appendChild(svg);
+
+      const len = Math.ceil(path.getTotalLength());
+      path.style.strokeDasharray = `${len} ${len}`;
+      path.style.setProperty("--loop-len", len);
+    });
+  }
+
+  if (marks.length) {
+    drawLoops();
+
+    if ("IntersectionObserver" in window && !reduceMotion.matches) {
+      goals.classList.add("will-reveal"); // without this the loops simply show
+      const goalsObserver = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        goals.classList.add("is-inview");
+        goalsObserver.disconnect();
+      }, { rootMargin: "0px 0px -18% 0px" });   // in step with the other reveals
+      goalsObserver.observe(goals);
+    }
+
+    // Redraw to the new size when fonts load or the width changes
+    document.fonts?.ready.then(drawLoops);
+    let loopWidth = window.innerWidth;
+    window.addEventListener("resize", () => {
+      if (window.innerWidth === loopWidth) return;
+      loopWidth = window.innerWidth;
+      window.clearTimeout(drawLoops.t);
+      drawLoops.t = window.setTimeout(drawLoops, 150);
+    });
+  }
+
+  /* ---------------------------------------------------------
      Calendly - pop-up booking, loaded only when it's needed
      --------------------------------------------------------- */
   const calendlyLinks = [...document.querySelectorAll("[data-calendly]")];

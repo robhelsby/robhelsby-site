@@ -101,6 +101,9 @@ Add `data-reveal` to anything that should animate in as it scrolls into view: `l
 - **Portrait:** `assets/images/about/portrait.webp`, about 680×680, in colour. After replacing it, bump the `?v=` number on its `src` in `index.html`.
 - **Testimonial:** `assets/images/testimonials/mike-cundall.webp`, 405×405, in colour. The quotes are in the `#testimonials` section.
 
+### About and the three goals
+In the `#about` section. To change a circled phrase, move the `<span class="goal__mark">`; the loop redraws itself to fit.
+
 ### Contact
 - **Email:** appears in `href="mailto:…"` and `data-copy-email="…"` on `.contact__email`. Change both.
 - **Calendly:** the link is in the contact section. `href` is the plain link (the fallback). `data-calendly` is the pop-up version with the site's colours.

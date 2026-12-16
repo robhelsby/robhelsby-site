@@ -32,12 +32,12 @@
   <link rel="preload" href="/fonts/PolySans-RelaxWide.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/fonts/Bricolage-Ampersand.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/styles.css?v=2026-12-16i">
+  <link rel="stylesheet" href="/styles.css?v=2026-12-16j">
   <!-- Hero load-in: set before first paint, skipped for reduced motion -->
   <script>
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro");
   </script>
-  <script src="/script.js?v=2026-12-16i" defer></script>
+  <script src="/script.js?v=2026-12-16j" defer></script>
 
   <script type="application/ld+json">
   {
@@ -510,6 +510,23 @@
             <span>Download my CV</span>
           </a>
         </div>
+
+        <p class="goals__intro" data-reveal="lines">My independent practice works to three goals.</p>
+        <!-- goal__mark gets the hand-drawn loop. Keep it to a word or a short phrase -->
+        <ol class="goals" data-reveal="fade">
+          <li class="goal">
+            <span class="goal__num" aria-hidden="true">01</span>
+            <span class="goal__text">Leave design teams <span class="goal__mark">stronger</span> than I found them</span>
+          </li>
+          <li class="goal">
+            <span class="goal__num" aria-hidden="true">02</span>
+            <span class="goal__text">Shape brands with <span class="goal__mark">a point of view</span></span>
+          </li>
+          <li class="goal">
+            <span class="goal__num" aria-hidden="true">03</span>
+            <span class="goal__text">Design products people <span class="goal__mark">want to use</span></span>
+          </li>
+        </ol>
       </div>
     </section>
 
