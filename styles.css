@@ -1996,8 +1996,21 @@ a { color: inherit; }
 /* =========================================================
    HERO LOAD-IN (the "intro" class is set in the <head>)
    ========================================================= */
+/* A slow fade with a small lift underneath it. They run on separate curves:
+   the fade is even, and the lift is still easing to rest as the text becomes clear.
+   --lines (how many lines the headline breaks onto) is set by the script. */
+:root {
+  --intro-lift: clamp(1.125rem, 0.75rem + 1.4vw, 2.25rem);   /* how far things rise */
+  --intro-hold: 120ms;      /* a beat of black first */
+  --intro-step: 150ms;      /* between headline lines (more of them on phones) */
+  --intro-fade: 1.7s cubic-bezier(0.35, 0, 0.25, 1);
+  --intro-rise: 2.2s cubic-bezier(0.33, 0.12, 0.12, 1);
+}
 @keyframes intro-rise {
-  from { opacity: 0; transform: translateY(0.5em); }
+  from { transform: translate3d(0, var(--intro-lift), 0); }
+}
+@media (min-width: 48em) {
+  :root { --intro-step: 190ms; }
 }
 @keyframes intro-fade {
   from { opacity: 0; }
@@ -2014,25 +2027,26 @@ a { color: inherit; }
   animation: intro-failsafe 0.4s 3s forwards;
 }
 
-.intro-play .hero__title .hw {
-  animation: intro-rise 1s var(--ease-out) both;
-  animation-delay: calc(350ms + var(--line, 0) * 110ms);   /* line by line */
+/* "backwards", not "both": once finished, nothing is left holding a layer open
+   (a held fade would also stop the nav blurring what's behind it) */
+.intro-play {
+  --intro-after: calc(var(--intro-hold) + var(--lines, 3) * var(--intro-step) + 100ms);
 }
-.intro-play .hero__intro {
-  animation: intro-rise 0.9s var(--ease-out) var(--intro-after, 900ms) both;
+.intro-play :is(.hero__title .hw, .hero__intro, .hero__actions, .hero__meta) {
+  animation: intro-fade var(--intro-fade) var(--wait) backwards,
+             intro-rise var(--intro-rise) var(--wait) backwards;
 }
-.intro-play .hero__actions {
-  animation: intro-rise 0.9s var(--ease-out) calc(var(--intro-after, 900ms) + 120ms) both;
-}
-.intro-play .hero__meta {
-  animation: intro-rise 0.9s var(--ease-out) calc(var(--intro-after, 900ms) + 220ms) both;
-}
+.intro-play .hero__title .hw  { --wait: calc(var(--intro-hold) + var(--line, 0) * var(--intro-step)); }
+.intro-play .hero__intro      { --wait: var(--intro-after); }
+.intro-play .hero__actions    { --wait: calc(var(--intro-after) + 180ms); }
+.intro-play .hero__meta       { --wait: calc(var(--intro-after) + 340ms); }
+
+/* The logos and menu simply fade up last, without moving */
 .intro-play :is(.ticker, .hero__pause) {
-  animation: intro-fade 1.2s ease-out calc(var(--intro-after, 900ms) + 280ms) both;
+  animation: intro-fade 2s cubic-bezier(0.35, 0, 0.25, 1) calc(var(--intro-after) + 460ms) backwards;
 }
 .intro-play .site-nav {
-  /* "backwards", not "both": a finished fade that still holds opacity stops the nav blurring what's behind it */
-  animation: intro-fade 1s ease-out calc(var(--intro-after, 900ms) + 200ms) backwards;
+  animation: intro-fade 1.7s cubic-bezier(0.35, 0, 0.25, 1) calc(var(--intro-after) + 560ms) backwards;
 }
 
 /* ---------- Reduced motion ---------- */
