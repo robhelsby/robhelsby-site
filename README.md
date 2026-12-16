@@ -14,10 +14,11 @@ robhelsby-site/
 ├── styles.css          All styles
 ├── script.js           All behaviour (logo ticker, nav, carousels, etc.)
 ├── 404.html            "Page not found" page
+├── privacy/index.html  Privacy notice, linked from the footer
 ├── _redirects          Netlify: old .co.uk domains → robhelsby.com
 ├── _headers            Netlify: caching and security headers
 ├── robots.txt          Lets search engines in, points to the sitemap
-├── sitemap.xml         The one page, for search engines
+├── sitemap.xml         The pages, for search engines
 ├── fonts/
 │   ├── PolySans-SlimWide.woff     Body text (weight 300)
 │   ├── PolySans-RelaxWide.woff    Emphasis (weight 500)
@@ -67,6 +68,9 @@ All of these are edits to `index.html` unless stated.
 
 ### Availability line
 Search for `Available for collaborations`. It sits under the hero button.
+
+### Privacy notice
+It lives in `privacy/index.html`. Update it, and the date at the top, whenever the site starts collecting something new: analytics, a contact form, a newsletter or a different booking tool.
 
 ### Headline
 On desktop the headline is sized so its first line runs from margin to margin. If you change the wording, also change `16.1` in `.hero__title` (`styles.css`): it is the width of the first line in ems.
@@ -163,7 +167,8 @@ Please keep these habits; they're why the page is fast.
 
 **Details needed**
 
-- [ ] Analytics: which tool, if any.
+- [ ] Privacy notice: confirm how long enquiries are kept (it says two years).
+- [ ] Analytics: parked. If added later, update the privacy notice first.
 
 **Checks**
 

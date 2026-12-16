@@ -1620,6 +1620,7 @@ a { color: inherit; }
   overflow: hidden;
 }
 
+.site-footer__links { display: flex; gap: 1.75rem; }
 .site-footer__link {
   margin-block: -0.75rem;
   padding-block: 0.75rem;         /* a comfortable tap without moving anything */
@@ -1643,6 +1644,82 @@ a { color: inherit; }
 @media (max-width: 47.99em) {
   .site-footer__sep { display: none; }
   .site-footer__legal { flex-direction: column; }
+}
+
+/* =========================================================
+   PRIVACY PAGE (privacy/index.html)
+   ========================================================= */
+.policy-top { padding: clamp(1.125rem, 0.5rem + 2.5vw, 2.5rem) var(--pad) 0; }
+.policy-top__home {
+  display: inline-block;
+  margin: -0.875rem;
+  padding: 0.875rem;
+  color: var(--pink);
+  font-weight: 500;
+  font-size: clamp(1rem, 0.94rem + 0.23vw, 1.125rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.policy-top__home:focus-visible,
+.policy a:not(.btn):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.policy { padding: clamp(4rem, 2.5rem + 6vw, 8rem) var(--pad) clamp(4rem, 3rem + 4vw, 7rem); }
+.policy__title {
+  margin: 0 0 clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  color: var(--pink);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 1.6rem + 4vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+.policy__body {
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+.policy__body > * { max-width: 42rem; }
+.policy__body p { margin: 0 0 1rem; }
+.policy__body .policy__lede {
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  line-height: 1.45;
+}
+.policy__body .policy__date { font-size: 0.875rem; opacity: 0.75; }
+.policy h2 {
+  margin: 3rem 0 0.875rem;
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  line-height: 1.25;
+}
+.policy h3 {
+  margin: 1.5rem 0 0.375rem;
+  color: var(--pink);
+  font-weight: 500;
+  font-size: 1em;
+}
+.policy strong { font-weight: 500; }
+.policy ul { margin: 0 0 1rem; padding-left: 1.25rem; }
+.policy li { padding-left: 0.25rem; margin-bottom: 0.5rem; }
+.policy li::marker { color: var(--pink); }
+.policy a:not(.btn) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.policy a:not(.btn):hover { color: var(--pink); }
+.policy__body .policy__back { margin-top: 3rem; }
+.policy-footer { padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); }   /* no nav bar to clear here */
+
+@media (min-width: 62em) {
+  .policy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    column-gap: 2rem;
+    align-items: start;
+  }
+  .policy__title { position: sticky; top: 2.5rem; }
 }
 
 /* =========================================================
