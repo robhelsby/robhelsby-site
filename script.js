@@ -176,10 +176,8 @@
   // Which nav section is the reader in?
   function currentSectionId() {
     const line = window.innerHeight * 0.4;
-    let active = targets.find((t) => {
-      const b = t.getBoundingClientRect();
-      return b.top <= line && b.bottom > line;
-    });
+    // The last one passed stays current, so Experience also covers the testimonials
+    let active = targets.filter((t) => t.getBoundingClientRect().top <= line).pop();
     const atBottom =
       window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     if (atBottom) active = targets[targets.length - 1];

@@ -93,7 +93,7 @@ The "Download my portfolio" link expects `assets/rob-helsby-portfolio.pdf`. **No
 
 ### Portrait and testimonial photo
 - **Portrait:** `assets/images/about/portrait.webp`, 600×600. After replacing it, bump the `?v=` number on its `src` in `index.html`.
-- **Testimonial:** `assets/images/testimonials/<name>.webp`, 240×240.
+- **Testimonial:** `assets/images/testimonials/mike-cundall.webp`, 405×405, in colour. The quotes are in the `#testimonials` section.
 - **Preparing the files:** export them square and clean, in colour or black and white. The black and white is applied in code.
 
 ### Services, prices and FAQs
