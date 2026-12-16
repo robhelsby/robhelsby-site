@@ -1,6 +1,6 @@
 # robhelsby.com
 
-Personal site for Rob Helsby, Independent Design Director, trading as Beyond the Studio Ltd.
+Personal site for Rob Helsby, Independent Creative & Design Director, trading as Beyond the Studio Ltd.
 
 A single, hand-built page: plain HTML, CSS and JavaScript with no framework and no build step. Edit a file, push it, and Netlify deploys it.
 
@@ -12,7 +12,7 @@ A single, hand-built page: plain HTML, CSS and JavaScript with no framework and 
 robhelsby-site/
 ├── index.html          The whole page
 ├── styles.css          All styles
-├── script.js           All behaviour (slideshow, nav, carousels, etc.)
+├── script.js           All behaviour (logo ticker, nav, carousels, etc.)
 ├── 404.html            "Page not found" page
 ├── _redirects          Netlify: old .co.uk domains → robhelsby.com
 ├── _headers            Netlify: caching and security headers
@@ -20,9 +20,10 @@ robhelsby-site/
 ├── sitemap.xml         The one page, for search engines
 ├── fonts/
 │   ├── PolySans-SlimWide.woff     Body text (weight 300)
-│   └── PolySans-RelaxWide.woff    Emphasis (weight 500)
+│   ├── PolySans-RelaxWide.woff    Emphasis (weight 500)
+│   └── Bricolage-Ampersand.woff2  The "&" in the headline, and nothing else
 └── assets/images/
-    ├── hero/           Hero slideshow
+    ├── hero/           Old hero slideshow (no longer used)
     ├── logos/          Client logos (ticker + case studies)
     ├── work/           Case study media, one folder per client
     ├── about/          Portrait + headshots/ (hover medley frames)
@@ -51,14 +52,7 @@ Then open http://localhost:8000.
 All of these are edits to `index.html` unless stated.
 
 ### Availability line
-Search for `Taking on new clients for`. It sits above the hero headline.
-
-### Hero slideshow
-- **Files:** `assets/images/hero/rh_hero_01.webp` to `rh_hero_05.webp`, plus a `-1200` version of each (e.g. `rh_hero_01-1200.webp`) for phones.
-- **Slide order:** the order of the `<img class="hero__slide">` tags. The first one uses `src`; the rest use `data-src` so they load one at a time.
-- **Crop on phones:** `--focus: 72% 30%` on each image. This is the point the crop centres on (horizontal, then vertical). Move it towards the subject.
-- **Timing:** in `script.js`, `INTERVAL_MS` (6 seconds) and `FADE_MS` (2.4 seconds; keep it in step with `--slide-fade` in `styles.css`).
-- **Grade:** in `styles.css`, `--slide-filter` controls the greyscale and darkening.
+Search for `Available for collaborations`. It sits under the hero button.
 
 ### Client logos (ticker)
 - **Files:** white on a transparent 160×107px canvas, in `assets/images/logos/`.
@@ -128,8 +122,8 @@ Please keep these habits; they're why the page is fast.
 ## Accessibility
 
 - **Text alternatives:** every case study image needs meaningful `alt` text. Decorative images (hero slides, headshot frames) use `alt=""` on purpose.
-- **Reduced motion:** all motion respects the reduced-motion setting. The slideshow, ticker, zoom and marker loops either stop or stay still.
-- **Pause control:** the button at the bottom right of the hero pauses the slideshow and ticker.
+- **Reduced motion:** all motion respects the reduced-motion setting. The ticker and marker loops either stop or stay still.
+- **Pausing the logos:** they pause on hover. Keyboard users get a pause button when they tab to it; it stays hidden otherwise.
 
 ---
 

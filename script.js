@@ -84,66 +84,17 @@
   }
 
   /* ---------------------------------------------------------
-     1. Hero slideshow - crossfade + slow zoom every 6s
+     1. Pause control for the logo ticker
      --------------------------------------------------------- */
-  const INTERVAL_MS = 6000;
-  const FADE_MS = 2400; // match --slide-fade in CSS
-
-  const slides = [...document.querySelectorAll(".hero__slide")];
-  let current = Math.max(0, slides.findIndex((s) => s.classList.contains("is-active")));
-  let timer = null;
   let heroVisible = true;
   let userPaused = false;
-
-  function advance() {
-    const prev = slides[current];
-    const nextIndex = (current + 1) % slides.length;
-    const next = slides[nextIndex];
-    if (!next.complete || next.naturalWidth === 0) return; // not loaded yet, try next tick
-
-    current = nextIndex;
-    loadSlide((current + 1) % slides.length);
-    slides.forEach((s) => s.classList.remove("is-prev"));
-    prev.classList.remove("is-active");
-    prev.classList.add("is-prev");
-    next.classList.add("is-active");
-
-    window.setTimeout(() => {
-      if (!prev.classList.contains("is-active")) prev.classList.remove("is-prev");
-    }, FADE_MS + 100);
-  }
-
-  // Only the first slide loads with the page. Each of the others is fetched
-  // one slide ahead of time, so nobody downloads images they never see.
-  function loadSlide(i) {
-    const s = slides[i];
-    if (!s || !s.dataset.src) return;
-    if (s.dataset.srcset) s.srcset = s.dataset.srcset;
-    s.src = s.dataset.src;
-    s.removeAttribute("data-src");
-    s.removeAttribute("data-srcset");
-  }
-  if (document.readyState === "complete") loadSlide(1);
-  else window.addEventListener("load", () => loadSlide(1), { once: true });
-
-  function syncSlideshow() {
-    const shouldRun =
-      slides.length > 1 && heroVisible && !userPaused && !document.hidden && !reduceMotion.matches;
-    if (shouldRun && !timer) timer = window.setInterval(advance, INTERVAL_MS);
-    if (!shouldRun && timer) {
-      window.clearInterval(timer);
-      timer = null;
-    }
-  }
-
 
   // Pause / play button
   const pauseBtn = document.querySelector(".hero__pause");
   pauseBtn?.addEventListener("click", () => {
     userPaused = !userPaused;
     hero.classList.toggle("is-paused", userPaused);
-    pauseBtn.setAttribute("aria-label", userPaused ? "Play hero animation" : "Pause hero animation");
-    syncSlideshow();
+    pauseBtn.setAttribute("aria-label", userPaused ? "Play client logos" : "Pause client logos");
     syncTicker();
   });
 
@@ -195,7 +146,6 @@
   const navLabel = nav.querySelector(".site-nav__label");
   const navToggle = nav.querySelector(".site-nav__toggle");
   const brand = document.querySelector(".brand");
-  const footer = document.querySelector(".site-footer");
 
   const links = [...nav.querySelectorAll('a[href^="#"]')];
   const targets = links
@@ -314,7 +264,6 @@
 
   function updateNav() {
     // Colours
-    nav.dataset.on = themeUnder(nav);
     if (brand) brand.dataset.on = themeUnder(brand);
     updateBrandTuck();
 
@@ -332,13 +281,7 @@
       else a.removeAttribute("aria-current");
     });
 
-    // Desktop: lift the rail so it never sits on top of the footer
-    if (desktop.matches) {
-      const overlap = footer ? Math.max(0, window.innerHeight - footer.getBoundingClientRect().top) : 0;
-      nav.style.translate = overlap ? `0 ${-overlap}px` : "";
-      return;
-    }
-    nav.style.translate = "";
+    if (desktop.matches) return;
 
     // Mobile bar state
     if (id) setLabel(linkFor(id).textContent.trim());
@@ -1033,13 +976,9 @@
     new IntersectionObserver(([entry]) => {
       heroVisible = entry.isIntersecting;
       syncTicker();
-      brand?.classList.toggle("is-visible", !heroVisible);
-      syncSlideshow();
     }).observe(hero);
   }
 
-  document.addEventListener("visibilitychange", syncSlideshow);
-  reduceMotion.addEventListener("change", syncSlideshow);
   desktop.addEventListener("change", updateNav);
   window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -1058,7 +997,6 @@
 
   buildTicker();
   updateNav();
-  syncSlideshow();
   // Positions shift slightly once fonts and images arrive, so measure again
   window.addEventListener("load", updateNav, { once: true });
 })();
