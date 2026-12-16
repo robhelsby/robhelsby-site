@@ -66,7 +66,7 @@ Each case is an `<article class="case">` with the text first, then its images.
 - **How it works:** on desktop the text locks on the left while the images scroll. When the next image passes half way up the window, the text switches over. The trigger points are `SWITCH_AT`, `FADE_FROM` and `FADE_TO` in `script.js`. On phones and tablets it's a simple stack.
 - **Results ticker tape:** built from the `<ul aria-label="Results">` list in each case. Edit the list and the ticker follows. Speed is `TAPE_SPEED` in `script.js`.
 - **Adding or removing a case:** also change `repeat(7, auto)` in the WORK section of `styles.css` to the new number.
-- **Logos:** `assets/images/logos/case-<name>.png`, trimmed with no padding. `--w` on the image sets its width.
+- **Logos:** `assets/images/logos/case-<name>.png`, trimmed with no padding. `--w` on the image sets its width; tags sit beneath it.
 - **Placeholders:** swap any `carousel__slide--placeholder` figure for a normal one:
 
 ```

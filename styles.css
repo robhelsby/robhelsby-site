@@ -579,24 +579,23 @@ a { color: inherit; }
   letter-spacing: 0.02em;
 }
 
-.case__meta {
+/* Logo, then tags beneath. The logo box is a fixed height so the tags always line up */
+.case__meta { margin-top: 2.5rem; }
+.case__mark {
   display: flex;
   align-items: flex-end;
-  gap: 1.5rem;
-  margin-top: 2rem;
-}
-@media (max-width: 47.99em) {
-  .case__meta { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  height: 3rem;
 }
 .case__logo {
   flex: 0 0 auto;
+  display: block;
   width: var(--w);
   height: auto;
 }
 .case__tags {
-  margin: 0;
+  margin: 1.25rem 0 0;
   font-size: 0.875rem;
-  line-height: 1.3;
+  line-height: 1;
 }
 
 /* ---------- Results ticker tape ---------- */
@@ -752,36 +751,26 @@ a { color: inherit; }
     left: var(--pad);
   }
 
+  /* The name lines up with the active image. Everything else is set from the
+     bottom up: tags, logo, results bar, then the copy sitting above it */
   .work.is-enhanced .case__text {
-    padding: var(--line) 4.84vw 0 var(--pad);
-  }
-  /* As tall as the image, so the results bar sits level with its bottom edge.
-     On short windows it stops above the logo instead. */
-  .work.is-enhanced .case__main {
     display: flex;
     flex-direction: column;
-    min-height: min(var(--img-h), 71.75svh - 7.25rem);
+    padding: var(--line) 4.84vw 1.5rem var(--pad);
   }
-  .case__name {
-    min-height: calc(min(3.44vw, 3.5rem) * 2.42);   /* two lines, so the copy never shifts */
-    font-size: min(3.44vw, 3.5rem);
+  .work.is-enhanced .case__main {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
   }
+  .case__name { font-size: min(3.44vw, 3.5rem); }
   .work.is-enhanced .case__body {
-    margin-top: clamp(0rem, 11svh - 2.95rem, 4rem);
-    margin-bottom: 1.25rem;       /* never touches the results bar */
+    margin-top: auto;
+    padding-top: 0.75rem;
     font-size: clamp(0.9375rem, 1.25vw, 1.1875rem);
   }
-  .work.is-enhanced .tape { margin-top: auto; }
-
-  .work.is-enhanced .case__meta {
-    position: absolute;
-    left: var(--pad);
-    bottom: 1.5rem;
-    max-width: calc(50vw - 12rem - var(--pad));   /* clear of the nav */
-    margin: 0;
-    gap: 1rem;
-  }
-  .work.is-enhanced .case__logo { margin-right: calc(6.5rem - var(--w)); }
+  .work.is-enhanced .tape { margin-top: clamp(1.25rem, 5.77svh, 3.5rem); }
+  .work.is-enhanced .case__meta { margin-top: clamp(1rem, 4.8svh, 3rem); }
 
   .work.is-enhanced .case.is-active :is(.case__body, .tape, .case__meta) { pointer-events: auto; }
   .work.is-enhanced .case:not(.is-active) .tape { visibility: hidden; }
@@ -814,13 +803,24 @@ a { color: inherit; }
   .work.is-enhanced .case:first-of-type .case__media { margin-top: calc(20svh + var(--line)); }
   /* The last image can reach the line before everything moves on */
   .work.is-enhanced .case:last-of-type .case__media {
-    margin-bottom: max(6rem, 71.75svh - var(--img-h));
+    margin-bottom: max(6rem, 100svh - var(--line) - var(--img-h));
   }
+}
+
+/* Short laptop windows: tighten up so nothing runs off the bottom */
+@media (min-width: 64em) and (max-height: 42.5em) {
+  .work { --line: 25svh; }
+  .work.is-enhanced .work__brand { top: 1.75rem; }
+  .work.is-enhanced .work__title { top: 14svh; }
+  .work.is-enhanced .case__text { padding-bottom: 1.25rem; }
+  .case__mark { height: 2.5rem; }
+  .case__logo { max-height: 2.5rem; width: auto; max-width: var(--w); }
+  .case__tags { margin-top: 0.875rem; }
 }
 
 /* ---------- After the case studies ---------- */
 .work-cta {
-  padding: clamp(2rem, 1rem + 4vw, 5rem) var(--pad) clamp(5rem, 4rem + 4vw, 6.5rem);
+  padding: clamp(6rem, 4.25rem + 7.2vw, 10rem) var(--pad) 5rem;
   text-align: center;
 }
 .work-cta__title {
