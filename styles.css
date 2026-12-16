@@ -54,6 +54,7 @@
   --ticker-fade: clamp(2.5rem, 1.25rem + 5.5vw, 6.75rem);
 
   --bar-space: 6rem;              /* room left for the mobile nav bar */
+  --brand-top: calc(clamp(1.125rem, 0.5rem + 2.5vw, 2.5rem) + env(safe-area-inset-top, 0px));   /* "Rob Helsby", top left */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -368,7 +369,6 @@ a { color: inherit; }
 }
 
 .work__head { padding: clamp(4rem, 3rem + 4vw, 6rem) var(--pad) 2.5rem; }
-.work__brand { display: none; }
 .work__title {
   margin: 0;
   color: #fff;
@@ -691,24 +691,6 @@ a { color: inherit; }
   }
   .work.is-enhanced .work__head { padding: 0 0 0 var(--pad); }
 
-  .work.is-enhanced .work__brand {
-    position: absolute;
-    top: 2.5rem;
-    left: var(--pad);
-    display: block;
-    color: var(--pink);
-    font-weight: 500;
-    font-size: 1.125rem;
-    line-height: 1;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-    pointer-events: auto;
-    opacity: var(--brand, 0);     /* waits for the hero logos to scroll clear */
-  }
-  .work__brand:focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 4px;
-  }
   .work.is-enhanced .work__title {
     position: absolute;
     top: 16.5svh;
@@ -792,7 +774,6 @@ a { color: inherit; }
     --foot: 1.25rem;
     --meta: 4.25rem;
   }
-  .work.is-enhanced .work__brand { top: 1.75rem; }
   .work.is-enhanced .work__title { top: 12svh; }
   .work.is-enhanced .case__name { font-size: min(3.1vw, 2.75rem); }
   .work.is-enhanced .case__body { font-size: 0.9375rem; line-height: 1.45; }
@@ -803,7 +784,9 @@ a { color: inherit; }
 
 /* ---------- After the case studies ---------- */
 .work-cta {
-  padding: clamp(6rem, 4.25rem + 7.2vw, 10rem) var(--pad) 5rem;
+  --pt: clamp(6rem, 4.25rem + 7.2vw, 10rem);
+  --pb: 5rem;
+  padding: var(--pt) var(--pad) 0;
   text-align: center;
 }
 .work-cta__title {
@@ -974,7 +957,9 @@ a { color: inherit; }
    ========================================================= */
 .voices {
   --ring: var(--ink);
-  padding: clamp(5rem, 3.2rem + 7.5vw, 8.5625rem) var(--pad) 5rem;
+  --pt: clamp(5rem, 3.2rem + 7.5vw, 8.5625rem);
+  --pb: 5rem;
+  padding: var(--pt) var(--pad) 0;
   background: var(--paper);
   color: var(--ink);
 }
@@ -1128,7 +1113,9 @@ a { color: inherit; }
    ========================================================= */
 .hire {
   --ring: var(--ink);
-  padding: clamp(5rem, 3.2rem + 7.5vw, 8.5625rem) var(--pad) clamp(5rem, 3.5rem + 5vw, 7.5rem);
+  --pt: clamp(5rem, 3.2rem + 7.5vw, 8.5625rem);
+  --pb: clamp(5rem, 3.5rem + 5vw, 7.5rem);
+  padding: var(--pt) var(--pad) 0;
   background: var(--paper);
   color: var(--ink);
 }
@@ -1255,7 +1242,9 @@ a { color: inherit; }
    ABOUT
    ========================================================= */
 .profile {
-  padding: 5rem var(--pad);
+  --pt: 5rem;
+  --pb: 5rem;
+  padding: var(--pt) var(--pad) 0;
   background: var(--ink);
   color: var(--paper);
 }
@@ -1744,7 +1733,7 @@ a { color: inherit; }
 .brand {
   position: fixed;
   z-index: 50;
-  top: calc(clamp(1.125rem, 0.5rem + 2.5vw, 2.5rem) + env(safe-area-inset-top, 0px));
+  top: var(--brand-top);
   left: var(--pad);
   color: var(--pink);
   font-weight: 500;                 /* PolySans Relax: set as a wordmark */
@@ -1755,26 +1744,73 @@ a { color: inherit; }
   transition: opacity 0.4s ease, transform 0.5s var(--ease-out), visibility 0s, color 0.3s ease;
 }
 .brand[data-on="light"] { color: var(--ink); }
-.brand::after,
-.work__brand::after {              /* larger tap area */
+.brand::after {              /* larger tap area */
   content: "";
   position: absolute;
   inset: -0.875rem;
 }
 
-/* Mobile: stays put, but tucks away while scrolling down (set by JS).
-   Not shown at the very top, where the headline already says the name. */
-@media (max-width: 61.99em) {
-  .brand.is-tucked {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-150%);
-    transition: opacity 0.25s ease, transform 0.35s var(--ease-out), visibility 0s linear 0.35s, color 0.3s ease;
+/* Out of sight at the top of the page, where the headline already says the name */
+.brand.is-tucked {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-150%);
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-out), visibility 0s linear 0.35s, color 0.3s ease;
+}
+@media (min-width: 62em) and (max-height: 45em) {
+  :root { --brand-top: 1.75rem; }
+}
+
+/* Content fades out as it reaches the top, so it never runs into the name.
+   One strip per section, in that section's own colour. --pt and --pb are the section's top and
+   bottom padding; the bottom is a block of its own so the strip can travel to the very end */
+.voices::before,
+.hire::before,
+.profile::before,
+.work-cta::before,
+.work::before {
+  content: "";
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: block;
+  height: calc(var(--brand-top) + 3rem);
+  margin: calc(var(--pt, 0px) * -1) calc(var(--px, var(--pad)) * -1) calc(var(--pt, 0px) - var(--brand-top) - 3rem);
+  background: var(--ink);
+  -webkit-mask-image: linear-gradient(#000 calc(var(--brand-top) + 1.125rem), transparent);
+          mask-image: linear-gradient(#000 calc(var(--brand-top) + 1.125rem), transparent);
+  pointer-events: none;
+}
+.voices::before,
+.hire::before { background: var(--paper); }
+.work { --px: 0px; }
+.voices::after,
+.hire::after,
+.profile::after,
+.work-cta::after {
+  content: "";
+  display: block;
+  height: var(--pb);
+}
+@media (min-width: 62em) and (min-height: 37.5em) {
+  /* The text is locked here, so this only matters as the last case scrolls away */
+  .work.is-enhanced::before { display: none; }
+  .work.is-enhanced .work__grid::before {
+    content: "";
+    grid-area: 1 / 1 / -1 / 2;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: calc(var(--brand-top) + 3rem);
+    background: var(--ink);
+    -webkit-mask-image: linear-gradient(#000 calc(var(--brand-top) + 1.125rem), transparent);
+            mask-image: linear-gradient(#000 calc(var(--brand-top) + 1.125rem), transparent);
+    opacity: var(--panel, 0);
+    pointer-events: none;
   }
 }
-@media (min-width: 62em) {
-  .brand { display: none; }        /* the case studies have their own (.work__brand) */
-}
+
 .brand:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;

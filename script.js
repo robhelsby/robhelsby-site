@@ -335,23 +335,12 @@
     window.clearTimeout(pendingTimer);
   }
 
-  // Mobile: tuck "Rob Helsby" away while scrolling down, bring it back on the way up
-  const TUCK_THRESHOLD = 8; // px of scroll before it reacts, so small jitters are ignored
-  let lastScrollY = window.scrollY;
-
+  // "Rob Helsby" stays top left all the way down, as the way back to the top.
+  // It waits until the hero logos have scrolled past, as the headline already says the name
   function updateBrandTuck() {
     if (!brand) return;
-    const y = window.scrollY;
-    if (hero && y < hero.offsetHeight * 0.6) {
-      brand.classList.add("is-tucked");        // the headline already says the name
-    } else if (y > lastScrollY + TUCK_THRESHOLD) {
-      brand.classList.add("is-tucked");
-    } else if (y < lastScrollY - TUCK_THRESHOLD) {
-      brand.classList.remove("is-tucked");
-    } else {
-      return; // not moved far enough yet: keep measuring from the same point
-    }
-    lastScrollY = y;
+    const passed = (ticker || hero).getBoundingClientRect().bottom <= brand.offsetTop;
+    brand.classList.toggle("is-tucked", !passed);
   }
 
   function updateNav() {
@@ -457,7 +446,6 @@
         const tops = cases.map((c) => c.media.getBoundingClientRect().top / vh);
         const panel = Math.min(1, Math.max(0, (FADE_FROM - tops[0]) / (FADE_FROM - FADE_TO)));
         grid.style.setProperty("--panel", panel.toFixed(3));
-        grid.style.setProperty("--brand", Math.min(1, Math.max(0, (0.42 - tops[0]) / 0.1)).toFixed(3));
 
         let active = 0;
         tops.forEach((t, i) => { if (t <= SWITCH_AT) active = i; });
