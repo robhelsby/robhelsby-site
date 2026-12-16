@@ -775,6 +775,11 @@ a { color: inherit; }
   }
 }
 
+/* Landscape tablets: smaller tags, so the longest set stays clear of the nav */
+@media (min-width: 62em) and (max-width: 70em) and (min-height: 37.5em) {
+  .work.is-enhanced .case__tags { font-size: 0.75rem; }
+}
+
 /* Medium-height laptop windows: slightly smaller copy, so two-line names have room */
 @media (min-width: 62em) and (min-height: 45.01em) and (max-height: 51.5em) {
   .work.is-enhanced .case__body { font-size: 0.9375rem; line-height: 1.45; }

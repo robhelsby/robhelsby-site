@@ -98,6 +98,11 @@
     syncTicker();
   });
 
+  // Text with a start date: swaps itself for the data-then wording from that day on
+  document.querySelectorAll("[data-from]").forEach((el) => {
+    if (new Date() >= new Date(`${el.dataset.from}T00:00:00`)) el.textContent = el.dataset.then;
+  });
+
   /* ---------------------------------------------------------
      2. Logo ticker - seamless loop at a constant speed
      --------------------------------------------------------- */

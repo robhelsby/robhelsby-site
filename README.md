@@ -70,7 +70,7 @@ The locked case study layout also needs a window at least 600px tall (`37.5em`).
 All of these are edits to `index.html` unless stated.
 
 ### Availability line
-Search for `Available for collaborations`. It sits under the hero button.
+Search for `Available for collaborations`. It sits under the hero button. It changes to "Available for new engagements" by itself on 1 January 2027: `data-from` is the date and `data-then` the new wording. Both can be reused next time.
 
 ### Privacy notice
 It lives in `privacy/index.html`. Update it, and the date at the top, whenever the site starts collecting something new: analytics, a contact form, a newsletter or a different booking tool.
