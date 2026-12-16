@@ -1158,6 +1158,7 @@ a { color: inherit; }
 .offer__copy p { margin: 1.5em 0 0; }
 .offer__copy .offer__lede {
   margin: 0;
+  font-weight: 500;
   font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
   text-wrap: balance;
 }
