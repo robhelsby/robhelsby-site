@@ -66,7 +66,7 @@ The locked case study layout also needs a window at least 600px tall (`37.5em`).
 All of these are edits to `index.html` unless stated.
 
 ### Availability line
-Search for `Available for collaborations`. It sits opposite the hero button, or under it on phones.
+Search for `Available for collaborations`. It sits under the hero button.
 
 ### Headline
 On desktop the headline is sized so its first line runs from margin to margin. If you change the wording, also change `16.1` in `.hero__title` (`styles.css`): it is the width of the first line in ems.

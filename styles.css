@@ -180,27 +180,12 @@ a { color: inherit; }
   letter-spacing: 0.02em;
 }
 
-/* From tablet up: location and availability sit on the right, level with the button */
-@media (min-width: 48em) {
-  .hero__body {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-content: start;
-    column-gap: 2rem;
-  }
-  .hero__title,
-  .hero__intro { grid-column: 1 / -1; }
-  .hero__actions,
-  .hero__meta { align-self: end; }
-  .hero__meta { margin: 0; }
-}
-
 /* Desktop: two lines, sized so the first runs from margin to margin */
 @media (min-width: 62em) {
   .hero { padding-bottom: 5.5625rem; }
   .hero__body {
     container-type: inline-size;
-    padding-top: calc(clamp(4rem, 17svh, 14rem) + max(0px, (100svh - 43.75rem) * 0.16));   /* sits lower on tall screens */
+    padding-top: clamp(3.5rem, 17svh, 14rem);
   }
   .hero__br--wide { display: inline; }
   .hero__title {
@@ -210,7 +195,14 @@ a { color: inherit; }
     white-space: nowrap;
   }
   .hero__intro { font-size: clamp(1.25rem, min(2.19vw, 3.4svh), 2.5rem); }
-  .hero__meta { font-size: clamp(0.8125rem, 0.97vw, 1.125rem); }
+}
+
+/* Short laptop windows: closer together, so the logos stay clear of the nav */
+@media (min-width: 62em) and (max-height: 46em) {
+  .hero__body { padding-block: 11svh 1rem; }
+  .hero__intro { margin-top: 4svh; }
+  .hero__actions { margin-top: 1.25rem; }
+  .hero__meta { margin-top: 1.25rem; }
 }
 
 /* Phones on their side: smaller, so the button sits clear of the nav */
