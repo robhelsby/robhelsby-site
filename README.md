@@ -76,7 +76,7 @@ Search for `Available for collaborations`. It sits under the hero button.
 It lives in `privacy/index.html`. Update it, and the date at the top, whenever the site starts collecting something new: analytics, a contact form, a newsletter or a different booking tool.
 
 ### Headline
-On desktop the headline is sized so its first line runs from margin to margin. If you change the wording, also change `16.1` in `.hero__title` (`styles.css`): it is the width of the first line in ems.
+On desktop the headline is sized so its first line fills 85% of the width (`85cqi`). If you change the wording, also change `16.1` in `.hero__title` (`styles.css`): it is the width of the first line in ems.
 
 ### Client logos (ticker)
 - **Files:** white on a transparent 320×214px WebP canvas, in `assets/images/logos/`.
@@ -88,7 +88,7 @@ On desktop the headline is sized so its first line runs from margin to margin. I
 Each case is an `<article class="case">` with the text first, then its images.
 
 - **How it works:** on desktop the text locks on the left while the images scroll. When the next image passes half way up the window, the text switches over. The trigger points are `SWITCH_AT`, `FADE_FROM` and `FADE_TO` in `script.js`. Tablets and short windows show text and images side by side with normal scrolling. Phones stack them, with the description behind "More about this project".
-- **Results ticker tape:** built from the `case__results` list in each case. Edit the list and the ticker follows. Put the strongest result first, and repeat it in `case__outcome`, which is what phones show. Speed is `TAPE_SPEED` in `script.js`.
+- **Results ticker tape:** built from the `case__results` list in each case. Edit the list and the ticker follows. Put the strongest result first. Speed is `TAPE_SPEED` in `script.js`.
 - **Adding or removing a case:** also change `repeat(7, auto)` in the WORK section of `styles.css` to the new number.
 - **Logos:** `assets/images/logos/case-<name>.webp`, the hero logo trimmed to its edges. `--w` on the image sets its width; tags sit beneath it.
 - **Adding a slide:** copy this into the case's `carousel__track`:
@@ -161,7 +161,7 @@ Please keep these habits; they're why the page is fast.
 - **Text alternatives:** every case study image needs meaningful `alt` text. Decorative images (logos beside a case study name, headshot frames) use `alt=""` on purpose.
 - **Reduced motion:** all motion respects the reduced-motion setting. The tickers stop and the reveals are skipped.
 - **Phones and tablets:** the hero logos drift by themselves and can be swiped. Testimonials have previous and next buttons as well as swiping.
-- **Pausing the logos:** they pause on hover. Keyboard users get a pause button when they tab to it; it stays hidden otherwise.
+- **Pausing the logos:** they pause on hover, or with the button just above them.
 
 ---
 

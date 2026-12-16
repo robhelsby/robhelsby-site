@@ -748,8 +748,13 @@
       items.forEach((item, i) => {
         const video = item.querySelector("video");
         if (!video) return;
-        if (i === index && inView && !reduceMotion.matches) video.play().catch(() => {});
-        else video.pause();
+        video.muted = true; // Safari only autoplays when this is set in code as well
+        if (i === index && inView && !reduceMotion.matches) {
+          video.play().catch(() => {
+            // Refused (an iPhone in Low Power Mode, say): try again when the page is next tapped
+            if (video.paused) window.addEventListener("pointerup", syncVideos, { once: true });
+          });
+        } else video.pause();
       });
     }
 

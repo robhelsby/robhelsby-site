@@ -35,12 +35,12 @@
   <link rel="preload" href="/fonts/PolySans-RelaxWide.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/fonts/Bricolage-Ampersand.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/styles.css?v=2026-12-16s">
+  <link rel="stylesheet" href="/styles.css?v=2026-12-16t">
   <!-- Hero load-in: set before first paint, skipped for reduced motion -->
   <script>
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro");
   </script>
-  <script src="/script.js?v=2026-12-16s" defer></script>
+  <script src="/script.js?v=2026-12-16t" defer></script>
 
   <script type="application/ld+json">
   {
@@ -89,17 +89,23 @@
     <section class="hero" id="top" data-theme="dark" aria-labelledby="hero-title">
 
       <div class="hero__body">
-        <h1 class="hero__title" id="hero-title"><span class="hero__name">Rob Helsby</span> is an Independent <br class="hero__br hero__br--wide">Creative <br class="hero__br hero__br--tablet"><span class="amp">&amp;</span> Design Director.</h1>
+        <h1 class="hero__title" id="hero-title"><span class="hero__name">Rob Helsby</span> is an Independent <br class="hero__br hero__br--wide">Creative <br class="hero__br hero__br--tablet"><span class="amp">&amp;</span> <span class="nowrap">Design Director.</span></h1>
         <p class="hero__intro">I grow teams, shape brands and design digital products. <br class="hero__break">Sometimes all three at once.</p>
         <div class="hero__actions">
           <a class="btn" href="#contact">Start a conversation</a>
         </div>
-        <p class="hero__meta">Based in Manchester, UK, and working with teams worldwide.<br>Available for collaborations from January 2027</p>
+        <p class="hero__meta">Based in Manchester, UK, and working with teams worldwide. <br class="hero__meta-br">Available for collaborations from January 2027</p>
       </div>
 
+      <div class="hero__logos">
+        <!-- Pauses the logos. They also hold still on hover -->
+        <button class="hero__pause" type="button" aria-label="Pause client logos">
+          <svg class="hero__pause-icon hero__pause-icon--pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2" width="2.25" height="8"/><rect x="7.25" y="2" width="2.25" height="8"/></svg>
+          <svg class="hero__pause-icon hero__pause-icon--play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2v8l6.5-4z"/></svg>
+        </button>
       <div class="ticker" data-ticker>
         <div class="ticker__track">
-          <!-- Logos: white on a shared 160x107 canvas. --s nudges optical size (1 = as exported) -->
+          <!-- Logos: white on a shared 320x214 canvas. --s nudges optical size (1 = as exported) -->
           <ul class="ticker__list" aria-label="Clients I've worked with">
             <li class="ticker__item" style="--s: 1.2"><img src="/assets/images/logos/logo-british-army.webp" alt="British Army" width="320" height="214" decoding="async"></li>
             <li class="ticker__item"><img src="/assets/images/logos/rh-logo-riba.webp" alt="RIBA" width="320" height="214" decoding="async"></li>
@@ -122,11 +128,7 @@
           </ul>
         </div>
       </div>
-      <!-- Keyboard users can pause the logos here; for mouse users they pause on hover -->
-      <button class="hero__pause" type="button" aria-label="Pause client logos">
-        <svg class="hero__pause-icon hero__pause-icon--pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2" width="2.25" height="8"/><rect x="7.25" y="2" width="2.25" height="8"/></svg>
-        <svg class="hero__pause-icon hero__pause-icon--play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2v8l6.5-4z"/></svg>
-      </button>
+      </div>
 
     </section>
 
@@ -161,19 +163,18 @@
             <div class="carousel__pips"></div>
           </div>
           <div class="case__foot">
-            <!-- Phones show the first result as plain text; wider screens get the ticker tape, built from the results list -->
-            <p class="case__outcome">Doubled traffic to Army Jobs</p>
+            <!-- The ticker tape is built from this list, strongest result first -->
+            <ul class="case__results" aria-label="Results">
+              <li>Doubled traffic to Army Jobs</li>
+              <li>2,000 to 4,000 daily clicks</li>
+              <li>Award of Excellence, International Communicator Awards</li>
+              <li>Delivered on time and on budget</li>
+            </ul>
             <div class="tape" data-tape></div>
             <button class="case__toggle" type="button" aria-expanded="false" aria-controls="more-army">More about this project</button>
             <div class="case__more" id="more-army">
               <div class="case__more-inner">
                 <p class="case__body">Brand, communications and military leadership all wanted different things from the Army&rsquo;s largest digital transformation in 20 years. I brought them together around three guiding principles: Unity, Modernity and Excitement. Every creative decision was measured against them.</p>
-                <ul class="case__results" aria-label="Results">
-                  <li>Doubled traffic to Army Jobs</li>
-                  <li>2,000 to 4,000 daily clicks</li>
-                  <li>Award of Excellence, International Communicator Awards</li>
-                  <li>Delivered on time and on budget</li>
-                </ul>
               </div>
             </div>
           </div>
@@ -201,18 +202,17 @@
             <div class="carousel__pips"></div>
           </div>
           <div class="case__foot">
-            <!-- Phones show the first result as plain text; wider screens get the ticker tape, built from the results list -->
-            <p class="case__outcome">50% reduction in future design and development costs</p>
+            <!-- The ticker tape is built from this list, strongest result first -->
+            <ul class="case__results" aria-label="Results">
+              <li>50% reduction in future design and development costs</li>
+              <li>Won through competitive procurement</li>
+              <li>One design system across riba.org and the RIBA Journal</li>
+            </ul>
             <div class="tape" data-tape></div>
             <button class="case__toggle" type="button" aria-expanded="false" aria-controls="more-riba">More about this project</button>
             <div class="case__more" id="more-riba">
               <div class="case__more-inner">
                 <p class="case__body">Two websites, a new brand identity and a much wider digital programme. I led the design vision and established a single design system that could serve RIBA&rsquo;s entire digital estate, giving its teams a foundation built to outlast any agency.</p>
-                <ul class="case__results" aria-label="Results">
-                  <li>50% reduction in future design and development costs</li>
-                  <li>Won through competitive procurement</li>
-                  <li>One design system across riba.org and the RIBA Journal</li>
-                </ul>
               </div>
             </div>
           </div>
@@ -239,17 +239,16 @@
             <div class="carousel__pips"></div>
           </div>
           <div class="case__foot">
-            <!-- Phones show the first result as plain text; wider screens get the ticker tape, built from the results list -->
-            <p class="case__outcome">2.5&times; team growth</p>
+            <!-- The ticker tape is built from this list, strongest result first -->
+            <ul class="case__results" aria-label="Results">
+              <li>2.5&times; team growth</li>
+              <li>More than 4&times; team revenue</li>
+            </ul>
             <div class="tape" data-tape></div>
             <button class="case__toggle" type="button" aria-expanded="false" aria-controls="more-cantarus">More about this project</button>
             <div class="case__more" id="more-cantarus">
               <div class="case__more-inner">
                 <p class="case__body">Over seven years, progressing from Lead Designer to Creative Director, I built a multidisciplinary Experience Design function. I developed new services, grew the team&rsquo;s capabilities, led the agency&rsquo;s rebrand and drove the adoption of AI across the business.</p>
-                <ul class="case__results" aria-label="Results">
-                  <li>2.5&times; team growth</li>
-                  <li>More than 4&times; team revenue</li>
-                </ul>
               </div>
             </div>
           </div>
@@ -275,18 +274,17 @@
             <div class="carousel__pips"></div>
           </div>
           <div class="case__foot">
-            <!-- Phones show the first result as plain text; wider screens get the ticker tape, built from the results list -->
-            <p class="case__outcome">400% more accounts created in week one</p>
+            <!-- The ticker tape is built from this list, strongest result first -->
+            <ul class="case__results" aria-label="Results">
+              <li>400% more accounts created in week one</li>
+              <li>340,000 unique monthly users</li>
+              <li>4.7 App Store rating</li>
+            </ul>
             <div class="tape" data-tape></div>
             <button class="case__toggle" type="button" aria-expanded="false" aria-controls="more-frasers">More about this project</button>
             <div class="case__more" id="more-frasers">
               <div class="case__more-inner">
                 <p class="case__body">One app, one design system, over 15 retail brands. I led the UX and brand decisions behind a new mobile commerce experience, enabling brands from Sports Direct to Flannels to roll out their own experiences without ongoing agency support.</p>
-                <ul class="case__results" aria-label="Results">
-                  <li>400% more accounts created in week one</li>
-                  <li>340,000 unique monthly users</li>
-                  <li>4.7 App Store rating</li>
-                </ul>
               </div>
             </div>
           </div>
@@ -312,18 +310,17 @@
             <div class="carousel__pips"></div>
           </div>
           <div class="case__foot">
-            <!-- Phones show the first result as plain text; wider screens get the ticker tape, built from the results list -->
-            <p class="case__outcome">Since agreed a $5.3bn acquisition by Shield AI</p>
+            <!-- The ticker tape is built from this list, strongest result first -->
+            <ul class="case__results" aria-label="Results">
+              <li>Since agreed a $5.3bn acquisition by Shield AI</li>
+              <li>13 locales launched in year one</li>
+              <li>Delivered in three months</li>
+            </ul>
             <div class="tape" data-tape></div>
             <button class="case__toggle" type="button" aria-expanded="false" aria-controls="more-echodyne">More about this project</button>
             <div class="case__more" id="more-echodyne">
               <div class="case__more-inner">
                 <p class="case__body">A market leader that still looked like a startup. Rather than invest in a rebrand, I made the case for a new digital platform and a more confident expression of the existing brand. Delivered in three months, with 13 locales launched in year one.</p>
-                <ul class="case__results" aria-label="Results">
-                  <li>Since agreed a $5.3bn acquisition by Shield AI</li>
-                  <li>13 locales launched in year one</li>
-                  <li>Delivered in three months</li>
-                </ul>
               </div>
             </div>
           </div>
@@ -351,16 +348,15 @@
             <div class="carousel__pips"></div>
           </div>
           <div class="case__foot">
-            <!-- Phones show the first result as plain text; wider screens get the ticker tape, built from the results list -->
-            <p class="case__outcome">A mobile-first vision for football commerce</p>
+            <!-- The ticker tape is built from this list, strongest result first -->
+            <ul class="case__results" aria-label="Results">
+              <li>A mobile-first vision for football commerce</li>
+            </ul>
             <div class="tape" data-tape></div>
             <button class="case__toggle" type="button" aria-expanded="false" aria-controls="more-cfs">More about this project</button>
             <div class="case__more" id="more-cfs">
               <div class="case__more-inner">
                 <p class="case__body">Classic Football Shirts had outgrown its digital experience. I led the design of a new mobile app and its underlying design system, exploring gamified loyalty, immersive product storytelling and new ways to bring football culture into the shopping experience. The app was paused before launch.</p>
-                <ul class="case__results" aria-label="Results">
-                  <li>A mobile-first vision for football commerce</li>
-                </ul>
               </div>
             </div>
           </div>
@@ -386,17 +382,16 @@
             <div class="carousel__pips"></div>
           </div>
           <div class="case__foot">
-            <!-- Phones show the first result as plain text; wider screens get the ticker tape, built from the results list -->
-            <p class="case__outcome">Lexus Europe&rsquo;s first transactional ecommerce experience</p>
+            <!-- The ticker tape is built from this list, strongest result first -->
+            <ul class="case__results" aria-label="Results">
+              <li>Lexus Europe&rsquo;s first transactional ecommerce experience</li>
+              <li>Rolled out to retailers across Europe</li>
+            </ul>
             <div class="tape" data-tape></div>
             <button class="case__toggle" type="button" aria-expanded="false" aria-controls="more-lexus">More about this project</button>
             <div class="case__more" id="more-lexus">
               <div class="case__more-inner">
                 <p class="case__body">Lexus wanted to do something it had never done before: sell cars online. From customer journey mapping at its Brussels headquarters to designing the checkout experience, I led the design of its first transactional ecommerce journey for the UX Hybrid.</p>
-                <ul class="case__results" aria-label="Results">
-                  <li>Lexus Europe&rsquo;s first transactional ecommerce experience</li>
-                  <li>Rolled out to retailers across Europe</li>
-                </ul>
               </div>
             </div>
           </div>
