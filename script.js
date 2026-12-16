@@ -128,10 +128,13 @@
       frame = window.requestAnimationFrame(step);
     }
 
-    root.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse") { hovered = true; settle(); }
+    // Only when the mouse itself moves: scrolling a ticker under a still cursor doesn't stop it
+    root.addEventListener("pointermove", (e) => {
+      if (hovered || e.pointerType !== "mouse" || !(e.movementX || e.movementY)) return;
+      hovered = true;
+      settle();
     });
-    root.addEventListener("pointerleave", () => { hovered = false; settle(); });
+    root.addEventListener("pointerleave", () => { if (hovered) { hovered = false; settle(); } });
     moving.addEventListener("animationstart", () => settle(true));
     return { hold(on) { held = on; settle(); } };
   }
@@ -427,6 +430,21 @@
       foot: el.querySelector(".case__foot"),
     }));
 
+    // The tapes never stop. As a case arrives, and only while its tape can't be seen,
+    // wind it to two seconds before the first result reaches the left edge
+    const setLive = (c, on) => {
+      if (on && !c.el.classList.contains("is-live")) {
+        const tape = c.foot.querySelector(".tape");
+        const run = tape?.querySelector(".tape__track")?.getAnimations?.()[0];
+        const seen = run && [c.foot, tape, tape.firstElementChild]
+          .reduce((o, el) => o * getComputedStyle(el).opacity, 1);
+        if (run && seen < 0.05 && !tape.classList.contains("is-paused")) {
+          run.currentTime = Math.max(0, run.effect.getComputedTiming().duration - 2000);
+        }
+      }
+      c.el.classList.toggle("is-live", on);
+    };
+
     const updateWork = () => {
       const vh = window.innerHeight;
 
@@ -440,9 +458,9 @@
         tops.forEach((t, i) => { if (t <= SWITCH_AT) active = i; });
         const onScreen = panel > 0 && work.getBoundingClientRect().bottom > 0;
         cases.forEach((c, i) => {
+          setLive(c, i === active && onScreen);
           c.el.classList.toggle("is-active", i === active);
           c.el.classList.toggle("is-prev", i < active);
-          c.el.classList.toggle("is-live", i === active && onScreen);
           c.head.classList.toggle("is-on", i === active);
           c.foot.classList.toggle("is-on", i === active);
         });
@@ -453,7 +471,7 @@
             if (part.getBoundingClientRect().top < vh * 0.86) part.classList.add("is-on");
           });
           const r = c.foot.getBoundingClientRect();
-          c.el.classList.toggle("is-live", r.top < vh && r.bottom > 0);
+          setLive(c, r.top < vh && r.bottom > 0);
         });
       }
     };

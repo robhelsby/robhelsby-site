@@ -580,8 +580,9 @@ a { color: inherit; }
 @media (min-width: 48em) {
   .tape { display: flex; }
 }
-/* Holds still for a moment so the first result can be read, then rolls */
-.case.is-live .tape__track { animation: tape var(--tape-time, 20s) linear 1.8s infinite; }
+/* Always rolling, on screen or not, so it's never seen starting up.
+   script.js lines up the first result as each case arrives */
+.tape__track { animation: tape var(--tape-time, 20s) linear infinite; }
 @keyframes tape {
   to { transform: translateX(calc(var(--tape-shift) * -1)); }
 }
@@ -743,7 +744,7 @@ a { color: inherit; }
   .work.is-enhanced .is-on .tape__window {
     opacity: 1;
     transform: none;
-    transition: opacity 0.45s linear 0.3s, transform 0.8s var(--ease-out) 0.3s;
+    transition: opacity 0.45s linear 0.18s, transform 0.8s var(--ease-out) 0.18s;
   }
 
   .work.is-enhanced .case__media {
@@ -1917,7 +1918,7 @@ a { color: inherit; }
   .site-nav__link, .site-footer__link, .contact__hint,
   .contact__call-label,
   .carousel__cursor { transition: none !important; }
-  .case.is-live .tape__track { animation: none; }
+  .tape__track { animation: none; }
   .tape { cursor: default; }
   .tape__window { overflow-x: auto; }
   .tape__btn { display: none; }
