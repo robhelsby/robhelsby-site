@@ -3,7 +3,7 @@
    ========================================================= */
 (() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const desktop = window.matchMedia("(min-width: 64em)");
+  const desktop = window.matchMedia("(min-width: 62em)");
   const hero = document.querySelector(".hero");
 
   /* ---------------------------------------------------------
@@ -84,67 +84,23 @@
   }
 
   /* ---------------------------------------------------------
-     1. Hero slideshow - crossfade + slow zoom every 6s
+     1. Pause control for the logo ticker
      --------------------------------------------------------- */
-  const INTERVAL_MS = 6000;
-  const FADE_MS = 2400; // match --slide-fade in CSS
-
-  const slides = [...document.querySelectorAll(".hero__slide")];
-  let current = Math.max(0, slides.findIndex((s) => s.classList.contains("is-active")));
-  let timer = null;
   let heroVisible = true;
   let userPaused = false;
-
-  function advance() {
-    const prev = slides[current];
-    const nextIndex = (current + 1) % slides.length;
-    const next = slides[nextIndex];
-    if (!next.complete || next.naturalWidth === 0) return; // not loaded yet, try next tick
-
-    current = nextIndex;
-    loadSlide((current + 1) % slides.length);
-    slides.forEach((s) => s.classList.remove("is-prev"));
-    prev.classList.remove("is-active");
-    prev.classList.add("is-prev");
-    next.classList.add("is-active");
-
-    window.setTimeout(() => {
-      if (!prev.classList.contains("is-active")) prev.classList.remove("is-prev");
-    }, FADE_MS + 100);
-  }
-
-  // Only the first slide loads with the page. Each of the others is fetched
-  // one slide ahead of time, so nobody downloads images they never see.
-  function loadSlide(i) {
-    const s = slides[i];
-    if (!s || !s.dataset.src) return;
-    if (s.dataset.srcset) s.srcset = s.dataset.srcset;
-    s.src = s.dataset.src;
-    s.removeAttribute("data-src");
-    s.removeAttribute("data-srcset");
-  }
-  if (document.readyState === "complete") loadSlide(1);
-  else window.addEventListener("load", () => loadSlide(1), { once: true });
-
-  function syncSlideshow() {
-    const shouldRun =
-      slides.length > 1 && heroVisible && !userPaused && !document.hidden && !reduceMotion.matches;
-    if (shouldRun && !timer) timer = window.setInterval(advance, INTERVAL_MS);
-    if (!shouldRun && timer) {
-      window.clearInterval(timer);
-      timer = null;
-    }
-  }
-
 
   // Pause / play button
   const pauseBtn = document.querySelector(".hero__pause");
   pauseBtn?.addEventListener("click", () => {
     userPaused = !userPaused;
     hero.classList.toggle("is-paused", userPaused);
-    pauseBtn.setAttribute("aria-label", userPaused ? "Play hero animation" : "Pause hero animation");
-    syncSlideshow();
+    pauseBtn.setAttribute("aria-label", userPaused ? "Play client logos" : "Pause client logos");
     syncTicker();
+  });
+
+  // Text with a start date: swaps itself for the data-then wording from that day on
+  document.querySelectorAll("[data-from]").forEach((el) => {
+    if (new Date() >= new Date(`${el.dataset.from}T00:00:00`)) el.textContent = el.dataset.then;
   });
 
   /* ---------------------------------------------------------
@@ -152,14 +108,103 @@
      --------------------------------------------------------- */
   const TICKER_SPEED = 45; // pixels per second
 
+  // Tickers slow to a stop and ease back up to speed, rather than halting dead.
+  // Hovering stops them; hold(true) keeps them stopped until hold(false)
+  function glider(root, moving) {
+    const EASE_MS = 600;
+    let held = false;
+    let hovered = false;
+    let frame;
+    const animation = () => moving.getAnimations?.()[0];
+
+    function settle(instant) {
+      const anim = animation();
+      if (!anim) return;
+      window.cancelAnimationFrame(frame);
+      const from = anim.playbackRate;
+      const to = held || hovered ? 0 : 1;
+      if (instant || from === to) { anim.playbackRate = to; return; }
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / EASE_MS);
+        anim.playbackRate = from + (to - from) * (1 - (1 - t) ** 3);
+        if (t < 1) frame = window.requestAnimationFrame(step);
+      };
+      frame = window.requestAnimationFrame(step);
+    }
+
+    // Only when the mouse itself moves: scrolling a ticker under a still cursor doesn't stop it
+    root.addEventListener("pointermove", (e) => {
+      if (hovered || e.pointerType !== "mouse" || !(e.movementX || e.movementY)) return;
+      hovered = true;
+      settle();
+    });
+    root.addEventListener("pointerleave", () => { if (hovered) { hovered = false; settle(); } });
+    moving.addEventListener("animationstart", () => settle(true));
+    return { hold(on) { held = on; settle(); } };
+  }
+
   const ticker = document.querySelector("[data-ticker]");
   const track = ticker?.querySelector(".ticker__track");
   const list = track?.querySelector(".ticker__list");
   const originals = list ? [...list.children] : [];
+  if (track) glider(ticker, track);
 
   // Paused when the hero is off screen or the pause button is on
   function syncTicker() {
     ticker?.classList.toggle("is-paused", !heroVisible || userPaused);
+    syncStrip();
+  }
+
+  // Below desktop (and for reduced motion) the logos are a strip you can swipe.
+  // It drifts by itself until touched, then carries on a moment after you let go
+  const strip = { on: false, pos: 0, last: 0, frame: 0, resumeAt: 0, touching: false };
+
+  function stepStrip(now) {
+    strip.frame = window.requestAnimationFrame(stepStrip);
+    const dt = Math.min(0.1, (now - strip.last) / 1000);
+    strip.last = now;
+    const loop = list.offsetWidth;
+    if (strip.touching || now < strip.resumeAt) {
+      // Let people carry on swiping past either end
+      if (!strip.touching && ticker.scrollLeft <= 0) ticker.scrollLeft += loop;
+      else if (!strip.touching && ticker.scrollLeft >= loop) ticker.scrollLeft -= loop;
+      strip.pos = ticker.scrollLeft;
+      return;
+    }
+    strip.pos += TICKER_SPEED * dt;
+    if (strip.pos >= loop) strip.pos -= loop;
+    ticker.scrollLeft = strip.pos;
+  }
+
+  function syncStrip() {
+    if (!ticker) return;
+    strip.on = !desktop.matches || reduceMotion.matches;
+    ticker.classList.toggle("is-strip", strip.on);
+    if (strip.on) {
+      ticker.tabIndex = 0;
+      ticker.setAttribute("role", "group");
+      ticker.setAttribute("aria-label", "Client logos, scroll sideways for more");
+    } else {
+      ["tabindex", "role", "aria-label"].forEach((name) => ticker.removeAttribute(name));
+      ticker.scrollLeft = 0;
+    }
+    window.cancelAnimationFrame(strip.frame);
+    if (strip.on && heroVisible && !userPaused && !reduceMotion.matches) {
+      strip.pos = ticker.scrollLeft;
+      strip.last = performance.now();
+      strip.frame = window.requestAnimationFrame(stepStrip);
+    }
+  }
+
+  if (ticker) {
+    const rest = () => { strip.resumeAt = performance.now() + 2500; };
+    ticker.addEventListener("touchstart", () => { strip.touching = true; }, { passive: true });
+    ["touchend", "touchcancel"].forEach((type) =>
+      ticker.addEventListener(type, () => { strip.touching = false; rest(); }, { passive: true }));
+    ["wheel", "keydown", "pointerdown"].forEach((type) => ticker.addEventListener(type, rest, { passive: true }));
+    desktop.addEventListener("change", syncTicker);
+    reduceMotion.addEventListener("change", syncTicker);
   }
 
   function buildTicker() {
@@ -195,7 +240,6 @@
   const navLabel = nav.querySelector(".site-nav__label");
   const navToggle = nav.querySelector(".site-nav__toggle");
   const brand = document.querySelector(".brand");
-  const footer = document.querySelector(".site-footer");
 
   const links = [...nav.querySelectorAll('a[href^="#"]')];
   const targets = links
@@ -226,10 +270,8 @@
   // Which nav section is the reader in?
   function currentSectionId() {
     const line = window.innerHeight * 0.4;
-    let active = targets.find((t) => {
-      const b = t.getBoundingClientRect();
-      return b.top <= line && b.bottom > line;
-    });
+    // The last one passed stays current, so Experience also covers the testimonials
+    let active = targets.filter((t) => t.getBoundingClientRect().top <= line).pop();
     const atBottom =
       window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     if (atBottom) active = targets[targets.length - 1];
@@ -300,8 +342,8 @@
   function updateBrandTuck() {
     if (!brand) return;
     const y = window.scrollY;
-    if (desktop.matches) {
-      brand.classList.remove("is-tucked");
+    if (hero && y < hero.offsetHeight * 0.6) {
+      brand.classList.add("is-tucked");        // the headline already says the name
     } else if (y > lastScrollY + TUCK_THRESHOLD) {
       brand.classList.add("is-tucked");
     } else if (y < lastScrollY - TUCK_THRESHOLD) {
@@ -314,7 +356,6 @@
 
   function updateNav() {
     // Colours
-    nav.dataset.on = themeUnder(nav);
     if (brand) brand.dataset.on = themeUnder(brand);
     updateBrandTuck();
 
@@ -332,13 +373,7 @@
       else a.removeAttribute("aria-current");
     });
 
-    // Desktop: lift the rail so it never sits on top of the footer
-    if (desktop.matches) {
-      const overlap = footer ? Math.max(0, window.innerHeight - footer.getBoundingClientRect().top) : 0;
-      nav.style.translate = overlap ? `0 ${-overlap}px` : "";
-      return;
-    }
-    nav.style.translate = "";
+    if (desktop.matches) return;
 
     // Mobile bar state
     if (id) setLabel(linkFor(id).textContent.trim());
@@ -382,128 +417,298 @@
   });
 
   /* ---------------------------------------------------------
-     4. Media carousels - tap, drag or use the pips
+     4. Work - locked text, scrolling images
      --------------------------------------------------------- */
-  /* ---------------------------------------------------------
-     Case study gallery - full-screen view of carousel media
-     --------------------------------------------------------- */
-  const gallery = (() => {
-    const ICONS = {
-      close: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>',
-      prev: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>',
-      next: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>',
-    };
-    let dialog, stage, counter;
-    let slides = [];
-    let index = 0;
-    let label = "";
-    let onClose = null;
-    let swipeX = null;
-    let swiped = false;
-    let openedAt = 0;
+  const work = document.querySelector(".work");
 
-    function build() {
-      dialog = document.createElement("dialog");
-      dialog.className = "gallery";
-      dialog.innerHTML = `
-        <div class="gallery__stage"></div>
-        <p class="gallery__count" aria-live="polite"></p>
-        <button class="gallery__btn gallery__close" type="button" aria-label="Close">${ICONS.close}</button>
-        <button class="gallery__btn gallery__prev" type="button" aria-label="Previous">${ICONS.prev}</button>
-        <button class="gallery__btn gallery__next" type="button" aria-label="Next">${ICONS.next}</button>`;
-      document.body.appendChild(dialog);
-      stage = dialog.querySelector(".gallery__stage");
-      counter = dialog.querySelector(".gallery__count");
+  if (work) {
+    const SWITCH_AT = 0.5;    // the next case takes over when its image passes half way up the window
+    const FADE_FROM = 0.56;   // the text and the first image fade in together as that image
+    const FADE_TO = 0.34;     // rises between these two points
 
-      dialog.querySelector(".gallery__close").addEventListener("click", () => dialog.close());
-      dialog.querySelector(".gallery__prev").addEventListener("click", () => show(index - 1));
-      dialog.querySelector(".gallery__next").addEventListener("click", () => show(index + 1));
+    const grid = work.querySelector(".work__grid");
+    const locked = window.matchMedia("(min-width: 62em) and (min-height: 37.5em)");   // keep in step with the CSS
+    const cases = [...work.querySelectorAll(".case")].map((el) => ({
+      el,
+      head: el.querySelector(".case__head"),
+      media: el.querySelector(".case__media"),
+      foot: el.querySelector(".case__foot"),
+    }));
 
-      dialog.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight") { e.preventDefault(); show(index + 1); }
-        if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); }
-      });
-
-      // Clicking the dark area around the media closes it (but not straight after a swipe)
-      dialog.addEventListener("click", (e) => {
-        if (swiped) { swiped = false; return; }
-        if (performance.now() - openedAt < 400) return; // the tap that opened it
-        if (e.target === dialog || e.target === stage) dialog.close();
-      });
-
-      // Swipe left / right on touch
-      stage.addEventListener("pointerdown", (e) => {
-        if (e.pointerType !== "mouse") swipeX = { x: e.clientX, y: e.clientY };
-      });
-      stage.addEventListener("pointerup", (e) => {
-        if (!swipeX) return;
-        const dx = e.clientX - swipeX.x;
-        const dy = e.clientY - swipeX.y;
-        swipeX = null;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-          swiped = true;
-          show(index + (dx < 0 ? 1 : -1));
+    // The tapes never stop. As a case arrives, and only while its tape can't be seen,
+    // wind it to two seconds before the first result reaches the left edge
+    const setLive = (c, on) => {
+      if (on && !c.el.classList.contains("is-live")) {
+        const tape = c.foot.querySelector(".tape");
+        const run = tape?.querySelector(".tape__track")?.getAnimations?.()[0];
+        const seen = run && [c.foot, tape, tape.firstElementChild]
+          .reduce((o, el) => o * getComputedStyle(el).opacity, 1);
+        if (run && seen < 0.05 && !tape.classList.contains("is-paused")) {
+          run.currentTime = Math.max(0, run.effect.getComputedTiming().duration - 2000);
         }
-      });
-      stage.addEventListener("pointercancel", () => { swipeX = null; });
-
-      dialog.addEventListener("close", () => {
-        stage.replaceChildren();
-        docEl.classList.remove("gallery-open");
-        onClose?.(index);
-      });
-    }
-
-    function media(s) {
-      let el;
-      if (s.type === "video") {
-        el = document.createElement("video");
-        el.src = s.src;
-        if (s.poster) el.poster = s.poster;
-        el.muted = true;
-        el.loop = true;
-        el.playsInline = true;
-        el.setAttribute("aria-label", s.alt);
-        if (reduceMotion.matches) el.controls = true;
-        else el.autoplay = true;
-      } else {
-        el = new Image();
-        el.src = s.src;
-        el.alt = s.alt;
-        el.decoding = "async";
       }
-      el.className = "gallery__media";
-      el.draggable = false;
-      return el;
-    }
+      c.el.classList.toggle("is-live", on);
+    };
 
-    function show(i) {
-      index = (i + slides.length) % slides.length;
-      const el = media(slides[index]);
-      stage.replaceChildren(el);
-      if (el.tagName === "VIDEO" && el.autoplay) el.play().catch(() => {});
-      counter.textContent = `${label} – ${index + 1} / ${slides.length}`;
-      // Fetch the neighbours so moving on is instant
-      [index + 1, index - 1].forEach((n) => {
-        const s = slides[(n + slides.length) % slides.length];
-        if (s.type === "image") new Image().src = s.src;
+    const updateWork = () => {
+      const vh = window.innerHeight;
+
+      if (locked.matches) {
+        const tops = cases.map((c) => c.media.getBoundingClientRect().top / vh);
+        const panel = Math.min(1, Math.max(0, (FADE_FROM - tops[0]) / (FADE_FROM - FADE_TO)));
+        grid.style.setProperty("--panel", panel.toFixed(3));
+        grid.style.setProperty("--brand", Math.min(1, Math.max(0, (0.42 - tops[0]) / 0.1)).toFixed(3));
+
+        let active = 0;
+        tops.forEach((t, i) => { if (t <= SWITCH_AT) active = i; });
+        const onScreen = panel > 0 && work.getBoundingClientRect().bottom > 0;
+        cases.forEach((c, i) => {
+          setLive(c, i === active && onScreen);
+          c.el.classList.toggle("is-active", i === active);
+          c.el.classList.toggle("is-prev", i < active);
+          c.head.classList.toggle("is-on", i === active);
+          c.foot.classList.toggle("is-on", i === active);
+        });
+      } else {
+        // Stacked or side by side: each part rises in once, as it scrolls into view
+        cases.forEach((c) => {
+          [c.head, c.media, c.foot].forEach((part) => {
+            if (part.getBoundingClientRect().top < vh * 0.86) part.classList.add("is-on");
+          });
+          const r = c.foot.getBoundingClientRect();
+          setLive(c, r.top < vh && r.bottom > 0);
+        });
+      }
+    };
+
+    let workTicking = false;
+    const queueWork = () => {
+      if (workTicking) return;
+      workTicking = true;
+      window.requestAnimationFrame(() => {
+        workTicking = false;
+        updateWork();
       });
-    }
+    };
 
-    function open(items, start, name, done) {
-      if (!dialog) build();
-      slides = items;
-      label = name;
-      onClose = done;
-      docEl.classList.add("gallery-open");
-      openedAt = performance.now();
-      dialog.showModal();
-      show(start);
-    }
+    work.classList.add("is-enhanced");
+    updateWork();
+    window.addEventListener("scroll", queueWork, { passive: true });
+    window.addEventListener("resize", queueWork);
+    window.addEventListener("load", queueWork, { once: true });
+    locked.addEventListener("change", () => {
+      cases.forEach((c) => {
+        c.el.classList.remove("is-active", "is-prev", "is-live");
+        [c.head, c.media, c.foot].forEach((part) => part.classList.remove("is-on"));
+      });
+      updateWork();
+    });
 
-    return { open };
-  })();
+    // Phones: "More about this project" opens the description in place
+    work.querySelectorAll(".case__toggle").forEach((button) => {
+      const more = document.getElementById(button.getAttribute("aria-controls"));
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") !== "true";
+        button.setAttribute("aria-expanded", String(open));
+        button.textContent = open ? "Less about this project" : "More about this project";
+        more.classList.toggle("is-open", open);
+      });
+    });
+  }
 
+  /* ---------------------------------------------------------
+     Results ticker tape - built from each case's results list.
+     Hover holds it; a tap or click pauses it until tapped again
+     --------------------------------------------------------- */
+  const TAPE_SPEED = 38; // pixels per second
+
+  document.querySelectorAll("[data-tape]").forEach((tape) => {
+    const results = [...tape.parentElement.querySelectorAll(".case__results li")].map((li) => li.textContent);
+    if (!results.length) { tape.remove(); return; }
+
+    tape.innerHTML = `
+      <div class="tape__window" aria-hidden="true"><div class="tape__track"></div></div>
+      <button class="tape__btn" type="button" aria-label="Pause results">
+        <svg class="tape__pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.5" height="9" rx="0.5"/><rect x="7.5" y="1.5" width="2.5" height="9" rx="0.5"/></svg>
+        <svg class="tape__play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.500v9l7.500-4.500z"/></svg>
+      </button>`;
+    const tapeTrack = tape.querySelector(".tape__track");
+    const button = tape.querySelector(".tape__btn");
+
+    const addGroup = () => {
+      const group = document.createElement("div");
+      group.className = "tape__group";
+      results.forEach((text) => {
+        const item = document.createElement("span");
+        item.textContent = text;
+        group.appendChild(item);
+      });
+      tapeTrack.appendChild(group);
+      return group;
+    };
+    const first = addGroup();
+
+    // Enough copies to fill the bar however short the results are
+    const fill = () => {
+      const width = first.offsetWidth;
+      if (!width) return;
+      const copies = Math.ceil(tape.clientWidth / width) + 1;
+      while (tapeTrack.children.length < copies) addGroup();
+      tape.style.setProperty("--tape-shift", `${width}px`);
+      tape.style.setProperty("--tape-time", `${width / TAPE_SPEED}s`);
+    };
+    fill();
+    document.fonts?.ready.then(fill);
+    window.addEventListener("resize", fill);
+
+    const glide = glider(tape, tapeTrack);
+    tape.addEventListener("click", () => {
+      if (reduceMotion.matches) return;
+      const paused = tape.classList.toggle("is-paused");
+      glide.hold(paused);
+      button.setAttribute("aria-label", paused ? "Play results" : "Pause results");
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Testimonials - one at a time below desktop width. Native sideways
+     scrolling does the swiping; these are the buttons and the count
+     --------------------------------------------------------- */
+  const voices = document.querySelector(".voices");
+
+  if (voices) {
+    const scroller = voices.querySelector(".voices__grid");
+    const quotes = [...voices.querySelectorAll(".voice")];
+    const pad = (n) => String(n).padStart(2, "0");
+    let at = 0;
+
+    const controls = document.createElement("div");
+    controls.className = "voices__nav";
+    controls.innerHTML = `
+      <button class="voices__btn" type="button" aria-label="Previous testimonial"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+      <button class="voices__btn" type="button" aria-label="Next testimonial"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      <p class="voices__count" aria-hidden="true"></p>
+      <p class="visually-hidden" aria-live="polite"></p>`;
+    voices.appendChild(controls);
+    const [prevBtn, nextBtn] = controls.querySelectorAll("button");
+    const [count, status] = controls.querySelectorAll("p");
+
+    const paint = () => {
+      count.textContent = `${pad(at + 1)} / ${pad(quotes.length)}`;
+      prevBtn.setAttribute("aria-disabled", String(at === 0));
+      nextBtn.setAttribute("aria-disabled", String(at === quotes.length - 1));
+    };
+    const step = (by) => {
+      const to = Math.min(quotes.length - 1, Math.max(0, at + by));
+      if (to === at) return;
+      scroller.scrollTo({ left: to * scroller.clientWidth, behavior: reduceMotion.matches ? "auto" : "smooth" });
+      status.textContent = `Testimonial ${to + 1} of ${quotes.length}, ${quotes[to].querySelector(".voice__name").textContent}`;
+    };
+    prevBtn.addEventListener("click", () => step(-1));
+    nextBtn.addEventListener("click", () => step(1));
+    scroller.addEventListener("scroll", () => {
+      const now = Math.round(scroller.scrollLeft / scroller.clientWidth);
+      if (now !== at) { at = now; paint(); }
+    }, { passive: true });
+
+    const setUp = () => {
+      const on = !desktop.matches;
+      voices.classList.toggle("is-carousel", on);
+      const set = (el, attrs) => Object.entries(attrs).forEach(([k, v]) =>
+        on ? el.setAttribute(k, v) : el.removeAttribute(k));
+      set(scroller, { role: "region", "aria-roledescription": "carousel", "aria-label": "Testimonials", tabindex: "0" });
+      quotes.forEach((q, i) => set(q, { role: "group", "aria-roledescription": "slide", "aria-label": `${i + 1} of ${quotes.length}` }));
+      if (on) scroller.scrollLeft = at * scroller.clientWidth;
+      paint();
+    };
+    setUp();
+    desktop.addEventListener("change", setUp);
+    window.addEventListener("resize", () => {
+      if (!desktop.matches) scroller.scrollLeft = at * scroller.clientWidth;   // stay on the same quote when rotated
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Reveals - anything with data-reveal animates in once, as it scrolls into view.
+     Without this script, or with reduced motion, everything simply shows
+     --------------------------------------------------------- */
+  // Break plain-text elements into the lines they're sitting on, animate
+  // those, then put the original text back so it can reflow and be selected
+  function riseLines(el) {
+    const blocks = el.children.length ? [...el.children] : [el];
+    let n = 0;
+    const originals = blocks.map((block) => {
+      const node = block.firstChild;
+      const text = node.textContent;
+      const lines = [];
+      const range = document.createRange();
+      let lastTop = null;
+      for (const word of text.matchAll(/\S+/g)) {
+        range.setStart(node, word.index);
+        range.setEnd(node, word.index + word[0].length);
+        const top = range.getBoundingClientRect().top;
+        if (lastTop === null || Math.abs(top - lastTop) > 4) {
+          lines.push([]);
+          lastTop = top;
+        }
+        lines[lines.length - 1].push(word[0]);
+      }
+      return { block, text, lines };
+    });
+    originals.forEach(({ block, lines }) => {
+      block.replaceChildren(...lines.flatMap((words) => {
+        const line = document.createElement("span");
+        line.className = "ln";
+        const inner = document.createElement("span");
+        inner.textContent = words.join(" ");
+        inner.style.setProperty("--l", n++);
+        line.appendChild(inner);
+        return [line, document.createTextNode(" ")];
+      }));
+    });
+    window.setTimeout(() => {
+      originals.forEach(({ block, text }) => { block.textContent = text; });
+    }, 1600 + n * 80);
+  }
+
+  if ("IntersectionObserver" in window && !reduceMotion.matches) {
+    const parts = [...document.querySelectorAll("[data-reveal]")];
+    docEl.classList.add("reveals");
+    document.querySelectorAll('[data-reveal="fade"]').forEach((list) =>
+      [...list.children].forEach((item, i) => item.style.setProperty("--i", i))
+    );
+    const play = (el) => {
+      if (el.classList.contains("is-in")) return;
+      reveal.unobserve(el);
+      if (el.dataset.reveal === "lines") riseLines(el);
+      el.classList.add("is-in");
+      // Once the testimonial carousel is in view, have the other slides ready to swipe to
+      if (el.closest(".voices.is-carousel .voice")) {
+        parts.filter((p) => p.closest(".voice") && !el.closest(".voice").contains(p) && !p.classList.contains("is-in"))
+          .forEach((p) => { reveal.unobserve(p); p.classList.add("is-in"); });
+      }
+    };
+    const reveal = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) play(entry.target); });
+    }, { rootMargin: "0px 0px -18% 0px" });
+    // At the very end of the page nothing can scroll any higher, so finish off whatever's left
+    const footer = document.querySelector(".site-footer");
+    const end = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      document.querySelectorAll(".contact [data-reveal]").forEach(play);
+      end.disconnect();
+    }, { threshold: 0.9 });
+
+    // Wait for the fonts, so lines break where they'll finally sit
+    (document.fonts?.ready ?? Promise.resolve()).then(() => {
+      parts.forEach((el) => reveal.observe(el));
+      if (footer) end.observe(footer);
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Media carousels - drag, tap or use the pips
+     --------------------------------------------------------- */
   function initCarousel(root) {
     const viewport = root.querySelector(".carousel__viewport");
     const track = root.querySelector(".carousel__track");
@@ -540,7 +745,7 @@
       root.classList.add("is-single");
     } else {
       viewport.tabIndex = 0;
-      viewport.setAttribute("aria-label", `${label} media. Use the arrow keys to browse, or Enter to enlarge.`);
+      viewport.setAttribute("aria-label", `${label} media. Use the arrow keys to browse.`);
     }
 
     // Only the visible slide's video plays, and only while on screen
@@ -548,8 +753,13 @@
       items.forEach((item, i) => {
         const video = item.querySelector("video");
         if (!video) return;
-        if (i === index && inView && !reduceMotion.matches) video.play().catch(() => {});
-        else video.pause();
+        video.muted = true; // Safari only autoplays when this is set in code as well
+        if (i === index && inView && !reduceMotion.matches) {
+          video.play().catch(() => {
+            // Refused (an iPhone in Low Power Mode, say): try again when the page is next tapped
+            if (video.paused) window.addEventListener("pointerup", syncVideos, { once: true });
+          });
+        } else video.pause();
       });
     }
 
@@ -582,22 +792,7 @@
       syncVideos();
     }
 
-    // Open the full-screen gallery at the current slide
-    function enlarge() {
-      const list = items.map((item) => {
-        const m = item.querySelector("img, video");
-        return {
-          type: m.tagName === "VIDEO" ? "video" : "image",
-          src: m.dataset.src || m.getAttribute("src"),          // the full 1600px file
-          poster: m.dataset.poster || m.getAttribute("poster"),
-          alt: m.getAttribute("alt") || m.getAttribute("aria-label") || "",
-        };
-      });
-      items.forEach((item) => item.querySelector("video")?.pause());
-      gallery.open(list, index, label, (last) => goTo(last, last !== index));
-    }
-
-    // Pointer handling: a tap opens the gallery, a horizontal drag swipes
+    // Pointer handling: drag sideways to move through the slides
     let pointerId = null;
     let startX = 0;
     let startY = 0;
@@ -657,11 +852,11 @@
       axis = null;
     }
 
-    // A tap or click (not the end of a drag) opens the gallery
+    // A tap or click (not the end of a drag) moves on to the next slide
     let dragged = false;
     viewport.addEventListener("click", () => {
       if (dragged) { dragged = false; return; }
-      enlarge();
+      if (count > 1) goTo(index + 1);
     });
 
     viewport.addEventListener("pointerup", (e) => release(e, false));
@@ -670,7 +865,6 @@
     viewport.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") { e.preventDefault(); goTo(index + 1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); goTo(index - 1); }
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); enlarge(); }
     });
 
     if ("IntersectionObserver" in window) {
@@ -685,7 +879,7 @@
       const cursor = document.createElement("span");
       cursor.className = "carousel__cursor";
       cursor.setAttribute("aria-hidden", "true");
-      cursor.textContent = "View";
+      cursor.textContent = "Drag";
       viewport.appendChild(cursor);
       root.classList.add("has-cursor");
 
@@ -937,7 +1131,7 @@
         if (!entry.isIntersecting) return;
         goals.classList.add("is-inview");
         goalsObserver.disconnect();
-      }, { threshold: 0.1 });   // start drawing as soon as the list comes into view
+      }, { rootMargin: "0px 0px -18% 0px" });   // in step with the other reveals
       goalsObserver.observe(goals);
     }
 
@@ -1033,13 +1227,9 @@
     new IntersectionObserver(([entry]) => {
       heroVisible = entry.isIntersecting;
       syncTicker();
-      brand?.classList.toggle("is-visible", !heroVisible);
-      syncSlideshow();
     }).observe(hero);
   }
 
-  document.addEventListener("visibilitychange", syncSlideshow);
-  reduceMotion.addEventListener("change", syncSlideshow);
   desktop.addEventListener("change", updateNav);
   window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -1057,8 +1247,8 @@
   });
 
   buildTicker();
+  syncTicker();
   updateNav();
-  syncSlideshow();
   // Positions shift slightly once fonts and images arrive, so measure again
   window.addEventListener("load", updateNav, { once: true });
 })();
