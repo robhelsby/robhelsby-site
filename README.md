@@ -112,6 +112,9 @@ ffmpeg -i input.mp4 -c:v copy -an -movflags +faststart client-NN.mp4
 - **Favicon:** `rh-favicon.png` (512px) is the master. The 32, 180 and 192px files are exported from it.
 - **Titles and descriptions:** in the `<head>` of each page. If the job title or intro changes, update the `og:`, `twitter:` and `application/ld+json` versions too.
 
+### "Rob Helsby" (top left)
+Follows the page all the way down and links back to the top. It's pink over sections marked `data-theme="dark"` and black over `data-theme="light"`. Content fades out beneath it as it scrolls past: see "Content fades out" in `styles.css`.
+
 ### Portfolio and CV downloads
 Replace `assets/rob-helsby-portfolio.pdf` or `assets/rob-helsby-cv.pdf`, keeping the same file name, then raise the `?v=` number on its link in `index.html` so returning visitors get the new version.
 
