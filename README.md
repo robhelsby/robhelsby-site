@@ -157,7 +157,6 @@ Please keep these habits; they're why the page is fast.
 
 **Files needed**
 
-- [ ] Portfolio PDF re-exported: goals 01 and 03 are blank on page 2. Ideally under 10MB.
 - [ ] Link-preview image, 1200x630 JPG, under 300KB. The current one is the old green design and says Independent Design Director.
 - [ ] Favicon, 512x512 PNG. The current one is the old green. Export 32, 180 and 192px versions from it.
 - [ ] Frasers Group case study logo: white on transparent, about 416px wide, PNG. Currently a white tile.
