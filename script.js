@@ -334,8 +334,8 @@
   function updateBrandTuck() {
     if (!brand) return;
     const y = window.scrollY;
-    if (desktop.matches) {
-      brand.classList.remove("is-tucked");
+    if (hero && y < hero.offsetHeight * 0.6) {
+      brand.classList.add("is-tucked");        // the headline already says the name
     } else if (y > lastScrollY + TUCK_THRESHOLD) {
       brand.classList.add("is-tucked");
     } else if (y < lastScrollY - TUCK_THRESHOLD) {

@@ -55,7 +55,7 @@ Then open http://localhost:8000.
 | 480px (`30em`) | Larger headline |
 | 768px (`48em`) | Tablet: case studies, Approach and goals go side by side |
 | 992px (`62em`) | Desktop: case study text locks on the left, all testimonials on show, nav always open |
-| 1920px (`120em`) | Monitor: larger headline, 64px margins |
+| 1920px (`120em`) | Monitor: margins reach their full 64px |
 
 The locked case study layout also needs a window at least 600px tall (`37.5em`). That query is in `styles.css` and in `script.js` (`locked`), so change both together.
 
@@ -66,7 +66,10 @@ The locked case study layout also needs a window at least 600px tall (`37.5em`).
 All of these are edits to `index.html` unless stated.
 
 ### Availability line
-Search for `Available for collaborations`. It sits under the hero button.
+Search for `Available for collaborations`. It sits opposite the hero button, or under it on phones.
+
+### Headline
+On desktop the headline is sized so its first line runs from margin to margin. If you change the wording, also change `16.1` in `.hero__title` (`styles.css`): it is the width of the first line in ems.
 
 ### Client logos (ticker)
 - **Files:** white on a transparent 160×107px canvas, in `assets/images/logos/`.
@@ -106,7 +109,7 @@ Replace `assets/rob-helsby-portfolio.pdf` or `assets/rob-helsby-cv.pdf`, keeping
 - **Speed:** in `script.js`, `FRAME_MS` (0.5 seconds per face).
 
 ### Approach (What to hire me for)
-Each of Direction, Strategy and Craft is an `<article class="offer">`. Images are in `assets/images/approach/`, portrait, ideally 1200x1590 WebP.
+Each of Direction, Strategy and Craft is an `<article class="offer">`. Images are in `assets/images/approach/`, portrait, ideally 1200x1600 WebP.
 
 ### Motion (data-reveal)
 Add `data-reveal` to anything that should animate in as it scrolls into view: `lines` (plain text, rising line by line), `pop` (a big title; wrap the text in a `<span>`), `fade` (a row of small items), `image` or `rule`. Each plays once. `lines` only works on plain text, so don't put links or bold inside it. Keep `pop` for the few biggest moments.
@@ -152,10 +155,26 @@ Please keep these habits; they're why the page is fast.
 
 ## Before launch
 
-- [ ] Add the registered office address to the footer (Companies House requirement).
-- [ ] Re-export the portfolio: goals 01 and 03 are blank on page 2.
-- [ ] Replace the low-resolution images: the first Cantarus slide and the three Approach images.
-- [ ] New link-preview image (`assets/images/site/rh-opengraph.jpg`): it still says Independent Design Director. Bump its `?v=` afterwards.
-- [ ] Check both case study videos play on iPhone Safari and desktop Chrome.
+**Files needed**
+
+- [ ] Portfolio PDF re-exported: goals 01 and 03 are blank on page 2. Ideally under 10MB.
+- [ ] Link-preview image, 1200x630 JPG, under 300KB. The current one is the old green design and says Independent Design Director.
+- [ ] Cantarus slide 1 (two people on the sofa), 1600x900. Currently 908x511.
+- [ ] Approach images, 1200x1600 portrait: Direction (currently 570x760), Strategy (670x893) and Craft (951x1265).
+
+**Details needed**
+
+- [ ] Registered office address for the footer (a legal requirement for a limited company's website).
+- [ ] Analytics: which tool, if any.
+
+**Checks**
+
+- [ ] iPhone Safari, an Android phone, an iPad and desktop Safari, including both case study videos.
+- [ ] Email copy, Calendly booking, and the portfolio and CV downloads on the Netlify preview.
+
+**On launch day**
+
+- [ ] Update the date in `sitemap.xml`.
 - [ ] Delete unused files: `assets/fav/`, `assets/images/rh-opengraph.jpg`, `assets/images/site/footer-glow.png`, `footer-glow.webp`, `assets/images/hero/`, `assets/images/testimonials/claudia-federico.webp`, `assets/images/about/headshots/rh-medley.gif`, and the placeholder files `gdgd` and `ysgs`.
-- [ ] Check the link preview with LinkedIn's Post Inspector after launch.
+- [ ] Merge `redesign-2026` into `main`.
+- [ ] Refresh the link preview with LinkedIn's Post Inspector.

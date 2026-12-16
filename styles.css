@@ -151,8 +151,8 @@ a { color: inherit; }
 @media (min-width: 30em) {
   .hero__title { font-size: clamp(2.5rem, min(7.2vw, 12svh), 4rem); }
 }
-@media (min-width: 48em) {
-  .hero__br { display: inline; }
+@media (min-width: 48em) and (max-width: 61.99em) {
+  .hero__br--tablet { display: inline; }
 }
 
 .hero__name { color: var(--pink); }
@@ -180,24 +180,37 @@ a { color: inherit; }
   letter-spacing: 0.02em;
 }
 
-@media (min-width: 62em) {
-  .hero { padding-bottom: 5.5625rem; }
-  /* scales with width, but never too tall for short screens */
-  .hero__title { font-size: clamp(2.5rem, min(max(4.69vw, 3.25rem), 7.25svh), 6rem); }
-  .hero__intro { font-size: clamp(1.25rem, min(2.19vw, 3.4svh), 2.5rem); }
+/* From tablet up: location and availability sit on the right, level with the button */
+@media (min-width: 48em) {
+  .hero__body {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    column-gap: 2rem;
+  }
+  .hero__title,
+  .hero__intro { grid-column: 1 / -1; }
+  .hero__actions,
+  .hero__meta { align-self: end; }
+  .hero__meta { margin: 0; }
 }
 
-@media (min-width: 120em) {
+/* Desktop: two lines, sized so the first runs from margin to margin */
+@media (min-width: 62em) {
+  .hero { padding-bottom: 5.5625rem; }
+  .hero__body {
+    container-type: inline-size;
+    padding-top: calc(clamp(4rem, 17svh, 14rem) + max(0px, (100svh - 43.75rem) * 0.16));   /* sits lower on tall screens */
+  }
+  .hero__br--wide { display: inline; }
   .hero__title {
-    max-width: 68.75rem;
-    font-size: clamp(4rem, min(4.69vw, 8.4svh), 5.8rem);
+    max-width: none;
+    font-size: 5.5vw;                          /* fallback */
+    font-size: min(calc(100cqi / 16.1), 17svh);   /* 16.1 = width of line one, in ems */
+    white-space: nowrap;
   }
-  .hero__intro {
-    max-width: 43.75rem;
-    font-size: clamp(1.5rem, 3svh, 1.875rem);
-    text-wrap: balance;
-  }
-  .hero__break { display: none; }
+  .hero__intro { font-size: clamp(1.25rem, min(2.19vw, 3.4svh), 2.5rem); }
+  .hero__meta { font-size: clamp(0.8125rem, 0.97vw, 1.125rem); }
 }
 
 /* Phones on their side: smaller, so the button sits clear of the nav */
@@ -1664,7 +1677,7 @@ a { color: inherit; }
 }
 
 /* Mobile: stays put, but tucks away while scrolling down (set by JS).
-   Desktop: scrolls away with the hero, so it never sits over the content. */
+   Not shown at the very top, where the headline already says the name. */
 @media (max-width: 61.99em) {
   .brand.is-tucked {
     opacity: 0;
@@ -1674,7 +1687,7 @@ a { color: inherit; }
   }
 }
 @media (min-width: 62em) {
-  .brand { position: absolute; }
+  .brand { display: none; }        /* the case studies have their own (.work__brand) */
 }
 .brand:focus-visible {
   outline: 2px solid currentColor;
@@ -1895,7 +1908,7 @@ a { color: inherit; }
 .intro-play .ticker {
   animation: intro-fade 1.2s ease-out calc(var(--intro-after, 900ms) + 280ms) both;
 }
-.intro-play :is(.site-nav, .brand:not(.is-tucked)) {
+.intro-play .site-nav {
   /* "backwards", not "both": a finished fade that still holds opacity stops the nav blurring what's behind it */
   animation: intro-fade 1s ease-out calc(var(--intro-after, 900ms) + 200ms) backwards;
 }
