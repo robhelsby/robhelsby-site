@@ -3,7 +3,7 @@
    ========================================================= */
 (() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const desktop = window.matchMedia("(min-width: 64em)");
+  const desktop = window.matchMedia("(min-width: 62em)");
   const hero = document.querySelector(".hero");
 
   /* ---------------------------------------------------------
@@ -145,6 +145,58 @@
   // Paused when the hero is off screen or the pause button is on
   function syncTicker() {
     ticker?.classList.toggle("is-paused", !heroVisible || userPaused);
+    syncStrip();
+  }
+
+  // Below desktop (and for reduced motion) the logos are a strip you can swipe.
+  // It drifts by itself until touched, then carries on a moment after you let go
+  const strip = { on: false, pos: 0, last: 0, frame: 0, resumeAt: 0, touching: false };
+
+  function stepStrip(now) {
+    strip.frame = window.requestAnimationFrame(stepStrip);
+    const dt = Math.min(0.1, (now - strip.last) / 1000);
+    strip.last = now;
+    const loop = list.offsetWidth;
+    if (strip.touching || now < strip.resumeAt) {
+      // Let people carry on swiping past either end
+      if (!strip.touching && ticker.scrollLeft <= 0) ticker.scrollLeft += loop;
+      else if (!strip.touching && ticker.scrollLeft >= loop) ticker.scrollLeft -= loop;
+      strip.pos = ticker.scrollLeft;
+      return;
+    }
+    strip.pos += TICKER_SPEED * dt;
+    if (strip.pos >= loop) strip.pos -= loop;
+    ticker.scrollLeft = strip.pos;
+  }
+
+  function syncStrip() {
+    if (!ticker) return;
+    strip.on = !desktop.matches || reduceMotion.matches;
+    ticker.classList.toggle("is-strip", strip.on);
+    if (strip.on) {
+      ticker.tabIndex = 0;
+      ticker.setAttribute("role", "group");
+      ticker.setAttribute("aria-label", "Client logos, scroll sideways for more");
+    } else {
+      ["tabindex", "role", "aria-label"].forEach((name) => ticker.removeAttribute(name));
+      ticker.scrollLeft = 0;
+    }
+    window.cancelAnimationFrame(strip.frame);
+    if (strip.on && heroVisible && !userPaused && !reduceMotion.matches) {
+      strip.pos = ticker.scrollLeft;
+      strip.last = performance.now();
+      strip.frame = window.requestAnimationFrame(stepStrip);
+    }
+  }
+
+  if (ticker) {
+    const rest = () => { strip.resumeAt = performance.now() + 2500; };
+    ticker.addEventListener("touchstart", () => { strip.touching = true; }, { passive: true });
+    ["touchend", "touchcancel"].forEach((type) =>
+      ticker.addEventListener(type, () => { strip.touching = false; rest(); }, { passive: true }));
+    ["wheel", "keydown", "pointerdown"].forEach((type) => ticker.addEventListener(type, rest, { passive: true }));
+    desktop.addEventListener("change", syncTicker);
+    reduceMotion.addEventListener("change", syncTicker);
   }
 
   function buildTicker() {
@@ -367,16 +419,18 @@
     const FADE_TO = 0.34;     // rises between these two points
 
     const grid = work.querySelector(".work__grid");
+    const locked = window.matchMedia("(min-width: 62em) and (min-height: 37.5em)");   // keep in step with the CSS
     const cases = [...work.querySelectorAll(".case")].map((el) => ({
       el,
-      text: el.querySelector(".case__text"),
+      head: el.querySelector(".case__head"),
       media: el.querySelector(".case__media"),
+      foot: el.querySelector(".case__foot"),
     }));
 
     const updateWork = () => {
       const vh = window.innerHeight;
 
-      if (desktop.matches) {
+      if (locked.matches) {
         const tops = cases.map((c) => c.media.getBoundingClientRect().top / vh);
         const panel = Math.min(1, Math.max(0, (FADE_FROM - tops[0]) / (FADE_FROM - FADE_TO)));
         grid.style.setProperty("--panel", panel.toFixed(3));
@@ -389,14 +443,16 @@
           c.el.classList.toggle("is-active", i === active);
           c.el.classList.toggle("is-prev", i < active);
           c.el.classList.toggle("is-live", i === active && onScreen);
+          c.head.classList.toggle("is-on", i === active);
+          c.foot.classList.toggle("is-on", i === active);
         });
       } else {
-        // Stacked: each case's text rises in once, as it scrolls into view
-        cases.forEach((c, i) => {
-          const r = c.text.getBoundingClientRect();
-          const first = i === 0 && c.media.getBoundingClientRect().top < vh * 0.62;   // image and text together
-          if (i === 0 ? first : r.top < vh * 0.88) c.el.classList.add("is-active");
-          c.el.classList.remove("is-prev");
+        // Stacked or side by side: each part rises in once, as it scrolls into view
+        cases.forEach((c) => {
+          [c.head, c.media, c.foot].forEach((part) => {
+            if (part.getBoundingClientRect().top < vh * 0.86) part.classList.add("is-on");
+          });
+          const r = c.foot.getBoundingClientRect();
           c.el.classList.toggle("is-live", r.top < vh && r.bottom > 0);
         });
       }
@@ -417,9 +473,23 @@
     window.addEventListener("scroll", queueWork, { passive: true });
     window.addEventListener("resize", queueWork);
     window.addEventListener("load", queueWork, { once: true });
-    desktop.addEventListener("change", () => {
-      cases.forEach((c) => c.el.classList.remove("is-active", "is-prev", "is-live"));
+    locked.addEventListener("change", () => {
+      cases.forEach((c) => {
+        c.el.classList.remove("is-active", "is-prev", "is-live");
+        [c.head, c.media, c.foot].forEach((part) => part.classList.remove("is-on"));
+      });
       updateWork();
+    });
+
+    // Phones: "More about this project" opens the description in place
+    work.querySelectorAll(".case__toggle").forEach((button) => {
+      const more = document.getElementById(button.getAttribute("aria-controls"));
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") !== "true";
+        button.setAttribute("aria-expanded", String(open));
+        button.textContent = open ? "Less about this project" : "More about this project";
+        more.classList.toggle("is-open", open);
+      });
     });
   }
 
@@ -430,7 +500,7 @@
   const TAPE_SPEED = 38; // pixels per second
 
   document.querySelectorAll("[data-tape]").forEach((tape) => {
-    const results = [...tape.parentElement.querySelectorAll("li")].map((li) => li.textContent);
+    const results = [...tape.parentElement.querySelectorAll(".case__results li")].map((li) => li.textContent);
     if (!results.length) { tape.remove(); return; }
 
     tape.innerHTML = `
@@ -476,6 +546,64 @@
       button.setAttribute("aria-label", paused ? "Play results" : "Pause results");
     });
   });
+
+  /* ---------------------------------------------------------
+     Testimonials - one at a time below desktop width. Native sideways
+     scrolling does the swiping; these are the buttons and the count
+     --------------------------------------------------------- */
+  const voices = document.querySelector(".voices");
+
+  if (voices) {
+    const scroller = voices.querySelector(".voices__grid");
+    const quotes = [...voices.querySelectorAll(".voice")];
+    const pad = (n) => String(n).padStart(2, "0");
+    let at = 0;
+
+    const controls = document.createElement("div");
+    controls.className = "voices__nav";
+    controls.innerHTML = `
+      <button class="voices__btn" type="button" aria-label="Previous testimonial"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+      <button class="voices__btn" type="button" aria-label="Next testimonial"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      <p class="voices__count" aria-hidden="true"></p>
+      <p class="visually-hidden" aria-live="polite"></p>`;
+    voices.appendChild(controls);
+    const [prevBtn, nextBtn] = controls.querySelectorAll("button");
+    const [count, status] = controls.querySelectorAll("p");
+
+    const paint = () => {
+      count.textContent = `${pad(at + 1)} / ${pad(quotes.length)}`;
+      prevBtn.setAttribute("aria-disabled", String(at === 0));
+      nextBtn.setAttribute("aria-disabled", String(at === quotes.length - 1));
+    };
+    const step = (by) => {
+      const to = Math.min(quotes.length - 1, Math.max(0, at + by));
+      if (to === at) return;
+      scroller.scrollTo({ left: to * scroller.clientWidth, behavior: reduceMotion.matches ? "auto" : "smooth" });
+      status.textContent = `Testimonial ${to + 1} of ${quotes.length}, ${quotes[to].querySelector(".voice__name").textContent}`;
+    };
+    prevBtn.addEventListener("click", () => step(-1));
+    nextBtn.addEventListener("click", () => step(1));
+    scroller.addEventListener("scroll", () => {
+      const now = Math.round(scroller.scrollLeft / scroller.clientWidth);
+      if (now !== at) { at = now; paint(); }
+    }, { passive: true });
+
+    const setUp = () => {
+      const on = !desktop.matches;
+      voices.classList.toggle("is-carousel", on);
+      const set = (el, attrs) => Object.entries(attrs).forEach(([k, v]) =>
+        on ? el.setAttribute(k, v) : el.removeAttribute(k));
+      set(scroller, { role: "region", "aria-roledescription": "carousel", "aria-label": "Testimonials", tabindex: "0" });
+      quotes.forEach((q, i) => set(q, { role: "group", "aria-roledescription": "slide", "aria-label": `${i + 1} of ${quotes.length}` }));
+      if (on) scroller.scrollLeft = at * scroller.clientWidth;
+      paint();
+    };
+    setUp();
+    desktop.addEventListener("change", setUp);
+    window.addEventListener("resize", () => {
+      if (!desktop.matches) scroller.scrollLeft = at * scroller.clientWidth;   // stay on the same quote when rotated
+    });
+  }
 
   /* ---------------------------------------------------------
      Reveals - anything with data-reveal animates in once, as it scrolls into view.
@@ -531,6 +659,11 @@
       reveal.unobserve(el);
       if (el.dataset.reveal === "lines") riseLines(el);
       el.classList.add("is-in");
+      // Once the testimonial carousel is in view, have the other slides ready to swipe to
+      if (el.closest(".voices.is-carousel .voice")) {
+        parts.filter((p) => p.closest(".voice") && !el.closest(".voice").contains(p) && !p.classList.contains("is-in"))
+          .forEach((p) => { reveal.unobserve(p); p.classList.add("is-in"); });
+      }
     };
     const reveal = new IntersectionObserver((entries) => {
       entries.forEach((entry) => { if (entry.isIntersecting) play(entry.target); });
@@ -1086,6 +1219,7 @@
   });
 
   buildTicker();
+  syncTicker();
   updateNav();
   // Positions shift slightly once fonts and images arrive, so measure again
   window.addEventListener("load", updateNav, { once: true });

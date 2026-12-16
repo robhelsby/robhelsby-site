@@ -47,7 +47,7 @@
   --font: "PolySans Wide", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-amp: "Bricolage Ampersand", Georgia, serif;
 
-  --pad: clamp(1.125rem, 0.97rem + 0.66vw, 1.5rem);   /* 18px mobile to 24px desktop */
+  --pad: 1.25rem;                 /* 20px phones, 32px tablets, 24px desktop, up to 64px on monitors */
 
   --logo-h: clamp(3rem, 2.85rem + 0.8vw, 3.5rem);   /* height of each logo canvas */
   --ticker-gap: clamp(0.2rem, -0.5rem + 2.85vw, 1.75rem);   /* on top of the padding inside each canvas */
@@ -56,6 +56,9 @@
   --bar-space: 6rem;              /* room left for the mobile nav bar */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+@media (min-width: 48em) { :root { --pad: 2rem; } }
+@media (min-width: 62em) { :root { --pad: clamp(1.5rem, 1.5rem + (100vw - 90rem) * 0.0834, 4rem); } }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -139,9 +142,17 @@ a { color: inherit; }
   margin: 0;
   max-width: 14em;
   font-weight: 500;
-  font-size: min(7.45vw, 3.25rem);   /* keeps the three-line break on every phone */
+  font-size: min(9.4vw, 2.5rem);
   line-height: 1;
   letter-spacing: 0.02em;
+}
+
+.hero__br { display: none; }        /* phones break where they like */
+@media (min-width: 30em) {
+  .hero__title { font-size: clamp(2.5rem, min(7.2vw, 12svh), 4rem); }
+}
+@media (min-width: 48em) {
+  .hero__br { display: inline; }
 }
 
 .hero__name { color: var(--pink); }
@@ -169,11 +180,32 @@ a { color: inherit; }
   letter-spacing: 0.02em;
 }
 
-@media (min-width: 64em) {
+@media (min-width: 62em) {
   .hero { padding-bottom: 5.5625rem; }
   /* scales with width, but never too tall for short screens */
-  .hero__title { font-size: clamp(2.5rem, min(4.69vw, 7.25svh), 6rem); }
+  .hero__title { font-size: clamp(2.5rem, min(max(4.69vw, 3.25rem), 7.25svh), 6rem); }
   .hero__intro { font-size: clamp(1.25rem, min(2.19vw, 3.4svh), 2.5rem); }
+}
+
+@media (min-width: 120em) {
+  .hero__title {
+    max-width: 68.75rem;
+    font-size: clamp(4rem, min(4.69vw, 8.4svh), 5.8rem);
+  }
+  .hero__intro {
+    max-width: 43.75rem;
+    font-size: clamp(1.5rem, 3svh, 1.875rem);
+    text-wrap: balance;
+  }
+  .hero__break { display: none; }
+}
+
+/* Phones on their side: smaller, so the button sits clear of the nav */
+@media (orientation: landscape) and (max-height: 30em) {
+  .hero__body { padding-top: 4rem; }
+  .hero__title { font-size: clamp(1.75rem, 9svh, 2.5rem); }
+  .hero__intro { margin-top: 1rem; font-size: 1.0625rem; }
+  .hero__actions { margin-top: 1rem; }
 }
 
 /* Pause / play for the logos: appears when reached with the keyboard */
@@ -245,6 +277,19 @@ a { color: inherit; }
   width: max-content;
   animation: ticker var(--ticker-duration, 40s) linear infinite;
 }
+/* Phones, tablets and reduced motion: a strip you can swipe, which also drifts on its own */
+.ticker.is-strip {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.ticker.is-strip::-webkit-scrollbar { display: none; }
+.ticker.is-strip .ticker__track { animation: none; }
+.ticker:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
 .ticker.is-paused .ticker__track { animation-play-state: paused; }
 
 .ticker__list {
@@ -277,10 +322,13 @@ a { color: inherit; }
 
 /* =========================================================
    WORK
-   Desktop: the text locks on the left while the images scroll on the right.
-   Each case's text is a full-height sticky layer in the same grid cell, and
-   script.js marks which one is active as its image passes half way.
-   Phones and tablets: a simple stack, image first.
+   Three layouts, one set of markup (head, images, foot):
+   - Phones: stacked. Name, tags, images, outcome, then the description
+     behind "More about this project".
+   - Tablets and short windows: text and images side by side, scrolling normally.
+   - Desktop: the text locks on the left while the images scroll on the right.
+     Head and foot are full-height sticky layers sharing one grid cell, and
+     script.js marks which case is active as its image passes half way.
    ========================================================= */
 .work {
   --line: 28.25svh;               /* where the name and the active image line up */
@@ -300,30 +348,100 @@ a { color: inherit; }
   letter-spacing: 0.02em;
 }
 
-.case {
-  display: flex;
-  flex-direction: column;
-  padding: 0 var(--pad) 5rem;
-}
-.case__media {
-  position: relative;
-  order: -1;
-  min-width: 0;
-  margin-bottom: 3.25rem;         /* room for the pips */
-}
+.case { padding: 0 var(--pad) 5.5rem; }
+.case:last-of-type { padding-bottom: 2rem; }
 
+.case__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1rem;
+}
 .case__name {
   margin: 0;
   overflow: hidden;               /* the name rises out of this edge */
   padding-bottom: 0.12em;
   color: #fff;
   font-weight: 300;
-  font-size: clamp(2rem, 1.55rem + 1.9vw, 2.75rem);
+  font-size: clamp(1.75rem, 1.3rem + 2.2vw, 2.5rem);
   line-height: 1.15;
   letter-spacing: 0.02em;
 }
 .case__name span { display: block; }
 
+.case__meta { display: contents; }
+.case__mark { grid-area: 1 / 2; }
+.case__logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(var(--w), 4.5rem);
+  max-height: 2.5rem;
+}
+.case__tags {
+  grid-column: 1 / -1;
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.case__media {
+  position: relative;
+  min-width: 0;
+  margin-top: 1.5rem;
+}
+
+.case__foot { margin-top: 3.5rem; }   /* room for the pips */
+.case__outcome {
+  margin: 0;
+  padding: 0.875rem 1rem;
+  border-radius: 2px;
+  background: linear-gradient(rgb(241 200 207 / 0.17), rgb(241 200 207 / 0.1));   /* same pink glass as the ticker tape */
+  box-shadow: inset 0 0 0 1px rgb(241 200 207 / 0.14), inset 0 1px 0 rgb(241 200 207 / 0.14);
+  color: var(--pink);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.case__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 3.25rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgb(244 242 237 / 0.22);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Plus that turns into a minus */
+.case__toggle::after {
+  content: "";
+  width: 0.875rem;
+  height: 0.875rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+  transition: background-size 0.3s var(--ease-out);
+}
+.case__toggle[aria-expanded="true"]::after { background-size: 100% 1.5px, 1.5px 0; }
+.case__toggle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.case__more { display: grid; }
+.case__more-inner { min-height: 0; overflow: hidden; }
 .case__body {
   margin: 1.25rem 0 0;
   max-width: 36em;
@@ -331,29 +449,92 @@ a { color: inherit; }
   line-height: 1.5;
   letter-spacing: 0.02em;
 }
-
-/* Logo, then tags beneath. The logo box is a fixed height so the tags always line up */
-.case__meta { margin-top: 2.5rem; }
-.case__mark {
-  display: flex;
-  align-items: flex-end;
-  height: 3rem;
-}
-.case__logo {
-  flex: 0 0 auto;
-  display: block;
-  width: var(--w);
-  height: auto;
-}
-.case__tags {
+/* The first result is already showing above */
+.case__results {
   margin: 1.25rem 0 0;
-  font-size: 0.875rem;
-  line-height: 1;
+  padding: 0;
+  list-style: none;
+  color: var(--pink);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.case__results li { padding-block: 0.375rem; }
+.case__results li:first-child { display: none; }
+
+@media (max-width: 47.99em) {
+  .work.is-enhanced .case__more {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.45s var(--ease-out), visibility 0s linear 0.45s;
+  }
+  .work.is-enhanced .case__more.is-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.45s var(--ease-out), visibility 0s;
+  }
+  .work:not(.is-enhanced) .case__toggle { display: none; }
+}
+
+/* ---------- Tablets and short windows: side by side ---------- */
+@media (min-width: 48em) {
+  .case {
+    display: grid;
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2rem, 4.5vw, 4rem);
+  }
+  .case__head { grid-area: 1 / 1; display: block; }
+  .case__foot {
+    grid-area: 2 / 1;
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.5rem;
+  }
+  .case__media {
+    grid-area: 1 / 2 / span 2;
+    align-self: start;
+    margin: 0 0 3rem;
+  }
+
+  .case__meta { display: block; margin-top: 1.25rem; }
+  .case__mark {
+    display: flex;
+    align-items: flex-end;
+    height: 3rem;
+  }
+  .case__logo {
+    width: var(--w);
+    max-width: none;
+    max-height: none;
+  }
+  .case__tags {
+    margin-top: 1rem;
+    line-height: 1.3;
+  }
+
+  .case__outcome,
+  .case__toggle { display: none; }
+  .case__more { order: -1; }
+  .case__more-inner { overflow: visible; }
+  .case__body { margin: 0; }
+  .tape { margin-top: 1.75rem; }
+
+  /* Read out, but not shown: the ticker tape carries these visually */
+  .case__results {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .case__results li:first-child { display: list-item; }
 }
 
 /* ---------- Results ticker tape ---------- */
 .tape {
-  display: flex;
+  display: none;                  /* phones get the plain outcome instead */
   align-items: center;
   margin-top: 2rem;
   height: 2.75rem;
@@ -390,6 +571,9 @@ a { color: inherit; }
   line-height: 1.5;
   letter-spacing: 0.02em;
   white-space: nowrap;
+}
+@media (min-width: 48em) {
+  .tape { display: flex; }
 }
 /* Holds still for a moment so the first result can be read, then rolls */
 .case.is-live .tape__track { animation: tape var(--tape-time, 20s) linear 1.8s infinite; }
@@ -429,63 +613,63 @@ a { color: inherit; }
   transform: translateY(105%);
   transition: transform 0.2s cubic-bezier(0.6, 0, 0.85, 1), opacity 0.18s linear;
 }
-.work.is-enhanced :is(.case__body, .case__meta, .tape) {
+.work.is-enhanced :is(.case__body, .case__mark, .case__tags, .case__outcome, .case__toggle, .tape) {
   opacity: 0;
   transform: translateY(1rem);
   transition: transform 0.2s cubic-bezier(0.6, 0, 0.85, 1), opacity 0.16s linear;
 }
-/* The first image arrives together with the text */
-.work.is-enhanced .case:first-of-type .case__media {
+.work.is-enhanced .case__media {
   opacity: 0;
-  transition: opacity 0.6s linear 0.14s;
+  transition: opacity 0.6s linear 0.1s;
 }
-.work.is-enhanced .case:first-of-type.is-active .case__media { opacity: 1; }
+.work.is-enhanced .case__media.is-on { opacity: 1; }
 
 /* Cases already passed leave upwards, so scrolling back brings them in from above */
-.work.is-enhanced .case.is-prev .case__name span { transform: translateY(-105%); }
-.work.is-enhanced .case.is-prev :is(.case__body, .case__meta) { transform: translateY(-1rem); }
+.work.is-enhanced .is-prev .case__name span { transform: translateY(-105%); }
+.work.is-enhanced .is-prev :is(.case__body, .case__mark, .case__tags) { transform: translateY(-1rem); }
 
-.work.is-enhanced .case.is-active .case__name span {
+.work.is-enhanced .is-on .case__name span {
   opacity: 1;
   transform: none;
   transition: transform 0.8s var(--ease-out) 0.14s, opacity 0.45s linear 0.14s;
 }
-.work.is-enhanced .case.is-active :is(.case__body, .case__meta, .tape) {
+.work.is-enhanced .is-on :is(.case__body, .case__mark, .case__tags, .case__outcome, .case__toggle, .tape) {
   opacity: 1;
   transform: none;
   transition: transform 0.8s var(--ease-out) var(--wait), opacity 0.45s linear var(--wait);
 }
 .case__body { --wait: 0.22s; }
-.tape { --wait: 0.3s; }
-.case__meta { --wait: 0.36s; }
+.tape, .case__outcome { --wait: 0.2s; }
+.case__mark, .case__tags, .case__toggle { --wait: 0.32s; }
 
-@media (min-width: 64em) {
-  .work {
-    --img-h: calc((100vw - 1.5rem) * 0.613 * 0.5625);   /* 16:9 of the image column */
+/* ---------- Desktop: text locked on the left ---------- */
+@media (min-width: 62em) and (min-height: 37.5em) {
+  .work.is-enhanced {
+    /* Text column, page margin included: 38% of the page at 1280px, easing to 35% on monitors */
+    --col: calc(var(--pad) + max((100vw - 2 * var(--pad)) * 0.35, 8.25rem + 25.8vw));
+    --img-h: calc((100vw - var(--pad) - var(--col)) * 0.5625);   /* 16:9 */
+    --foot: 1.5rem;               /* page edge to tags */
+    --meta: 5.125rem;             /* logo, gap and tags */
   }
-  .work__grid {
-    display: grid;
-    grid-template-columns: 38.7% minmax(0, 1fr);
-    padding-right: var(--pad);
-  }
-  .work:not(.is-enhanced) .work__grid { display: block; }
-
   .work.is-enhanced .work__grid {
+    display: grid;
+    grid-template-columns: var(--col) minmax(0, 1fr);
     grid-template-rows: repeat(7, auto);
+    padding-right: var(--pad);
     /* Starts early, so the text is already locked in place when it fades in */
     margin-top: -20svh;
     pointer-events: none;
   }
-
   .work.is-enhanced .case { display: contents; }
 
-  .work.is-enhanced :is(.work__head, .case__text) {
+  .work.is-enhanced :is(.work__head, .case__head, .case__foot) {
     grid-area: 1 / 1 / -1 / 2;
     align-self: start;
     position: sticky;
     top: 0;
     height: 100vh;
     height: 100svh;
+    margin: 0;
     opacity: var(--panel, 0);
   }
   .work.is-enhanced .work__head { padding: 0 0 0 var(--pad); }
@@ -516,31 +700,33 @@ a { color: inherit; }
 
   /* The name lines up with the active image. Everything else is set from the
      bottom up: tags, logo, results bar, then the copy sitting above it */
-  .work.is-enhanced .case__text {
-    display: flex;
-    flex-direction: column;
-    padding: var(--line) 4.84vw 1.5rem var(--pad);
+  .work.is-enhanced .case__head { padding: var(--line) 2rem 0 var(--pad); }
+  .work.is-enhanced .case__name { font-size: min(3.44vw, 3.5rem); }
+  .work.is-enhanced .case__meta {
+    position: absolute;
+    left: var(--pad);
+    bottom: var(--foot);
+    margin: 0;
   }
-  .work.is-enhanced .case__main {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
+  .work.is-enhanced .case__tags { margin-top: 1.25rem; line-height: 1; }
+
+  .work.is-enhanced .case__foot {
+    justify-content: flex-end;
+    padding: 0 2rem calc(var(--foot) + var(--meta) + clamp(1rem, 4.8svh, 3rem)) var(--pad);
   }
-  .case__name { font-size: min(3.44vw, 3.5rem); }
-  .work.is-enhanced .case__body {
-    margin-top: auto;
-    padding-top: 0.75rem;
-    font-size: clamp(0.9375rem, 1.25vw, 1.1875rem);
+  .work.is-enhanced :is(.case__more, .tape) {
+    width: 100%;
+    max-width: 25rem;
   }
+  .work.is-enhanced .case__body { font-size: clamp(0.9375rem, 1.25vw, 1.0625rem); }
   .work.is-enhanced .tape { margin-top: clamp(1.25rem, 5.77svh, 3.5rem); }
-  .work.is-enhanced .case__meta { margin-top: clamp(1rem, 4.8svh, 3rem); }
 
-  .work.is-enhanced .case.is-active :is(.case__body, .tape, .case__meta) { pointer-events: auto; }
-  .work.is-enhanced .case:not(.is-active) .tape { visibility: hidden; }
+  .work.is-enhanced .is-on :is(.case__name span, .case__body, .tape, .case__meta) { pointer-events: auto; }
+  .work.is-enhanced .case__foot:not(.is-on) .tape { visibility: hidden; }
 
-  /* The pink bar itself holds steady between cases; only its text changes */
+  /* The glass bar itself holds steady between cases; only its text changes */
   .work.is-enhanced .tape,
-  .work.is-enhanced .case.is-active .tape {
+  .work.is-enhanced .is-on .tape {
     transform: none;
     transition: opacity 0s linear 0.2s, visibility 0s linear 0.2s, background-color 0.4s ease;
   }
@@ -549,27 +735,22 @@ a { color: inherit; }
     transform: translateY(0.5rem);
     transition: opacity 0.16s linear, transform 0.2s linear;
   }
-  .work.is-enhanced .is-active .tape__window {
+  .work.is-enhanced .is-on .tape__window {
     opacity: 1;
     transform: none;
     transition: opacity 0.45s linear 0.3s, transform 0.8s var(--ease-out) 0.3s;
   }
 
-  .work.is-enhanced .case .case__media {
-    grid-column: 2;
-    margin-bottom: 3rem;
+  .work.is-enhanced .case__media {
+    grid-area: auto / 2;
+    margin: 0 0 3rem;
     pointer-events: auto;
     opacity: 0.25;
     transition: opacity 0.25s linear;
   }
-  .work.is-enhanced .case.is-active .case__media { opacity: 1; }
-  .work.is-enhanced .case:first-of-type .case__media {
-    margin-top: calc(20svh + var(--line));
-    opacity: 0.25;
-    transition: opacity 0.25s linear;
-  }
-  .work.is-enhanced .case:first-of-type.is-active .case__media { opacity: 1; }
-  /* Same scroll-linked fade as the text */
+  .work.is-enhanced .is-active .case__media { opacity: 1; }
+  .work.is-enhanced .case:first-of-type .case__media { margin-top: calc(20svh + var(--line)); }
+  /* The first image shares the text's scroll-linked fade */
   .work.is-enhanced .case:first-of-type .case__media > * { opacity: var(--panel, 0); }
   /* The last image can reach the line before everything moves on */
   .work.is-enhanced .case:last-of-type .case__media {
@@ -578,14 +759,19 @@ a { color: inherit; }
 }
 
 /* Short laptop windows: tighten up so nothing runs off the bottom */
-@media (min-width: 64em) and (max-height: 42.5em) {
-  .work { --line: 25svh; }
+@media (min-width: 62em) and (min-height: 37.5em) and (max-height: 45em) {
+  .work.is-enhanced {
+    --line: 21svh;
+    --foot: 1.25rem;
+    --meta: 4.25rem;
+  }
   .work.is-enhanced .work__brand { top: 1.75rem; }
-  .work.is-enhanced .work__title { top: 14svh; }
-  .work.is-enhanced .case__text { padding-bottom: 1.25rem; }
-  .case__mark { height: 2.5rem; }
-  .case__logo { max-height: 2.5rem; width: auto; max-width: var(--w); }
-  .case__tags { margin-top: 0.875rem; }
+  .work.is-enhanced .work__title { top: 12svh; }
+  .work.is-enhanced .case__name { font-size: min(3.1vw, 2.75rem); }
+  .work.is-enhanced .case__body { font-size: 0.9375rem; line-height: 1.45; }
+  .work.is-enhanced .case__mark { height: 2.5rem; }
+  .work.is-enhanced .case__logo { max-height: 2.5rem; width: auto; max-width: var(--w); }
+  .work.is-enhanced .case__tags { margin-top: 0.875rem; }
 }
 
 /* ---------- After the case studies ---------- */
@@ -695,6 +881,10 @@ a { color: inherit; }
   background: none;
   color: var(--paper);
   cursor: pointer;
+}
+@media (pointer: coarse) {
+  .carousel__pips { top: 100%; right: -0.5rem; }
+  .carousel__pip { width: 1.5rem; height: 2.5rem; }
 }
 .carousel__pip::before {
   content: "";
@@ -810,7 +1000,82 @@ a { color: inherit; }
 .voice--lead .voice__name { font-size: 1rem; }
 .voice--lead .voice__role { margin-top: 0.5rem; }
 
-@media (min-width: 64em) {
+/* Phones and portrait tablets: one quote at a time, swiped or stepped through.
+   Text only, so every slide is the same shape. Set up by script.js */
+.voices__nav { display: none; }
+@media (max-width: 61.99em) {
+  .voices.is-carousel .voices__grid {
+    display: flex;
+    margin-inline: calc(var(--pad) * -1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .voices.is-carousel .voices__grid::-webkit-scrollbar { display: none; }
+  .voices.is-carousel .voices__grid:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+  .voices.is-carousel :is(.voices__lead, .voices__side) { display: contents; }
+  .voices.is-carousel .voice {
+    flex: 0 0 100%;
+    padding-inline: var(--pad);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .voices.is-carousel .voice__frame { display: none; }
+  .voices.is-carousel .voice .voice__quote p {
+    max-width: 34rem;
+    font-size: clamp(1.375rem, 0.9rem + 2.3vw, 1.75rem);
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+  .voices.is-carousel .voice .voice__by { margin-top: 1.75rem; }
+  .voices.is-carousel .voice .voice__name { font-size: 0.875rem; }
+
+  .voices.is-carousel .voices__nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+  .voices__btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid rgb(13 16 14 / 0.3);
+    border-radius: 2px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+  }
+  .voices__btn[aria-disabled="true"] { opacity: 0.3; cursor: default; }
+  .voices__btn:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  .voices__btn svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .voices__count {
+    margin: 0 0 0 auto;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (min-width: 62em) {
   .voices__title { margin-bottom: 5rem; }
   .voice:last-child .voice__quote p { max-width: 25.5em; }   /* three lines, like its neighbours */
   .voice--lead.voice .voice__quote p { max-width: none; }
@@ -818,6 +1083,7 @@ a { color: inherit; }
     display: grid;
     grid-template-columns: 48.62% minmax(0, 1fr);
     column-gap: 4%;
+    max-width: 87.5rem;           /* stays a comfortable read on monitors */
   }
   .voices__side {
     align-content: space-between;
@@ -826,8 +1092,8 @@ a { color: inherit; }
     border-top: 0;
     border-left: 1px solid var(--ink);
   }
-  .voice--lead .voice__quote p { font-size: clamp(1.1875rem, 1.72vw, 1.75rem); }
-  .voice__quote p { font-size: clamp(0.9375rem, 1.25vw, 1.25rem); }
+  .voice--lead .voice__quote p { font-size: clamp(1.1875rem, 1.72vw, 1.625rem); }
+  .voice__quote p { font-size: clamp(0.9375rem, 1.25vw, 1.125rem); }
 }
 
 /* =========================================================
@@ -940,11 +1206,22 @@ a { color: inherit; }
   .offer:nth-of-type(even) .offer__copy { grid-column: 2; }
   .offer:nth-of-type(even) .offer__image { grid-column: 1; }
 }
-@media (min-width: 64em) {
+/* Portrait tablets: an even split */
+@media (min-width: 48em) and (max-width: 61.99em) {
+  .offer,
+  .offer:nth-of-type(even) {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+  }
+}
+@media (min-width: 62em) {
   .offer:nth-of-type(odd) .offer__tags { margin-right: -5rem; }   /* room to stay on one line */
   .offer__title { font-size: clamp(3.375rem, 5.3125vw, 6rem); }
-  .offer__copy { font-size: clamp(1rem, 1.40625vw, 1.375rem); }
-  .offer__copy .offer__lede { font-size: clamp(1.125rem, 1.5625vw, 1.5625rem); }
+  .offer__copy {
+    max-width: 32.5rem;
+    font-size: clamp(1rem, 1.40625vw, 1.1875rem);
+  }
+  .offer__copy .offer__lede { font-size: clamp(1.125rem, 1.5625vw, 1.375rem); }
 }
 
 /* =========================================================
@@ -1011,8 +1288,8 @@ a { color: inherit; }
     align-items: start;
   }
 }
-@media (min-width: 64em) {
-  .profile__inner { max-width: clamp(51rem, 63.75vw, 68rem); }
+@media (min-width: 62em) {
+  .profile__inner { max-width: clamp(51rem, 63.75vw, 68.75rem); }
 }
 
 /* Portrait + hidden headshot reveal */
@@ -1060,7 +1337,7 @@ a { color: inherit; }
   scale: 1;
 }
 
-/* Three goals, lined up with the portrait and text above */
+/* Three goals: stacked on phones, side by side from tablet up */
 .goals__intro {
   grid-column: 1 / -1;
   margin: clamp(2.5rem, 1.5rem + 4vw, 5rem) 0 0;
@@ -1095,7 +1372,24 @@ a { color: inherit; }
 }
 
 @media (min-width: 48em) {
-  .goal__text { line-height: 1.4; }
+  .goals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    margin-top: 2rem;
+  }
+  .goal,
+  .goal:last-child {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    row-gap: clamp(1.25rem, 2.4vw, 2rem);
+    padding-block: 1.25rem 0.75rem;
+  }
+  .goal__text {
+    font-size: clamp(1.25rem, 0.85rem + 0.85vw, 1.625rem);
+    line-height: 1.7;
+    text-wrap: balance;
+  }
 }
 
 /* Key phrase: a hand-drawn marker loop (SVG added by script.js), drawn in turn */
@@ -1160,7 +1454,7 @@ a { color: inherit; }
   text-decoration: none;
   transition: color 0.3s ease;
 }
-@media (min-width: 64em) {
+@media (min-width: 62em) {
   .contact__email { font-size: clamp(4rem, 6.25vw, 8.5rem); }
 }
 .contact__email:hover,
@@ -1316,6 +1610,8 @@ a { color: inherit; }
 }
 
 .site-footer__link {
+  margin-block: -0.75rem;
+  padding-block: 0.75rem;         /* a comfortable tap without moving anything */
   color: inherit;
   text-decoration: none;
   transition: background-size 0.35s var(--ease-out);
@@ -1355,10 +1651,16 @@ a { color: inherit; }
   transition: opacity 0.4s ease, transform 0.5s var(--ease-out), visibility 0s, color 0.3s ease;
 }
 .brand[data-on="light"] { color: var(--ink); }
+.brand::after,
+.work__brand::after {              /* larger tap area */
+  content: "";
+  position: absolute;
+  inset: -0.875rem;
+}
 
 /* Mobile: stays put, but tucks away while scrolling down (set by JS).
    Desktop: scrolls away with the hero, so it never sits over the content. */
-@media (max-width: 63.99em) {
+@media (max-width: 61.99em) {
   .brand.is-tucked {
     opacity: 0;
     visibility: hidden;
@@ -1366,7 +1668,7 @@ a { color: inherit; }
     transition: opacity 0.25s ease, transform 0.35s var(--ease-out), visibility 0s linear 0.35s, color 0.3s ease;
   }
 }
-@media (min-width: 64em) {
+@media (min-width: 62em) {
   .brand { position: absolute; }
 }
 .brand:focus-visible {
@@ -1420,7 +1722,7 @@ a { color: inherit; }
 }
 
 /* ---------- Mobile / tablet: bottom bar ---------- */
-@media (max-width: 63.99em) {
+@media (max-width: 61.99em) {
   .site-nav {
     left: 50%;
     bottom: calc(clamp(1rem, 6vw, 2.5rem) + env(safe-area-inset-bottom, 0px));
@@ -1442,11 +1744,14 @@ a { color: inherit; }
   .site-nav__list {
     justify-content: space-between;
     align-items: center;
-    padding: 0 clamp(0.75rem, 3vw, 1.5rem);
+    padding: 0 clamp(0.5rem, 2.4vw, 1.25rem);
   }
 
   .site-nav__link {
-    padding: 0.6rem 0.25rem;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;        /* 44px */
+    padding: 0 0.5rem;
     font-size: clamp(0.8125rem, 0.7rem + 0.6vw, 1rem);
   }
 
@@ -1520,7 +1825,7 @@ a { color: inherit; }
 }
 
 /* ---------- Desktop: floating bar, bottom centre ---------- */
-@media (min-width: 64em) {
+@media (min-width: 62em) {
   .site-nav {
     left: 50%;
     bottom: 1rem;

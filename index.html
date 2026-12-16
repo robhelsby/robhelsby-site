@@ -32,12 +32,12 @@
   <link rel="preload" href="/fonts/PolySans-RelaxWide.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/fonts/Bricolage-Ampersand.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/styles.css?v=2026-12-16j">
+  <link rel="stylesheet" href="/styles.css?v=2026-12-16m">
   <!-- Hero load-in: set before first paint, skipped for reduced motion -->
   <script>
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro");
   </script>
-  <script src="/script.js?v=2026-12-16j" defer></script>
+  <script src="/script.js?v=2026-12-16m" defer></script>
 
   <script type="application/ld+json">
   {
@@ -86,8 +86,8 @@
     <section class="hero" id="top" data-theme="dark" aria-labelledby="hero-title">
 
       <div class="hero__body">
-        <h1 class="hero__title" id="hero-title"><span class="hero__name">Rob Helsby</span> is an Independent Creative <br><span class="amp">&amp;</span>&nbsp;Design Director.</h1>
-        <p class="hero__intro">I grow teams, shape brands and design digital products. <br>Sometimes all three at once.</p>
+        <h1 class="hero__title" id="hero-title"><span class="hero__name">Rob Helsby</span> is an Independent Creative <br class="hero__br"><span class="amp">&amp;</span> Design Director.</h1>
+        <p class="hero__intro">I grow teams, shape brands and design digital products. <br class="hero__break">Sometimes all three at once.</p>
         <div class="hero__actions">
           <a class="btn" href="#contact">Start a conversation</a>
         </div>
@@ -138,19 +138,8 @@
         </div>
 
         <article class="case" aria-labelledby="case-army">
-          <div class="case__text">
-            <div class="case__main">
-              <h3 class="case__name" id="case-army"><span>British Army</span></h3>
-              <p class="case__body">Brand, communications and military leadership all wanted different things from the Army&rsquo;s largest digital transformation in 20 years. I brought them together around three guiding principles: Unity, Modernity and Excitement. Every creative decision was measured against them.</p>
-              <ul class="visually-hidden" aria-label="Results">
-                <li>Doubled traffic to Army Jobs</li>
-                <li>2,000 to 4,000 daily clicks</li>
-                <li>Award of Excellence, International Communicator Awards</li>
-                <li>Delivered on time and on budget</li>
-              </ul>
-              <!-- Ticker tape: filled by script.js from the results list above -->
-              <div class="tape" data-tape></div>
-            </div>
+          <div class="case__head">
+            <h3 class="case__name" id="case-army"><span>British Army</span></h3>
             <div class="case__meta">
               <div class="case__mark"><img class="case__logo" src="/assets/images/logos/case-army.png" alt="" width="252" height="192" style="--w: 3.9375rem" loading="lazy" decoding="async"></div>
               <p class="case__tags">Direction &nbsp;&middot;&nbsp; Strategy &nbsp;&middot;&nbsp; Web</p>
@@ -159,30 +148,37 @@
           <div class="case__media carousel" data-carousel data-label="British Army">
             <div class="carousel__viewport">
               <div class="carousel__track">
-                <figure class="carousel__slide"><img src="/assets/images/work/army/army-04.webp" srcset="/assets/images/work/army/army-04-960.webp 960w, /assets/images/work/army/army-04.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="British Army website screens showing statistics, a news spotlight and careers content" width="1600" height="900" loading="lazy" decoding="async"></figure>
-                <figure class="carousel__slide"><img data-src="/assets/images/work/army/army-01.webp" data-srcset="/assets/images/work/army/army-01-960.webp 960w, /assets/images/work/army/army-01.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="Research wall pinned with the three guiding principles: Modernity, Excitement and Unity" width="1600" height="900" decoding="async"></figure>
-                <figure class="carousel__slide"><img data-src="/assets/images/work/army/army-02.webp" data-srcset="/assets/images/work/army/army-02-960.webp 960w, /assets/images/work/army/army-02.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="Wireframes and page designs for the British Army website pinned to a wall" width="1600" height="900" decoding="async"></figure>
-                <figure class="carousel__slide"><img data-src="/assets/images/work/army/army-03.webp" data-srcset="/assets/images/work/army/army-03-960.webp 960w, /assets/images/work/army/army-03.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="British Army website page for the Second Lieutenant rank, with its rank insignia" width="1600" height="900" decoding="async"></figure>
-                <figure class="carousel__slide"><img data-src="/assets/images/work/army/army-05.webp" data-srcset="/assets/images/work/army/army-05-960.webp 960w, /assets/images/work/army/army-05.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="Soldier Magazine archive on the British Army website, with covers from the 1940s" width="1600" height="900" decoding="async"></figure>
+                <figure class="carousel__slide"><img src="/assets/images/work/army/army-04.webp" srcset="/assets/images/work/army/army-04-960.webp 960w, /assets/images/work/army/army-04.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="British Army website screens showing statistics, a news spotlight and careers content" width="1600" height="900" loading="lazy" decoding="async"></figure>
+                <figure class="carousel__slide"><img data-src="/assets/images/work/army/army-01.webp" data-srcset="/assets/images/work/army/army-01-960.webp 960w, /assets/images/work/army/army-01.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="Research wall pinned with the three guiding principles: Modernity, Excitement and Unity" width="1600" height="900" decoding="async"></figure>
+                <figure class="carousel__slide"><img data-src="/assets/images/work/army/army-02.webp" data-srcset="/assets/images/work/army/army-02-960.webp 960w, /assets/images/work/army/army-02.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="Wireframes and page designs for the British Army website pinned to a wall" width="1600" height="900" decoding="async"></figure>
+                <figure class="carousel__slide"><img data-src="/assets/images/work/army/army-03.webp" data-srcset="/assets/images/work/army/army-03-960.webp 960w, /assets/images/work/army/army-03.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="British Army website page for the Second Lieutenant rank, with its rank insignia" width="1600" height="900" decoding="async"></figure>
+                <figure class="carousel__slide"><img data-src="/assets/images/work/army/army-05.webp" data-srcset="/assets/images/work/army/army-05-960.webp 960w, /assets/images/work/army/army-05.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="Soldier Magazine archive on the British Army website, with covers from the 1940s" width="1600" height="900" decoding="async"></figure>
               </div>
             </div>
             <div class="carousel__pips"></div>
           </div>
+          <div class="case__foot">
+            <!-- Phones show the first result as plain text; wider screens get the ticker tape, built from the results list -->
+            <p class="case__outcome">Doubled traffic to Army Jobs</p>
+            <div class="tape" data-tape></div>
+            <button class="case__toggle" type="button" aria-expanded="false" aria-controls="more-army">More about this project</button>
+            <div class="case__more" id="more-army">
+              <div class="case__more-inner">
+                <p class="case__body">Brand, communications and military leadership all wanted different things from the Army&rsquo;s largest digital transformation in 20 years. I brought them together around three guiding principles: Unity, Modernity and Excitement. Every creative decision was measured against them.</p>
+                <ul class="case__results" aria-label="Results">
+                  <li>Doubled traffic to Army Jobs</li>
+                  <li>2,000 to 4,000 daily clicks</li>
+                  <li>Award of Excellence, International Communicator Awards</li>
+                  <li>Delivered on time and on budget</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </article>
 
         <article class="case" aria-labelledby="case-riba">
-          <div class="case__text">
-            <div class="case__main">
-              <h3 class="case__name" id="case-riba"><span>RIBA</span></h3>
-              <p class="case__body">Two websites, a new brand identity and a much wider digital programme. I led the design vision and established a single design system that could serve RIBA&rsquo;s entire digital estate, giving its teams a foundation built to outlast any agency.</p>
-              <ul class="visually-hidden" aria-label="Results">
-                <li>50% reduction in future design and development costs</li>
-                <li>Won through competitive procurement</li>
-                <li>One design system across riba.org and the RIBA Journal</li>
-              </ul>
-              <!-- Ticker tape: filled by script.js from the results list above -->
-              <div class="tape" data-tape></div>
-            </div>
+          <div class="case__head">
+            <h3 class="case__name" id="case-riba"><span>RIBA</span></h3>
             <div class="case__meta">
               <div class="case__mark"><img class="case__logo" src="/assets/images/logos/case-riba.png" alt="" width="304" height="120" style="--w: 5rem" loading="lazy" decoding="async"></div>
               <p class="case__tags">Direction &nbsp;&middot;&nbsp; Strategy &nbsp;&middot;&nbsp; Design System</p>
@@ -192,29 +188,36 @@
             <div class="carousel__viewport">
               <div class="carousel__track">
                 <figure class="carousel__slide"><video src="/assets/images/work/riba/riba-02.mp4" poster="/assets/images/work/riba/riba-02-poster.webp" width="1600" height="900" muted loop playsinline preload="none" aria-label="Design workshop footage from the RIBA project"></video></figure>
-                <figure class="carousel__slide"><img data-src="/assets/images/work/riba/riba-01.webp" data-srcset="/assets/images/work/riba/riba-01-960.webp 960w, /assets/images/work/riba/riba-01.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="RIBA design system components, including buttons, icons and colour palettes" width="1600" height="900" decoding="async"></figure>
-                <figure class="carousel__slide"><img data-src="/assets/images/work/riba/riba-03.webp" data-srcset="/assets/images/work/riba/riba-03-960.webp 960w, /assets/images/work/riba/riba-03.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="riba.org homepage with a lakeside house and the headline Make the future a better place" width="1600" height="900" decoding="async"></figure>
-                <figure class="carousel__slide"><img data-src="/assets/images/work/riba/riba-04.webp" data-srcset="/assets/images/work/riba/riba-04-960.webp 960w, /assets/images/work/riba/riba-04.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="RIBA Journal homepage featuring an Edwardian house extension" width="1600" height="900" decoding="async"></figure>
-                <figure class="carousel__slide"><img data-src="/assets/images/work/riba/riba-05.webp" data-srcset="/assets/images/work/riba/riba-05-960.webp 960w, /assets/images/work/riba/riba-05.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="The RIBA website on a laptop" width="1600" height="900" decoding="async"></figure>
-                <figure class="carousel__slide"><img data-src="/assets/images/work/riba/riba-06.webp" data-srcset="/assets/images/work/riba/riba-06-960.webp 960w, /assets/images/work/riba/riba-06.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="User journey maps and flow diagrams for the RIBA website" width="1600" height="900" decoding="async"></figure>
+                <figure class="carousel__slide"><img data-src="/assets/images/work/riba/riba-01.webp" data-srcset="/assets/images/work/riba/riba-01-960.webp 960w, /assets/images/work/riba/riba-01.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="RIBA design system components, including buttons, icons and colour palettes" width="1600" height="900" decoding="async"></figure>
+                <figure class="carousel__slide"><img data-src="/assets/images/work/riba/riba-03.webp" data-srcset="/assets/images/work/riba/riba-03-960.webp 960w, /assets/images/work/riba/riba-03.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="riba.org homepage with a lakeside house and the headline Make the future a better place" width="1600" height="900" decoding="async"></figure>
+                <figure class="carousel__slide"><img data-src="/assets/images/work/riba/riba-04.webp" data-srcset="/assets/images/work/riba/riba-04-960.webp 960w, /assets/images/work/riba/riba-04.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="RIBA Journal homepage featuring an Edwardian house extension" width="1600" height="900" decoding="async"></figure>
+                <figure class="carousel__slide"><img data-src="/assets/images/work/riba/riba-05.webp" data-srcset="/assets/images/work/riba/riba-05-960.webp 960w, /assets/images/work/riba/riba-05.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="The RIBA website on a laptop" width="1600" height="900" decoding="async"></figure>
+                <figure class="carousel__slide"><img data-src="/assets/images/work/riba/riba-06.webp" data-srcset="/assets/images/work/riba/riba-06-960.webp 960w, /assets/images/work/riba/riba-06.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="User journey maps and flow diagrams for the RIBA website" width="1600" height="900" decoding="async"></figure>
               </div>
             </div>
             <div class="carousel__pips"></div>
           </div>
+          <div class="case__foot">
+            <!-- Phones show the first result as plain text; wider screens get the ticker tape, built from the results list -->
+            <p class="case__outcome">50% reduction in future design and development costs</p>
+            <div class="tape" data-tape></div>
+            <button class="case__toggle" type="button" aria-expanded="false" aria-controls="more-riba">More about this project</button>
+            <div class="case__more" id="more-riba">
+              <div class="case__more-inner">
+                <p class="case__body">Two websites, a new brand identity and a much wider digital programme. I led the design vision and established a single design system that could serve RIBA&rsquo;s entire digital estate, giving its teams a foundation built to outlast any agency.</p>
+                <ul class="case__results" aria-label="Results">
+                  <li>50% reduction in future design and development costs</li>
+                  <li>Won through competitive procurement</li>
+                  <li>One design system across riba.org and the RIBA Journal</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </article>
 
         <article class="case" aria-labelledby="case-cantarus">
-          <div class="case__text">
-            <div class="case__main">
-              <h3 class="case__name" id="case-cantarus"><span>Cantarus</span></h3>
-              <p class="case__body">Over seven years, progressing from Lead Designer to Creative Director, I built a multidisciplinary Experience Design function. I developed new services, grew the team&rsquo;s capabilities, led the agency&rsquo;s rebrand and drove the adoption of AI across the business.</p>
-              <ul class="visually-hidden" aria-label="Results">
-                <li>2.5&times; team growth</li>
-                <li>More than 4&times; team revenue</li>
-              </ul>
-              <!-- Ticker tape: filled by script.js from the results list above -->
-              <div class="tape" data-tape></div>
-            </div>
+          <div class="case__head">
+            <h3 class="case__name" id="case-cantarus"><span>Cantarus</span></h3>
             <div class="case__meta">
               <div class="case__mark"><img class="case__logo" src="/assets/images/logos/case-cantarus.png" alt="" width="352" height="152" style="--w: 5.5rem" loading="lazy" decoding="async"></div>
               <p class="case__tags">Direction &nbsp;&middot;&nbsp; Strategy &nbsp;&middot;&nbsp; Design System</p>
@@ -231,21 +234,26 @@
             </div>
             <div class="carousel__pips"></div>
           </div>
+          <div class="case__foot">
+            <!-- Phones show the first result as plain text; wider screens get the ticker tape, built from the results list -->
+            <p class="case__outcome">2.5&times; team growth</p>
+            <div class="tape" data-tape></div>
+            <button class="case__toggle" type="button" aria-expanded="false" aria-controls="more-cantarus">More about this project</button>
+            <div class="case__more" id="more-cantarus">
+              <div class="case__more-inner">
+                <p class="case__body">Over seven years, progressing from Lead Designer to Creative Director, I built a multidisciplinary Experience Design function. I developed new services, grew the team&rsquo;s capabilities, led the agency&rsquo;s rebrand and drove the adoption of AI across the business.</p>
+                <ul class="case__results" aria-label="Results">
+                  <li>2.5&times; team growth</li>
+                  <li>More than 4&times; team revenue</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </article>
 
         <article class="case" aria-labelledby="case-frasers">
-          <div class="case__text">
-            <div class="case__main">
-              <h3 class="case__name" id="case-frasers"><span>Frasers Group</span></h3>
-              <p class="case__body">One app, one design system, over 15 retail brands. I led the UX and brand decisions behind a new mobile commerce experience, enabling brands from Sports Direct to Flannels to roll out their own experiences without ongoing agency support.</p>
-              <ul class="visually-hidden" aria-label="Results">
-                <li>400% more accounts created in week one</li>
-                <li>340,000 unique monthly users</li>
-                <li>4.7 App Store rating</li>
-              </ul>
-              <!-- Ticker tape: filled by script.js from the results list above -->
-              <div class="tape" data-tape></div>
-            </div>
+          <div class="case__head">
+            <h3 class="case__name" id="case-frasers"><span>Frasers Group</span></h3>
             <div class="case__meta">
               <div class="case__mark"><img class="case__logo" src="/assets/images/logos/case-frasers.png" alt="" width="208" height="208" style="--w: 3.25rem" loading="lazy" decoding="async"></div>
               <p class="case__tags">Direction &nbsp;&middot;&nbsp; Strategy &nbsp;&middot;&nbsp; Design System</p>
@@ -254,29 +262,35 @@
           <div class="case__media carousel" data-carousel data-label="Frasers Group">
             <div class="carousel__viewport">
               <div class="carousel__track">
-                <figure class="carousel__slide"><img src="/assets/images/work/frasers/frasers-01.webp" srcset="/assets/images/work/frasers/frasers-01-960.webp 960w, /assets/images/work/frasers/frasers-01.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="Flannels app screens for onboarding and account registration" width="1600" height="900" loading="lazy" decoding="async"></figure>
+                <figure class="carousel__slide"><img src="/assets/images/work/frasers/frasers-01.webp" srcset="/assets/images/work/frasers/frasers-01-960.webp 960w, /assets/images/work/frasers/frasers-01.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="Flannels app screens for onboarding and account registration" width="1600" height="900" loading="lazy" decoding="async"></figure>
                 <figure class="carousel__slide"><video data-src="/assets/images/work/frasers/frasers-02.mp4" data-poster="/assets/images/work/frasers/frasers-02-poster.webp" width="1600" height="900" muted loop playsinline preload="none" aria-label="The Flannels app in use on a phone"></video></figure>
-                <figure class="carousel__slide"><img data-src="/assets/images/work/frasers/frasers-03.webp" data-srcset="/assets/images/work/frasers/frasers-03-960.webp 960w, /assets/images/work/frasers/frasers-03.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="App screens across Frasers Group brands, including Sports Direct, House of Fraser and Flannels" width="1600" height="900" decoding="async"></figure>
-                <figure class="carousel__slide"><img data-src="/assets/images/work/frasers/frasers-04.webp" data-srcset="/assets/images/work/frasers/frasers-04-960.webp 960w, /assets/images/work/frasers/frasers-04.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="Sports Direct product page for football boots on a tablet" width="1600" height="900" decoding="async"></figure>
+                <figure class="carousel__slide"><img data-src="/assets/images/work/frasers/frasers-03.webp" data-srcset="/assets/images/work/frasers/frasers-03-960.webp 960w, /assets/images/work/frasers/frasers-03.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="App screens across Frasers Group brands, including Sports Direct, House of Fraser and Flannels" width="1600" height="900" decoding="async"></figure>
+                <figure class="carousel__slide"><img data-src="/assets/images/work/frasers/frasers-04.webp" data-srcset="/assets/images/work/frasers/frasers-04-960.webp 960w, /assets/images/work/frasers/frasers-04.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="Sports Direct product page for football boots on a tablet" width="1600" height="900" decoding="async"></figure>
               </div>
             </div>
             <div class="carousel__pips"></div>
           </div>
+          <div class="case__foot">
+            <!-- Phones show the first result as plain text; wider screens get the ticker tape, built from the results list -->
+            <p class="case__outcome">400% more accounts created in week one</p>
+            <div class="tape" data-tape></div>
+            <button class="case__toggle" type="button" aria-expanded="false" aria-controls="more-frasers">More about this project</button>
+            <div class="case__more" id="more-frasers">
+              <div class="case__more-inner">
+                <p class="case__body">One app, one design system, over 15 retail brands. I led the UX and brand decisions behind a new mobile commerce experience, enabling brands from Sports Direct to Flannels to roll out their own experiences without ongoing agency support.</p>
+                <ul class="case__results" aria-label="Results">
+                  <li>400% more accounts created in week one</li>
+                  <li>340,000 unique monthly users</li>
+                  <li>4.7 App Store rating</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </article>
 
         <article class="case" aria-labelledby="case-echodyne">
-          <div class="case__text">
-            <div class="case__main">
-              <h3 class="case__name" id="case-echodyne"><span>Echodyne</span></h3>
-              <p class="case__body">A market leader that still looked like a startup. Rather than invest in a rebrand, I made the case for a new digital platform and a more confident expression of the existing brand. Delivered in three months, with 13 locales launched in year one.</p>
-              <ul class="visually-hidden" aria-label="Results">
-                <li>Since agreed a $5.3bn acquisition by Shield AI</li>
-                <li>13 locales launched in year one</li>
-                <li>Delivered in three months</li>
-              </ul>
-              <!-- Ticker tape: filled by script.js from the results list above -->
-              <div class="tape" data-tape></div>
-            </div>
+          <div class="case__head">
+            <h3 class="case__name" id="case-echodyne"><span>Echodyne</span></h3>
             <div class="case__meta">
               <div class="case__mark"><img class="case__logo" src="/assets/images/logos/case-echodyne.png" alt="" width="407" height="37" style="--w: 6.375rem" loading="lazy" decoding="async"></div>
               <p class="case__tags">Direction &nbsp;&middot;&nbsp; Strategy &nbsp;&middot;&nbsp; Design System</p>
@@ -285,30 +299,38 @@
           <div class="case__media carousel" data-carousel data-label="Echodyne">
             <div class="carousel__viewport">
               <div class="carousel__track">
-                <figure class="carousel__slide"><img src="/assets/images/work/echodyne/echodyne-04.webp" srcset="/assets/images/work/echodyne/echodyne-04-960.webp 960w, /assets/images/work/echodyne/echodyne-04.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="Echodyne radar product pages and imagery" width="1600" height="900" loading="lazy" decoding="async"></figure>
-                <figure class="carousel__slide"><img data-src="/assets/images/work/echodyne/echodyne-01.webp" data-srcset="/assets/images/work/echodyne/echodyne-01-960.webp 960w, /assets/images/work/echodyne/echodyne-01.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="Echodyne news story on a phone held over a laptop" width="1600" height="900" decoding="async"></figure>
-                <figure class="carousel__slide"><img data-src="/assets/images/work/echodyne/echodyne-02.webp" data-srcset="/assets/images/work/echodyne/echodyne-02-960.webp 960w, /assets/images/work/echodyne/echodyne-02.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="Echodyne website pages arranged around the project brief" width="1600" height="900" decoding="async"></figure>
-                <figure class="carousel__slide"><img data-src="/assets/images/work/echodyne/echodyne-03.webp" data-srcset="/assets/images/work/echodyne/echodyne-03-960.webp 960w, /assets/images/work/echodyne/echodyne-03.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="Webflow localisation settings beside the French version of the Echodyne website" width="1600" height="900" decoding="async"></figure>
+                <figure class="carousel__slide"><img src="/assets/images/work/echodyne/echodyne-04.webp" srcset="/assets/images/work/echodyne/echodyne-04-960.webp 960w, /assets/images/work/echodyne/echodyne-04.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="Echodyne radar product pages and imagery" width="1600" height="900" loading="lazy" decoding="async"></figure>
+                <figure class="carousel__slide"><img data-src="/assets/images/work/echodyne/echodyne-01.webp" data-srcset="/assets/images/work/echodyne/echodyne-01-960.webp 960w, /assets/images/work/echodyne/echodyne-01.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="Echodyne news story on a phone held over a laptop" width="1600" height="900" decoding="async"></figure>
+                <figure class="carousel__slide"><img data-src="/assets/images/work/echodyne/echodyne-02.webp" data-srcset="/assets/images/work/echodyne/echodyne-02-960.webp 960w, /assets/images/work/echodyne/echodyne-02.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="Echodyne website pages arranged around the project brief" width="1600" height="900" decoding="async"></figure>
+                <figure class="carousel__slide"><img data-src="/assets/images/work/echodyne/echodyne-03.webp" data-srcset="/assets/images/work/echodyne/echodyne-03-960.webp 960w, /assets/images/work/echodyne/echodyne-03.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="Webflow localisation settings beside the French version of the Echodyne website" width="1600" height="900" decoding="async"></figure>
               </div>
             </div>
             <div class="carousel__pips"></div>
           </div>
+          <div class="case__foot">
+            <!-- Phones show the first result as plain text; wider screens get the ticker tape, built from the results list -->
+            <p class="case__outcome">Since agreed a $5.3bn acquisition by Shield AI</p>
+            <div class="tape" data-tape></div>
+            <button class="case__toggle" type="button" aria-expanded="false" aria-controls="more-echodyne">More about this project</button>
+            <div class="case__more" id="more-echodyne">
+              <div class="case__more-inner">
+                <p class="case__body">A market leader that still looked like a startup. Rather than invest in a rebrand, I made the case for a new digital platform and a more confident expression of the existing brand. Delivered in three months, with 13 locales launched in year one.</p>
+                <ul class="case__results" aria-label="Results">
+                  <li>Since agreed a $5.3bn acquisition by Shield AI</li>
+                  <li>13 locales launched in year one</li>
+                  <li>Delivered in three months</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </article>
 
         <article class="case" aria-labelledby="case-cfs">
-          <div class="case__text">
-            <div class="case__main">
-              <h3 class="case__name" id="case-cfs"><span>Classic Football Shirts</span></h3>
-              <p class="case__body">Classic Football Shirts had outgrown its digital experience. I led the design of a new mobile app and its underlying design system, exploring gamified loyalty, immersive product storytelling and new ways to bring football culture into the shopping experience.</p>
-              <ul class="visually-hidden" aria-label="Results">
-                <li>A mobile-first vision for football commerce</li>
-              </ul>
-              <!-- Ticker tape: filled by script.js from the results list above -->
-              <div class="tape" data-tape></div>
-            </div>
+          <div class="case__head">
+            <h3 class="case__name" id="case-cfs"><span>Classic Football Shirts</span></h3>
             <div class="case__meta">
               <div class="case__mark"><img class="case__logo" src="/assets/images/logos/case-cfs.png" alt="" width="403" height="124" style="--w: 6.3125rem" loading="lazy" decoding="async"></div>
-              <p class="case__tags">Strategy &nbsp;&middot;&nbsp; Craft</p>
+              <p class="case__tags">Strategy &nbsp;&middot;&nbsp; Craft &nbsp;&middot;&nbsp; Unreleased</p>
             </div>
           </div>
           <div class="case__media carousel" data-carousel data-label="Classic Football Shirts">
@@ -322,20 +344,25 @@
             </div>
             <div class="carousel__pips"></div>
           </div>
+          <div class="case__foot">
+            <!-- Phones show the first result as plain text; wider screens get the ticker tape, built from the results list -->
+            <p class="case__outcome">A mobile-first vision for football commerce</p>
+            <div class="tape" data-tape></div>
+            <button class="case__toggle" type="button" aria-expanded="false" aria-controls="more-cfs">More about this project</button>
+            <div class="case__more" id="more-cfs">
+              <div class="case__more-inner">
+                <p class="case__body">Classic Football Shirts had outgrown its digital experience. I led the design of a new mobile app and its underlying design system, exploring gamified loyalty, immersive product storytelling and new ways to bring football culture into the shopping experience. It was never released.</p>
+                <ul class="case__results" aria-label="Results">
+                  <li>A mobile-first vision for football commerce</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </article>
 
         <article class="case" aria-labelledby="case-lexus">
-          <div class="case__text">
-            <div class="case__main">
-              <h3 class="case__name" id="case-lexus"><span>Lexus Europe</span></h3>
-              <p class="case__body">Lexus wanted to do something it had never done before: sell cars online. From customer journey mapping at its Brussels headquarters to designing the checkout experience, I led the design of its first transactional ecommerce journey for the UX Hybrid.</p>
-              <ul class="visually-hidden" aria-label="Results">
-                <li>Lexus Europe&rsquo;s first transactional ecommerce experience</li>
-                <li>Rolled out to retailers across Europe</li>
-              </ul>
-              <!-- Ticker tape: filled by script.js from the results list above -->
-              <div class="tape" data-tape></div>
-            </div>
+          <div class="case__head">
+            <h3 class="case__name" id="case-lexus"><span>Lexus Europe</span></h3>
             <div class="case__meta">
               <div class="case__mark"><img class="case__logo" src="/assets/images/logos/case-lexus.png" alt="" width="128" height="57" style="--w: 4.125rem" loading="lazy" decoding="async"></div>
               <p class="case__tags">Strategy &nbsp;&middot;&nbsp; Craft</p>
@@ -351,6 +378,21 @@
               </div>
             </div>
             <div class="carousel__pips"></div>
+          </div>
+          <div class="case__foot">
+            <!-- Phones show the first result as plain text; wider screens get the ticker tape, built from the results list -->
+            <p class="case__outcome">Lexus Europe&rsquo;s first transactional ecommerce experience</p>
+            <div class="tape" data-tape></div>
+            <button class="case__toggle" type="button" aria-expanded="false" aria-controls="more-lexus">More about this project</button>
+            <div class="case__more" id="more-lexus">
+              <div class="case__more-inner">
+                <p class="case__body">Lexus wanted to do something it had never done before: sell cars online. From customer journey mapping at its Brussels headquarters to designing the checkout experience, I led the design of its first transactional ecommerce journey for the UX Hybrid.</p>
+                <ul class="case__results" aria-label="Results">
+                  <li>Lexus Europe&rsquo;s first transactional ecommerce experience</li>
+                  <li>Rolled out to retailers across Europe</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -511,20 +553,20 @@
           </a>
         </div>
 
-        <p class="goals__intro" data-reveal="lines">My independent practice works to three goals.</p>
+        <p class="goals__intro" data-reveal="lines">My independent practice works towards three goals.</p>
         <!-- goal__mark gets the hand-drawn loop. Keep it to a word or a short phrase -->
         <ol class="goals" data-reveal="fade">
           <li class="goal">
             <span class="goal__num" aria-hidden="true">01</span>
-            <span class="goal__text">Leave design teams <span class="goal__mark">stronger</span> than I found them</span>
+            <span class="goal__text">Leave design teams <span class="goal__mark">stronger</span> than I found them.</span>
           </li>
           <li class="goal">
             <span class="goal__num" aria-hidden="true">02</span>
-            <span class="goal__text">Shape brands with <span class="goal__mark">a point of view</span></span>
+            <span class="goal__text">Deliver work that’s simple, beautiful and <span class="goal__mark">effective.</span></span>
           </li>
           <li class="goal">
             <span class="goal__num" aria-hidden="true">03</span>
-            <span class="goal__text">Design products people <span class="goal__mark">want to use</span></span>
+            <span class="goal__text">Create <span class="goal__mark">more value</span> than I cost.</span>
           </li>
         </ol>
       </div>

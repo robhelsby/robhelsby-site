@@ -47,6 +47,20 @@ Then open http://localhost:8000.
 
 ---
 
+## Screen sizes
+
+| Width | What changes |
+| --- | --- |
+| Under 480px | Phone: everything stacked, testimonials one at a time |
+| 480px (`30em`) | Larger headline |
+| 768px (`48em`) | Tablet: case studies, Approach and goals go side by side |
+| 992px (`62em`) | Desktop: case study text locks on the left, all testimonials on show, nav always open |
+| 1920px (`120em`) | Monitor: larger headline, 64px margins |
+
+The locked case study layout also needs a window at least 600px tall (`37.5em`). That query is in `styles.css` and in `script.js` (`locked`), so change both together.
+
+---
+
 ## Common updates
 
 All of these are edits to `index.html` unless stated.
@@ -63,14 +77,14 @@ Search for `Available for collaborations`. It sits under the hero button.
 ### Case studies (Selected Experience)
 Each case is an `<article class="case">` with the text first, then its images.
 
-- **How it works:** on desktop the text locks on the left while the images scroll. When the next image passes half way up the window, the text switches over. The trigger points are `SWITCH_AT`, `FADE_FROM` and `FADE_TO` in `script.js`. On phones and tablets it's a simple stack.
-- **Results ticker tape:** built from the `<ul aria-label="Results">` list in each case. Edit the list and the ticker follows. Speed is `TAPE_SPEED` in `script.js`.
+- **How it works:** on desktop the text locks on the left while the images scroll. When the next image passes half way up the window, the text switches over. The trigger points are `SWITCH_AT`, `FADE_FROM` and `FADE_TO` in `script.js`. Tablets and short windows show text and images side by side with normal scrolling. Phones stack them, with the description behind "More about this project".
+- **Results ticker tape:** built from the `case__results` list in each case. Edit the list and the ticker follows. Put the strongest result first, and repeat it in `case__outcome`, which is what phones show. Speed is `TAPE_SPEED` in `script.js`.
 - **Adding or removing a case:** also change `repeat(7, auto)` in the WORK section of `styles.css` to the new number.
 - **Logos:** `assets/images/logos/case-<name>.png`, trimmed with no padding. `--w` on the image sets its width; tags sit beneath it.
 - **Placeholders:** swap any `carousel__slide--placeholder` figure for a normal one:
 
 ```
-<figure class="carousel__slide"><img data-src="/assets/images/work/lexus/lexus-02.webp" data-srcset="/assets/images/work/lexus/lexus-02-960.webp 960w, /assets/images/work/lexus/lexus-02.webp 1600w" sizes="(min-width: 64em) 61vw, 100vw" alt="Describe the image" width="1600" height="900" decoding="async"></figure>
+<figure class="carousel__slide"><img data-src="/assets/images/work/lexus/lexus-02.webp" data-srcset="/assets/images/work/lexus/lexus-02-960.webp 960w, /assets/images/work/lexus/lexus-02.webp 1600w" sizes="(min-width: 62em) 61vw, (min-width: 48em) 57vw, 100vw" alt="Describe the image" width="1600" height="900" decoding="async"></figure>
 ```
 
 The first slide uses `src` and `srcset` plus `loading="lazy"`; the rest use `data-src` and `data-srcset` so they load only when needed. The dots are generated automatically.
@@ -102,7 +116,7 @@ Add `data-reveal` to anything that should animate in as it scrolls into view: `l
 - **Testimonial:** `assets/images/testimonials/mike-cundall.webp`, 405×405, in colour. The quotes are in the `#testimonials` section.
 
 ### About and the three goals
-In the `#about` section. To change a circled phrase, move the `<span class="goal__mark">`; the loop redraws itself to fit.
+In the `#about` section. To change a circled phrase, move the `<span class="goal__mark">`; the loop redraws itself to fit. Keep it to one or two short words, as the goals sit in narrow columns.
 
 ### Contact
 - **Email:** appears in `href="mailto:…"` and `data-copy-email="…"` on `.contact__email`. Change both.
@@ -131,6 +145,7 @@ Please keep these habits; they're why the page is fast.
 
 - **Text alternatives:** every case study image needs meaningful `alt` text. Decorative images (hero slides, headshot frames) use `alt=""` on purpose.
 - **Reduced motion:** all motion respects the reduced-motion setting. The tickers stop and the reveals are skipped.
+- **Phones and tablets:** the hero logos drift by themselves and can be swiped. Testimonials have previous and next buttons as well as swiping.
 - **Pausing the logos:** they pause on hover. Keyboard users get a pause button when they tab to it; it stays hidden otherwise.
 
 ---
