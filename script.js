@@ -72,8 +72,8 @@
     const play = () => {
       if (started) return;
       started = true;
-      const lines = title ? splitHeadline(title) : 4;
-      docEl.style.setProperty("--intro-after", `${350 + lines * 110 + 250}ms`);
+      // The timing itself lives in styles.css, under "Hero load-in"
+      if (title) docEl.style.setProperty("--lines", splitHeadline(title));
       requestAnimationFrame(() => docEl.classList.add("intro-play"));
     };
     // Wait for the fonts (so lines are measured correctly), but never longer than 0.8s
