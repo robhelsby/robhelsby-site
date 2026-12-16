@@ -758,6 +758,11 @@ a { color: inherit; }
   }
 }
 
+/* Medium-height laptop windows: slightly smaller copy, so two-line names have room */
+@media (min-width: 62em) and (min-height: 45.01em) and (max-height: 51.5em) {
+  .work.is-enhanced .case__body { font-size: 0.9375rem; line-height: 1.45; }
+}
+
 /* Short laptop windows: tighten up so nothing runs off the bottom */
 @media (min-width: 62em) and (min-height: 37.5em) and (max-height: 45em) {
   .work.is-enhanced {

@@ -97,8 +97,8 @@ The first slide uses `src` and `srcset` plus `loading="lazy"`; the rest use `dat
 ffmpeg -i input.mp4 -c:v copy -an -movflags +faststart client-NN.mp4
 ```
 
-### Portfolio download
-The "Download my portfolio" link expects `assets/rob-helsby-portfolio.pdf`. **Not added yet.**
+### Portfolio and CV downloads
+Replace `assets/rob-helsby-portfolio.pdf` or `assets/rob-helsby-cv.pdf`, keeping the same file name, then raise the `?v=` number on its link in `index.html` so returning visitors get the new version.
 
 ### Headshot medley (hover on the portrait)
 - **Files:** `assets/images/about/headshots/headshot-01.webp` to `headshot-24.webp`, 480×480.
@@ -153,8 +153,8 @@ Please keep these habits; they're why the page is fast.
 ## Before launch
 
 - [ ] Add the registered office address to the footer (Companies House requirement).
-- [ ] Add `assets/rob-helsby-portfolio.pdf` and `assets/rob-helsby-cv.pdf`. Both download links are broken until then.
-- [ ] Replace the placeholder slides and low-resolution images: Cantarus, Classic Football Shirts, Lexus and the three Approach images.
+- [ ] Re-export the portfolio: goals 01 and 03 are blank on page 2.
+- [ ] Replace the low-resolution images: the first Cantarus slide and the three Approach images.
 - [ ] New link-preview image (`assets/images/site/rh-opengraph.jpg`): it still says Independent Design Director. Bump its `?v=` afterwards.
 - [ ] Check both case study videos play on iPhone Safari and desktop Chrome.
 - [ ] Delete unused files: `assets/fav/`, `assets/images/rh-opengraph.jpg`, `assets/images/site/footer-glow.png`, `footer-glow.webp`, `assets/images/hero/`, `assets/images/testimonials/claudia-federico.webp`, `assets/images/about/headshots/rh-medley.gif`, and the placeholder files `gdgd` and `ysgs`.
