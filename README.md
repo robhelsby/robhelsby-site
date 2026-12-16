@@ -94,28 +94,20 @@ The "Download my portfolio" link expects `assets/rob-helsby-portfolio.pdf`. **No
 ### Approach (What to hire me for)
 Each of Direction, Strategy and Craft is an `<article class="offer">`. Images are in `assets/images/approach/`, portrait, ideally 1200x1590 WebP.
 
-`data-reveal` sets how a part animates in: `pop` (title), `lines` (copy, line by line), `fade` (tags), `image` or `rule`. `lines` only works on plain text, so don't put links or bold inside those paragraphs.
+### Motion (data-reveal)
+Add `data-reveal` to anything that should animate in as it scrolls into view: `lines` (plain text, rising line by line), `pop` (a big title; wrap the text in a `<span>`), `fade` (a row of small items), `image` or `rule`. Each plays once. `lines` only works on plain text, so don't put links or bold inside it. Keep `pop` for the few biggest moments.
 
 ### Portrait and testimonial photo
-- **Portrait:** `assets/images/about/portrait.webp`, 600×600. After replacing it, bump the `?v=` number on its `src` in `index.html`.
+- **Portrait:** `assets/images/about/portrait.webp`, about 680×680, in colour. After replacing it, bump the `?v=` number on its `src` in `index.html`.
 - **Testimonial:** `assets/images/testimonials/mike-cundall.webp`, 405×405, in colour. The quotes are in the `#testimonials` section.
-- **Preparing the files:** export them square and clean, in colour or black and white. The black and white is applied in code.
-
-### Services, prices and FAQs
-- **Services:** the "What to hire me for" section (`#services`). Each service starts with the problem it solves, quoted above its name. Prices appear only in the FAQ answer "What is your pricing?". Each service ends with a "Typically…" line on length instead. Service names also appear in the meta description and the FAQs "We're not sure which service we need" and "Do you offer ongoing support or retainers?".
-- **FAQs:** each is a `<details class="faq__item">`. Copy one to add a question; the numbers are typed by hand, so renumber them after adding or removing one.
 
 ### Contact
 - **Email:** appears in `href="mailto:…"` and `data-copy-email="…"` on `.contact__email`. Change both.
-- **Calendly:** the link is in two places, the contact section and the last FAQ answer. `href` is the plain link (the fallback). `data-calendly` is the pop-up version with the site's colours.
+- **Calendly:** the link is in the contact section. `href` is the plain link (the fallback). `data-calendly` is the pop-up version with the site's colours.
 
 ### Colours and type
-- **Tokens:** at the top of `styles.css` under `:root`:
-  - `--ink` is the dark background.
-  - `--paper` is the pink.
-  - `--forest` is the text on pink.
-  - `--green` is the accent.
-- **Content column:** starts at column 5 of 12 on desktop, set by `--content-start`.
+- **Tokens:** at the top of `styles.css` under `:root`: `--ink` (black), `--paper` (off-white) and `--pink` (accent).
+- **Weights:** PolySans Slim Wide for text and big titles, Relax Wide (`font-weight: 500`) for headings and lead lines.
 
 ---
 
@@ -135,7 +127,7 @@ Please keep these habits; they're why the page is fast.
 ## Accessibility
 
 - **Text alternatives:** every case study image needs meaningful `alt` text. Decorative images (hero slides, headshot frames) use `alt=""` on purpose.
-- **Reduced motion:** all motion respects the reduced-motion setting. The ticker and marker loops either stop or stay still.
+- **Reduced motion:** all motion respects the reduced-motion setting. The tickers stop and the reveals are skipped.
 - **Pausing the logos:** they pause on hover. Keyboard users get a pause button when they tab to it; it stays hidden otherwise.
 
 ---
@@ -143,7 +135,9 @@ Please keep these habits; they're why the page is fast.
 ## Before launch
 
 - [ ] Add the registered office address to the footer (Companies House requirement).
-- [ ] Re-export the portrait at 600×600 and Claudia's photo at 240×240, keeping the same names.
+- [ ] Add `assets/rob-helsby-portfolio.pdf` and `assets/rob-helsby-cv.pdf`. Both download links are broken until then.
+- [ ] Replace the placeholder slides and low-resolution images: Cantarus, Classic Football Shirts, Lexus and the three Approach images.
+- [ ] New link-preview image (`assets/images/site/rh-opengraph.jpg`): it still says Independent Design Director. Bump its `?v=` afterwards.
 - [ ] Check both case study videos play on iPhone Safari and desktop Chrome.
-- [ ] Delete unused files: `assets/fav/`, `assets/images/rh-opengraph.jpg`, `assets/images/site/footer-glow.png`, `assets/images/about/headshots/rh-medley.gif`, and the placeholder files `gdgd` and `ysgs`.
+- [ ] Delete unused files: `assets/fav/`, `assets/images/rh-opengraph.jpg`, `assets/images/site/footer-glow.png`, `footer-glow.webp`, `assets/images/hero/`, `assets/images/testimonials/claudia-federico.webp`, `assets/images/about/headshots/rh-medley.gif`, and the placeholder files `gdgd` and `ysgs`.
 - [ ] Check the link preview with LinkedIn's Post Inspector after launch.

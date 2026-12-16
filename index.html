@@ -32,12 +32,12 @@
   <link rel="preload" href="/fonts/PolySans-RelaxWide.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/fonts/Bricolage-Ampersand.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/styles.css?v=2026-12-16g">
+  <link rel="stylesheet" href="/styles.css?v=2026-12-16h">
   <!-- Hero load-in: set before first paint, skipped for reduced motion -->
   <script>
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro");
   </script>
-  <script src="/script.js?v=2026-12-16g" defer></script>
+  <script src="/script.js?v=2026-12-16h" defer></script>
 
   <script type="application/ld+json">
   {
@@ -358,8 +358,8 @@
     </section>
 
     <div class="work-cta" data-theme="dark">
-      <p class="work-cta__title">Let&rsquo;s talk about what you&rsquo;re working on.</p>
-      <div class="work-cta__actions">
+      <p class="work-cta__title" data-reveal="lines">Let&rsquo;s talk about what you&rsquo;re working on.</p>
+      <div class="work-cta__actions" data-reveal="fade">
         <a class="btn" href="#contact">Start a conversation</a>
         <!-- TODO before launch: add the PDF at this path -->
         <a class="download" href="/assets/rob-helsby-portfolio.pdf" download>
@@ -371,34 +371,33 @@
 
     <!-- ===== TESTIMONIALS ===== -->
     <section class="voices" id="testimonials" data-theme="light" aria-labelledby="voices-title">
-      <h2 class="voices__title" id="voices-title">In good company</h2>
+      <h2 class="voices__title" id="voices-title" data-reveal="lines">In good company</h2>
       <div class="voices__grid">
         <div class="voices__lead">
           <figure class="voice voice--lead">
-            <img class="voice__photo" src="/assets/images/testimonials/mike-cundall.webp" alt="" width="405" height="405" loading="lazy" decoding="async">
-            <blockquote class="voice__quote"><p>&ldquo;It&rsquo;s been a joy to see Rob grow into the Creative Director role and make it his own. He&rsquo;s helped shape the design function at Cantarus, raising the standard of our work through his creative thinking, positive attitude and the care he puts into everything he produces. Any team would be lucky to work with&nbsp;him.&rdquo;</p></blockquote>
-            <figcaption class="voice__by"><span class="voice__name">Mike Cundall</span><span class="voice__role">Chief Operating Officer, Cantarus</span></figcaption>
+            <div class="voice__frame" data-reveal="image"><img class="voice__photo" src="/assets/images/testimonials/mike-cundall.webp" alt="" width="405" height="405" loading="lazy" decoding="async"></div>
+            <blockquote class="voice__quote" data-reveal="lines"><p>&ldquo;It&rsquo;s been a joy to see Rob grow into the Creative Director role and make it his own. He&rsquo;s helped shape the design function at Cantarus, raising the standard of our work through his creative thinking, positive attitude and the care he puts into everything he produces. Any team would be lucky to work with&nbsp;him.&rdquo;</p></blockquote>
+            <figcaption class="voice__by" data-reveal="lines"><span class="voice__name">Mike Cundall</span><span class="voice__role">Chief Operating Officer, Cantarus</span></figcaption>
           </figure>
         </div>
         <div class="voices__side">
           <figure class="voice">
-            <blockquote class="voice__quote"><p>&ldquo;I&rsquo;ve always been proud of everything we&rsquo;ve achieved together, and I still have the awards sitting behind me to show for it.&rdquo;</p></blockquote>
-            <figcaption class="voice__by"><span class="voice__name">Glen Harrington</span><span class="voice__role">Website Manager, Youth Sport Trust</span></figcaption>
+            <blockquote class="voice__quote" data-reveal="lines"><p>&ldquo;I&rsquo;ve always been proud of everything we&rsquo;ve achieved together, and I still have the awards sitting behind me to show for it.&rdquo;</p></blockquote>
+            <figcaption class="voice__by" data-reveal="lines"><span class="voice__name">Glen Harrington</span><span class="voice__role">Website Manager, Youth Sport Trust</span></figcaption>
           </figure>
           <figure class="voice">
-            <blockquote class="voice__quote"><p>&ldquo;His contribution to the pitch, particularly in how he envisaged translating the Hartpury brand into a new website, was an important factor in our decision.&rdquo;</p></blockquote>
-            <figcaption class="voice__by"><span class="voice__name">Rob Powell</span><span class="voice__role">Digital Marketing Manager, Hartpury University &amp; College</span></figcaption>
+            <blockquote class="voice__quote" data-reveal="lines"><p>&ldquo;His contribution to the pitch, particularly in how he envisaged translating the Hartpury brand into a new website, was an important factor in our decision.&rdquo;</p></blockquote>
+            <figcaption class="voice__by" data-reveal="lines"><span class="voice__name">Rob Powell</span><span class="voice__role">Digital Marketing Manager, Hartpury University &amp; College</span></figcaption>
           </figure>
           <figure class="voice">
-            <blockquote class="voice__quote"><p>&ldquo;Rob was an amazing manager. His dedication to fostering a happy, thriving team is second to&nbsp;none.&rdquo;</p></blockquote>
-            <figcaption class="voice__by"><span class="voice__name">Claudia Federico</span><span class="voice__role">Former team member</span></figcaption>
+            <blockquote class="voice__quote" data-reveal="lines"><p>&ldquo;Rob was an amazing manager. His dedication to fostering a happy, thriving team is second to&nbsp;none.&rdquo;</p></blockquote>
+            <figcaption class="voice__by" data-reveal="lines"><span class="voice__name">Claudia Federico</span><span class="voice__role">Former team member</span></figcaption>
           </figure>
         </div>
       </div>
     </section>
 
     <!-- ===== APPROACH ===== -->
-    <!-- data-reveal marks what animates in: pop, lines, fade, image or rule (see script.js) -->
     <section class="hire" id="approach" data-theme="light" aria-labelledby="hire-title">
       <h2 class="hire__title" id="hire-title" data-reveal="lines">What to hire me for</h2>
       <p class="hire__terms" data-reveal="lines">Interim &middot; Fractional &middot; Advisory &middot; Project-based</p>
@@ -414,7 +413,7 @@
             <li>Design Operations</li>
           </ul>
         </div>
-        <div class="offer__image" data-reveal="image"><img src="/assets/images/approach/direction.webp" alt="Rob with his arms folded, laughing with a colleague in front of a wall of design work" width="570" height="760" loading="lazy" decoding="async"></div>
+        <div class="offer__image" data-reveal="image"><img src="/assets/images/approach/direction.webp" alt="A designer with folded arms smiling at a colleague, in front of a wall of design work" width="570" height="760" loading="lazy" decoding="async"></div>
         <div class="offer__copy" data-reveal="lines">
           <p class="offer__lede">A good design team shouldn&rsquo;t need its Creative Director in every room.</p>
           <p>I set the creative bar, develop people and build the capabilities that allow teams to do their best work without me.</p>
@@ -465,182 +464,67 @@
       </article>
     </section>
 
-    <!-- ===== HOW I WORK ===== -->
-    <section class="section approach" id="about" data-theme="light" aria-labelledby="approach-title">
-      <div class="section__inner">
-        <h2 class="section__title" id="approach-title">How I work</h2>
-
-        <div class="about">
-          <!-- Hover (or press and hold on touch) to reveal the headshots -->
-          <div class="portrait" data-portrait>
-            <img class="portrait__photo" src="/assets/images/about/portrait.webp?v=4" alt="Rob Helsby" width="600" height="600" loading="lazy" decoding="async">
-            <!-- Headshot frames: fetched on first hover or touch, then shown in a random order -->
-            <div class="portrait__reveal" aria-hidden="true"
-              data-frames="
-                /assets/images/about/headshots/headshot-01.webp,
-                /assets/images/about/headshots/headshot-02.webp,
-                /assets/images/about/headshots/headshot-03.webp,
-                /assets/images/about/headshots/headshot-04.webp,
-                /assets/images/about/headshots/headshot-05.webp,
-                /assets/images/about/headshots/headshot-06.webp,
-                /assets/images/about/headshots/headshot-07.webp,
-                /assets/images/about/headshots/headshot-08.webp,
-                /assets/images/about/headshots/headshot-09.webp,
-                /assets/images/about/headshots/headshot-10.webp,
-                /assets/images/about/headshots/headshot-11.webp,
-                /assets/images/about/headshots/headshot-12.webp,
-                /assets/images/about/headshots/headshot-13.webp,
-                /assets/images/about/headshots/headshot-14.webp,
-                /assets/images/about/headshots/headshot-15.webp,
-                /assets/images/about/headshots/headshot-16.webp,
-                /assets/images/about/headshots/headshot-17.webp,
-                /assets/images/about/headshots/headshot-18.webp,
-                /assets/images/about/headshots/headshot-19.webp,
-                /assets/images/about/headshots/headshot-20.webp,
-                /assets/images/about/headshots/headshot-21.webp,
-                /assets/images/about/headshots/headshot-22.webp,
-                /assets/images/about/headshots/headshot-23.webp,
-                /assets/images/about/headshots/headshot-24.webp
-              ">
-              <img alt="" width="480" height="480" decoding="async">
-            </div>
-          </div>
-
-          <div class="about__text">
-            <p class="about__lede">It&rsquo;s never been easier or cheaper to launch and ship, so let taste, quality and decisiveness be your unfair advantage.</p>
-            <p class="about__body">The most expensive website mistakes are made before a brief is written. Sixteen years of agency and client-side work taught me that the best outcomes come from better decisions, not more expensive projects. It&rsquo;s what I teach design students at three Universities, and what I talk about on stage at industry events.</p>
+    <!-- ===== ABOUT ===== -->
+    <section class="profile" id="about" data-theme="dark" aria-label="About Rob">
+      <div class="profile__inner">
+        <!-- Hover (or press and hold on touch) to reveal the headshots -->
+        <div class="portrait" data-portrait data-reveal="image">
+          <img class="portrait__photo" src="/assets/images/about/portrait.webp?v=5" alt="Rob Helsby" width="678" height="678" loading="lazy" decoding="async">
+          <!-- Headshot frames: fetched on first hover or touch, then shown in a random order -->
+          <div class="portrait__reveal" aria-hidden="true"
+            data-frames="
+              /assets/images/about/headshots/headshot-01.webp,
+              /assets/images/about/headshots/headshot-02.webp,
+              /assets/images/about/headshots/headshot-03.webp,
+              /assets/images/about/headshots/headshot-04.webp,
+              /assets/images/about/headshots/headshot-05.webp,
+              /assets/images/about/headshots/headshot-06.webp,
+              /assets/images/about/headshots/headshot-07.webp,
+              /assets/images/about/headshots/headshot-08.webp,
+              /assets/images/about/headshots/headshot-09.webp,
+              /assets/images/about/headshots/headshot-10.webp,
+              /assets/images/about/headshots/headshot-11.webp,
+              /assets/images/about/headshots/headshot-12.webp,
+              /assets/images/about/headshots/headshot-13.webp,
+              /assets/images/about/headshots/headshot-14.webp,
+              /assets/images/about/headshots/headshot-15.webp,
+              /assets/images/about/headshots/headshot-16.webp,
+              /assets/images/about/headshots/headshot-17.webp,
+              /assets/images/about/headshots/headshot-18.webp,
+              /assets/images/about/headshots/headshot-19.webp,
+              /assets/images/about/headshots/headshot-20.webp,
+              /assets/images/about/headshots/headshot-21.webp,
+              /assets/images/about/headshots/headshot-22.webp,
+              /assets/images/about/headshots/headshot-23.webp,
+              /assets/images/about/headshots/headshot-24.webp
+            ">
+            <img alt="" width="480" height="480" decoding="async">
           </div>
         </div>
-
-        <p class="goals__intro">My independent practice works to three goals.</p>
-        <ol class="goals">
-          <li class="goal">
-            <span class="goal__num" aria-hidden="true">01</span>
-            <span class="goal__text">Help leadership teams make <span class="goal__mark">the right call</span>, faster</span>
-          </li>
-          <li class="goal">
-            <span class="goal__num" aria-hidden="true">02</span>
-            <span class="goal__text">Make design <span class="goal__mark">an investment</span> rather than a line item</span>
-          </li>
-          <li class="goal">
-            <span class="goal__num" aria-hidden="true">03</span>
-            <span class="goal__text">Build internal capability so teams become <span class="goal__mark">independent</span></span>
-          </li>
-        </ol>
-
-        <!-- AI & workflow -->
-        <div class="workflow" aria-labelledby="workflow-title">
-          <h3 class="goals__intro" id="workflow-title">AI &amp; workflow</h3>
-          <p class="workflow__lede">AI has made it cheaper than ever to ship. It hasn&rsquo;t made it easier to know what&rsquo;s worth shipping.</p>
-          <ul class="checklist workflow__list">
-            <li>I prototype with Claude, Lovable and Vercel, so teams can test ideas in days, not weeks</li>
-            <li>I use AI to synthesise research and testing data into clear, actionable findings</li>
-            <li>I sat on an 80-person agency&rsquo;s AI Steering Group, helping teams adopt it responsibly</li>
-          </ul>
-        </div>
-
-        <!-- FAQs -->
-        <div class="faq" aria-labelledby="faq-title">
-          <h3 class="faq__title" id="faq-title">Questions</h3>
-          <div class="faq__list">
-            <details class="faq__item">
-              <summary class="faq__q">
-                <span class="faq__num" aria-hidden="true">01</span>
-                <span class="faq__text"><span class="faq__label">We&rsquo;re not sure which service we need.</span></span>
-                <span class="faq__icon" aria-hidden="true"></span>
-              </summary>
-              <div class="faq__a">
-                <p>As a rule of thumb: if you&rsquo;re without a design lead, it&rsquo;s Interim Design Leadership. If your digital programme has no senior design owner, it&rsquo;s a Fractional Design Director. If you&rsquo;re about to redesign, replatform or consolidate, start with a Decision Audit.</p>
-                <p>Still unsure? <a href="#contact">Get in touch</a> and I&rsquo;ll tell you honestly what fits.</p>
-              </div>
-            </details>
-            <details class="faq__item">
-              <summary class="faq__q">
-                <span class="faq__num" aria-hidden="true">02</span>
-                <span class="faq__text"><span class="faq__label">Won&rsquo;t a Decision Audit just give us another strategy deck?</span></span>
-                <span class="faq__icon" aria-hidden="true"></span>
-              </summary>
-              <div class="faq__a">
-                <p>No. It ends in a decision: what to do, what not to do, and what it will realistically cost and return. You get a clear recommendation you can act on and defend to your board, not a document to file.</p>
-              </div>
-            </details>
-            <details class="faq__item">
-              <summary class="faq__q">
-                <span class="faq__num" aria-hidden="true">03</span>
-                <span class="faq__text"><span class="faq__label">What is your pricing?</span></span>
-                <span class="faq__icon" aria-hidden="true"></span>
-              </summary>
-              <div class="faq__a">
-                <p>Hidden pricing is one of the most frustrating parts of finding a partner, so here&rsquo;s mine. You&rsquo;ll always know the cost before we start.</p>
-                <ul class="faq__prices">
-                  <li><span class="faq__price-name">Interim Design Leadership</span> <span class="faq__price">From &pound;600 a day.</span> For engagements of 3&ndash;6 months.</li>
-                  <li><span class="faq__price-name">Fractional Design Director</span> <span class="faq__price">From &pound;3,500 a month for one day a week.</span> Up to two days a week, with a three-month minimum.</li>
-                  <li><span class="faq__price-name">Decision Audit</span> <span class="faq__price">From &pound;6,000.</span> A fixed fee for an agreed scope, usually 2&ndash;10 days.</li>
-                </ul>
-                <p>All prices exclude VAT. Every engagement is scoped to your situation, so if you&rsquo;re not sure what fits, <a href="#contact">get in touch</a> and I&rsquo;ll give you my honest advice. Sometimes the right answer is a smaller piece of work first.</p>
-              </div>
-            </details>
-            <details class="faq__item">
-              <summary class="faq__q">
-                <span class="faq__num" aria-hidden="true">04</span>
-                <span class="faq__text"><span class="faq__label">Do you offer ongoing support or retainers?</span></span>
-                <span class="faq__icon" aria-hidden="true"></span>
-              </summary>
-              <div class="faq__a">
-                <p>Not open-ended ones. You&rsquo;ll work with me for exactly as long as you need me, and no longer. A Fractional Design Director is the one ongoing arrangement, and even then the aim is to leave your team with the tools, knowledge and confidence to manage without me.</p>
-              </div>
-            </details>
-            <details class="faq__item">
-              <summary class="faq__q">
-                <span class="faq__num" aria-hidden="true">05</span>
-                <span class="faq__text"><span class="faq__label">We&rsquo;re not based in the UK. Can we still work together?</span></span>
-                <span class="faq__icon" aria-hidden="true"></span>
-              </summary>
-              <div class="faq__a">
-                <p>Absolutely. I&rsquo;m based in the UK, but most of my work is delivered remotely. As long as you&rsquo;re happy to work in English and collaborate online, we&rsquo;re good to go.</p>
-              </div>
-            </details>
-            <details class="faq__item">
-              <summary class="faq__q">
-                <span class="faq__num" aria-hidden="true">06</span>
-                <span class="faq__text"><span class="faq__label">Do you work with startups and scale-ups?</span></span>
-                <span class="faq__icon" aria-hidden="true"></span>
-              </summary>
-              <div class="faq__a">
-                <p>Yes. The decisions you make early on set the direction for years, and they&rsquo;re far cheaper to get right now than to fix later. I can help you make those calls, define the design and experience your product and website need, and put a design system in place that scales as you grow.</p>
-                <p>I can also act as your Design Director until you&rsquo;re ready for a full-time hire, then help you find the right one. The best time to bring me in is usually from Series A onwards, when you&rsquo;re ready to invest properly in design and your team is growing faster than its processes.</p>
-              </div>
-            </details>
-            <details class="faq__item">
-              <summary class="faq__q">
-                <span class="faq__num" aria-hidden="true">07</span>
-                <span class="faq__text"><span class="faq__label">What happens when we get in touch?</span></span>
-                <span class="faq__icon" aria-hidden="true"></span>
-              </summary>
-              <div class="faq__a">
-                <p><a href="#contact">Email me</a> with what you need help with, or <a href="https://calendly.com/rob-robhelsby/30min" target="_blank" rel="noopener" data-calendly="https://calendly.com/rob-robhelsby/30min?background_color=0d100e&amp;text_color=f4f2ed&amp;primary_color=f1c8cf">book a 30-minute call</a> and we&rsquo;ll say hello properly. Before we speak, I&rsquo;ll ask for a few key details, so neither of us wastes any time.</p>
-              </div>
-            </details>
-          </div>
+        <div class="profile__text">
+          <p class="profile__lede" data-reveal="lines">It&rsquo;s never been easier or cheaper to bring ideas to life, so let taste, quality and decisiveness be your unfair advantage.</p>
+          <p class="profile__body" data-reveal="lines">I&rsquo;ve spent 16 years working across brand, product and digital design, most recently as Creative Director at Cantarus. I&rsquo;m equally comfortable growing teams and services, leading complex projects or getting hands-on with the work.</p>
+          <!-- TODO before launch: add the PDF at this path -->
+          <a class="profile__cv" data-reveal="fade" href="/assets/rob-helsby-cv.pdf" download>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11M5.500 8.750L10 13.250l4.500-4.500M1.500 18h17"/></svg>
+            <span>Download my CV</span>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- ===== CONTACT ===== -->
-    <section class="section contact" id="contact" data-theme="dark" aria-labelledby="contact-title">
-      <div class="section__inner">
-        <h2 class="section__title" id="contact-title">Get in touch</h2>
-        <p class="contact__lede">Tell me what you need and when. I&rsquo;ll respond within 24 hours.</p>
-        <!-- Click copies the address; without JavaScript it opens the mail app -->
-        <a class="contact__email" href="mailto:rob@robhelsby.com" data-copy-email="rob@robhelsby.com">rob@<wbr>robhelsby.com</a>
-        <p class="contact__hint" aria-live="polite">Click to copy</p>
-        <!-- Opens Calendly as a pop-up; without JavaScript it opens Calendly in a new tab -->
-        <a class="contact__call" href="https://calendly.com/rob-robhelsby/30min" target="_blank" rel="noopener" data-calendly="https://calendly.com/rob-robhelsby/30min?background_color=0d100e&amp;text_color=f4f2ed&amp;primary_color=f1c8cf">
-          <svg class="contact__call-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="11.5" rx="1.5"/><path d="M1.75 6.5h12.5M5 1.25v3M11 1.25v3"/></svg>
-          <span class="contact__call-label">Or book a 30-minute call</span>
-        </a>
-        <p class="contact__where">Based in Manchester, UK, and working with teams worldwide.</p>
-      </div>
+    <section class="contact" id="contact" data-theme="dark" aria-labelledby="contact-title">
+      <h2 class="contact__title" id="contact-title" data-reveal="lines">Get in touch</h2>
+      <p class="contact__lede" data-reveal="lines">Got a project to shape, a team to lead or a problem to solve?</p>
+      <!-- Click copies the address; without JavaScript it opens the mail app -->
+      <a class="contact__email" href="mailto:rob@robhelsby.com" data-copy-email="rob@robhelsby.com" data-reveal="pop"><span>rob@robhelsby.com</span></a>
+      <p class="contact__hint" aria-live="polite">Click to copy</p>
+      <!-- Opens Calendly as a pop-up; without JavaScript it opens Calendly in a new tab -->
+      <a class="contact__call" data-reveal="fade" href="https://calendly.com/rob-robhelsby/30min" target="_blank" rel="noopener" data-calendly="https://calendly.com/rob-robhelsby/30min?background_color=0d100e&amp;text_color=f4f2ed&amp;primary_color=f1c8cf">
+        <svg class="contact__call-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="11.5" rx="1.5"/><path d="M1.75 6.5h12.5M5 1.25v3M11 1.25v3"/></svg>
+        <span class="contact__call-label">Or book a 30-minute call</span>
+      </a>
     </section>
 
   </main>
