@@ -32,12 +32,12 @@
   <link rel="preload" href="/fonts/PolySans-RelaxWide.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/fonts/Bricolage-Ampersand.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/styles.css?v=2026-12-16e">
+  <link rel="stylesheet" href="/styles.css?v=2026-12-16f">
   <!-- Hero load-in: set before first paint, skipped for reduced motion -->
   <script>
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro");
   </script>
-  <script src="/script.js?v=2026-12-16e" defer></script>
+  <script src="/script.js?v=2026-12-16f" defer></script>
 
   <script type="application/ld+json">
   {
@@ -397,86 +397,76 @@
       </div>
     </section>
 
-    <!-- ===== SERVICES ===== -->
-    <section class="section services" id="services" data-theme="light" aria-labelledby="services-title">
-      <div class="section__inner">
-        <h2 class="section__title" id="services-title">What to hire me for</h2>
-        <p class="section__intro">For organisations where design matters and leadership is missing.</p>
+    <!-- ===== APPROACH ===== -->
+    <!-- data-reveal marks what animates in: pop, lines, fade, image or rule (see script.js) -->
+    <section class="hire" id="approach" data-theme="light" aria-labelledby="hire-title">
+      <h2 class="hire__title" id="hire-title" data-reveal="lines">What to hire me for</h2>
+      <p class="hire__terms" data-reveal="lines">Interim &middot; Fractional &middot; Advisory &middot; Project-based</p>
 
-        <article class="service" aria-labelledby="svc-interim">
-          <p class="service__problem">&ldquo;We&rsquo;re without a design lead, and the work can&rsquo;t wait.&rdquo;</p>
-          <h3 class="service__title" id="svc-interim">Interim Design Leadership</h3>
-          <p class="service__lede">Experienced leadership from day one, until your next hire is in place.</p>
-
-          <h4 class="service__label">You get</h4>
-          <ul class="checklist">
-            <li>Day-to-day leadership of your design team</li>
-            <li>Creative direction across live work</li>
-            <li>1:1s, team health and career development</li>
-            <li>Ownership of key projects and stakeholders</li>
-            <li>Support hiring your permanent lead</li>
-            <li>Implementation and running of Design Ops</li>
+      <article class="offer" aria-labelledby="offer-direction">
+        <div class="offer__head">
+          <p class="offer__num" data-reveal="pop" aria-hidden="true"><span>01</span></p>
+          <h3 class="offer__title" id="offer-direction" data-reveal="pop"><span>Direction</span></h3>
+          <ul class="offer__tags" data-reveal="fade" aria-label="Direction services">
+            <li>Creative Direction</li>
+            <li>Capability Building</li>
+            <li>Team Growth + Mentoring</li>
+            <li>Design Operations</li>
           </ul>
+        </div>
+        <div class="offer__image" data-reveal="image"><img src="/assets/images/approach/direction.webp" alt="Rob with his arms folded, laughing with a colleague in front of a wall of design work" width="570" height="760" loading="lazy" decoding="async"></div>
+        <div class="offer__copy" data-reveal="lines">
+          <p class="offer__lede">A good design team shouldn&rsquo;t need its Creative Director in every room.</p>
+          <p>I set the creative bar, develop people and build the capabilities that allow teams to do their best work without me.</p>
+          <p>I grew Cantarus&rsquo; design function and directed major digital programmes for the British Army and RIBA.</p>
+        </div>
+      </article>
 
-          <div class="service__foot">
-            <p class="service__term">Typically a 3&ndash;6 month engagement.</p>
-            <a class="link-cta" href="#contact">Start a conversation</a>
-          </div>
-        </article>
+      <div class="hire__rule" data-reveal="rule" aria-hidden="true"></div>
 
-        <article class="service" aria-labelledby="svc-fractional">
-          <p class="service__problem">&ldquo;Our digital programme has no senior design owner.&rdquo;</p>
-          <h3 class="service__title" id="svc-fractional">Fractional Design Director</h3>
-          <p class="service__lede">Senior design leadership without a full-time hire.</p>
-
-          <h4 class="service__label">You get</h4>
-          <ul class="checklist">
-            <li>Direction and a quality bar across your programme</li>
-            <li>A voice in digital investment decisions</li>
-            <li>Oversight of agencies and suppliers</li>
-            <li>Coaching and mentoring for your senior designers</li>
-            <li>A team that&rsquo;s stronger when I step back</li>
+      <article class="offer" aria-labelledby="offer-strategy">
+        <div class="offer__head">
+          <p class="offer__num" data-reveal="pop" aria-hidden="true"><span>02</span></p>
+          <h3 class="offer__title" id="offer-strategy" data-reveal="pop"><span>Strategy</span></h3>
+          <ul class="offer__tags" data-reveal="fade" aria-label="Strategy services">
+            <li>Brand Strategy</li>
+            <li>Service Development</li>
+            <li>Discovery + Research</li>
+            <li>Commercial Growth</li>
           </ul>
+        </div>
+        <div class="offer__image" data-reveal="image"><img src="/assets/images/approach/strategy.webp" alt="Two people talking through ideas behind a glass wall covered in sticky notes" width="670" height="893" loading="lazy" decoding="async"></div>
+        <div class="offer__copy" data-reveal="lines">
+          <p class="offer__lede">Not every problem needs a project.</p>
+          <p>Whether it&rsquo;s a brand, a product or a new service, I help organisations work out where the real opportunity lies before committing time, people and money to it.</p>
+          <p>I&rsquo;ve shaped Echodyne&rsquo;s digital strategy, RIBA&rsquo;s digital roadmap and Cantarus&rsquo; service offering.</p>
+        </div>
+      </article>
 
-          <div class="service__foot">
-            <p class="service__term">Typically 1&ndash;2 days a week, with a 3-month minimum.</p>
-            <a class="link-cta" href="#contact">Start a conversation</a>
-          </div>
-        </article>
+      <div class="hire__rule" data-reveal="rule" aria-hidden="true"></div>
 
-        <article class="service" aria-labelledby="svc-audit">
-          <p class="service__problem">&ldquo;We&rsquo;re about to redesign or replatform, and I&rsquo;m not sure it&rsquo;s the right call.&rdquo;</p>
-          <h3 class="service__title" id="svc-audit">Decision Audit</h3>
-          <p class="service__lede">Fixing your website is a major investment, and getting it wrong is the kind of call people lose jobs over. I help you understand the problem, test the options and establish what the project really needs.</p>
-
-          <h4 class="service__label">It answers</h4>
-          <ul class="checklist">
-            <li>Do we need a rebuild, or would optimisation get us there?</li>
-            <li>Are the platform, scope and partner right for us?</li>
-            <li>What will it really cost, and what&rsquo;s the risk if we get it wrong?</li>
+      <article class="offer" aria-labelledby="offer-craft">
+        <div class="offer__head">
+          <p class="offer__num" data-reveal="pop" aria-hidden="true"><span>03</span></p>
+          <h3 class="offer__title" id="offer-craft" data-reveal="pop"><span>Craft</span></h3>
+          <ul class="offer__tags" data-reveal="fade" aria-label="Craft services">
+            <li>UX/UI Design</li>
+            <li>Design Systems</li>
+            <li>AI Prototyping</li>
+            <li>Brand Identity</li>
           </ul>
-
-          <h4 class="service__label">You get</h4>
-          <ul class="checklist">
-            <li>A review of your current estate and plans</li>
-            <li>Stakeholder interviews</li>
-            <li>A one-page decision brief with a recommended option, cost and risk</li>
-            <li>A 90-day plan</li>
-          </ul>
-
-          <div class="service__foot">
-            <p class="service__term">Typically 2&ndash;10 days, with a fixed scope.</p>
-            <a class="link-cta" href="#contact">Start a conversation</a>
-          </div>
-        </article>
-
-        <p class="services__note">Not sure which fits? <a href="#contact">Get in touch</a> and I&rsquo;ll tell you honestly, even if the answer is none of them.</p>
-
-      </div>
+        </div>
+        <div class="offer__image" data-reveal="image"><img src="/assets/images/approach/craft.webp" alt="RIBA design system page showing how the logo breaks down into brand shapes" width="951" height="1265" loading="lazy" decoding="async"></div>
+        <div class="offer__copy" data-reveal="lines">
+          <p class="offer__lede">I&rsquo;m a designer. That hasn&rsquo;t changed with seniority.</p>
+          <p>I still get hands-on with creative concepts, brand identities, digital products and design systems. Knowing what good looks like and being able to make it are different things.</p>
+          <p>I&rsquo;ve designed digital commerce experiences for Lexus Europe, Frasers Group and Classic Football Shirts.</p>
+        </div>
+      </article>
     </section>
 
     <!-- ===== HOW I WORK ===== -->
-    <section class="section approach" id="approach" data-theme="light" aria-labelledby="approach-title">
+    <section class="section approach" id="about" data-theme="light" aria-labelledby="approach-title">
       <div class="section__inner">
         <h2 class="section__title" id="approach-title">How I work</h2>
 

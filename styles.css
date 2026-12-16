@@ -1073,6 +1073,174 @@ a { color: inherit; }
 }
 
 /* =========================================================
+   APPROACH (what to hire me for)
+   ========================================================= */
+.hire {
+  --ring: var(--ink);
+  padding: clamp(5rem, 3.2rem + 7.5vw, 8.5625rem) var(--pad) clamp(5rem, 3.5rem + 5vw, 7.5rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+.hire__title {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+.hire__terms {
+  margin: 1.5rem 0 clamp(3rem, 2rem + 4vw, 5rem);
+  font-size: clamp(0.75rem, 3.65vw, 1.125rem);   /* stays on one line on phones */
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+.hire__rule {
+  height: 1px;
+  margin-block: 3.75rem;
+  background: rgb(13 16 14 / 0.25);
+  transform-origin: 0 50%;
+}
+
+.offer__num {
+  margin: 0 0 0 0.25rem;        /* lines up with the stem of the big title */
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+.offer__title {
+  margin: 0.5rem 0 0;
+  font-weight: 300;
+  font-size: clamp(3rem, 2.2rem + 3.2vw, 6rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+.offer__num span,
+.offer__title span { display: block; }
+
+.offer__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.9375rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.offer__tags li {
+  padding: 0.5rem;
+  border: 1px solid rgb(13 16 14 / 0.14);
+  border-radius: 2px;
+  background: #fff;
+  font-size: 0.75rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.offer__image {
+  margin-top: 2.5rem;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.offer__image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.offer__copy {
+  margin-top: 2rem;
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+.offer__copy p { margin: 1.5em 0 0; }
+.offer__copy .offer__lede {
+  margin: 0;
+  font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+  text-wrap: balance;
+}
+.offer__lede + p { margin-top: 1.5rem; }
+
+@media (min-width: 48em) {
+  .offer {
+    display: grid;
+    grid-template-columns: 40.9% 32.55%;
+    grid-template-rows: auto 1fr;
+    justify-content: space-between;
+  }
+  .offer__head  { grid-area: 1 / 1; }
+  .offer__copy  { grid-area: 2 / 1; align-self: end; padding-top: 2rem; margin-top: 0; }
+  .offer__image { grid-area: 1 / 2 / span 2; align-self: start; margin-top: 0; }
+  .offer__image img { aspect-ratio: 401 / 532; }
+
+  /* Every other row is mirrored */
+  .offer:nth-of-type(even) { grid-template-columns: 32.55% 40.9%; }
+  .offer:nth-of-type(even) .offer__head,
+  .offer:nth-of-type(even) .offer__copy { grid-column: 2; }
+  .offer:nth-of-type(even) .offer__image { grid-column: 1; }
+}
+@media (min-width: 64em) {
+  .offer:nth-of-type(odd) .offer__tags { margin-right: -5rem; }   /* room to stay on one line */
+  .offer__title { font-size: clamp(3.375rem, 5.3125vw, 6rem); }
+  .offer__copy { font-size: clamp(1rem, 1.40625vw, 1.375rem); }
+  .offer__copy .offer__lede { font-size: clamp(1.125rem, 1.5625vw, 1.5625rem); }
+}
+
+/* ---------- Reveals: each plays once, as it scrolls into view ---------- */
+.hire.is-enhanced [data-reveal="pop"] {
+  overflow: hidden;
+  padding-block: 0.12em;        /* room for the overshoot and descenders */
+  margin-block: -0.12em;
+}
+.hire.is-enhanced .offer__title[data-reveal="pop"] { margin-top: calc(0.5rem - 0.12em); }
+.hire.is-enhanced [data-reveal="pop"] span { transform: translateY(130%); }
+/* Winds up, then springs past its mark and settles */
+.hire.is-enhanced [data-reveal="pop"].is-in span {
+  transform: none;
+  transition: transform 0.7s cubic-bezier(1, -0.5, 0, 1.35);
+}
+.hire.is-enhanced .offer__title.is-in span { transition-delay: 0.08s; }
+
+.hire.is-enhanced [data-reveal="fade"] > * { opacity: 0; }
+.hire.is-enhanced [data-reveal="fade"].is-in > * {
+  opacity: 1;
+  transition: opacity 0.7s linear calc(0.45s + var(--i, 0) * 0.12s);
+}
+
+.hire.is-enhanced [data-reveal="lines"]:not(.is-in) { opacity: 0; }
+.ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.3em;        /* keeps descenders inside the mask */
+  margin-bottom: -0.3em;
+  white-space: nowrap;
+}
+.ln > span {
+  display: inline-block;
+  animation: line-rise 1.2s cubic-bezier(0.19, 1, 0.22, 1) calc(var(--wait, 0s) + var(--l, 0) * 0.08s) both;
+}
+.offer__copy { --wait: 0.25s; }  /* lets the title land first */
+@keyframes line-rise {
+  from { opacity: 0; transform: translateY(105%); }
+}
+
+.hire.is-enhanced [data-reveal="image"] img {
+  opacity: 0;
+  transform: scale(0.8);
+  border-radius: 2px;
+}
+.hire.is-enhanced [data-reveal="image"].is-in img {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.9s cubic-bezier(0.19, 1, 0.22, 1) 0.1s, opacity 0.35s linear 0.1s;
+}
+
+.hire.is-enhanced [data-reveal="rule"]:not(.is-in) { transform: scaleX(0); }
+.hire.is-enhanced [data-reveal="rule"].is-in { transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
+
+/* =========================================================
    HOW I WORK
    ========================================================= */
 .about {

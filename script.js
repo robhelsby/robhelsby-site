@@ -442,6 +442,71 @@
   });
 
   /* ---------------------------------------------------------
+     Approach reveals - played once as each part scrolls into view.
+     Without this script, or with reduced motion, everything simply shows
+     --------------------------------------------------------- */
+  const hire = document.querySelector(".hire");
+
+  // Break plain-text paragraphs into the lines they're sitting on, animate
+  // those, then put the original text back so it can reflow and be selected
+  function riseLines(el) {
+    const blocks = el.children.length ? [...el.children] : [el];
+    let n = 0;
+    const originals = blocks.map((block) => {
+      const node = block.firstChild;
+      const text = node.textContent;
+      const lines = [];
+      const range = document.createRange();
+      let lastTop = null;
+      for (const word of text.matchAll(/\S+/g)) {
+        range.setStart(node, word.index);
+        range.setEnd(node, word.index + word[0].length);
+        const top = range.getBoundingClientRect().top;
+        if (lastTop === null || Math.abs(top - lastTop) > 4) {
+          lines.push([]);
+          lastTop = top;
+        }
+        lines[lines.length - 1].push(word[0]);
+      }
+      return { block, text, lines };
+    });
+    originals.forEach(({ block, lines }) => {
+      block.replaceChildren(...lines.flatMap((words) => {
+        const line = document.createElement("span");
+        line.className = "ln";
+        const inner = document.createElement("span");
+        inner.textContent = words.join(" ");
+        inner.style.setProperty("--l", n++);
+        line.appendChild(inner);
+        return [line, document.createTextNode(" ")];
+      }));
+    });
+    window.setTimeout(() => {
+      originals.forEach(({ block, text }) => { block.textContent = text; });
+    }, 1600 + n * 80);
+  }
+
+  if (hire && "IntersectionObserver" in window && !reduceMotion.matches) {
+    hire.classList.add("is-enhanced");
+    hire.querySelectorAll('[data-reveal="fade"]').forEach((list) =>
+      [...list.children].forEach((item, i) => item.style.setProperty("--i", i))
+    );
+    const reveal = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        reveal.unobserve(el);
+        if (el.dataset.reveal === "lines") riseLines(el);
+        el.classList.add("is-in");
+      });
+    }, { rootMargin: "0px 0px -18% 0px" });
+    // Wait for the fonts, so lines break where they'll finally sit
+    (document.fonts?.ready ?? Promise.resolve()).then(() =>
+      hire.querySelectorAll("[data-reveal]").forEach((el) => reveal.observe(el))
+    );
+  }
+
+  /* ---------------------------------------------------------
      Media carousels - drag, tap or use the pips
      --------------------------------------------------------- */
   function initCarousel(root) {

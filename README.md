@@ -91,6 +91,11 @@ The "Download my portfolio" link expects `assets/rob-helsby-portfolio.pdf`. **No
 - **To add or remove frames:** edit the `data-frames` list on `.portrait__reveal`.
 - **Speed:** in `script.js`, `FRAME_MS` (0.5 seconds per face).
 
+### Approach (What to hire me for)
+Each of Direction, Strategy and Craft is an `<article class="offer">`. Images are in `assets/images/approach/`, portrait, ideally 1200x1590 WebP.
+
+`data-reveal` sets how a part animates in: `pop` (title), `lines` (copy, line by line), `fade` (tags), `image` or `rule`. `lines` only works on plain text, so don't put links or bold inside those paragraphs.
+
 ### Portrait and testimonial photo
 - **Portrait:** `assets/images/about/portrait.webp`, 600×600. After replacing it, bump the `?v=` number on its `src` in `index.html`.
 - **Testimonial:** `assets/images/testimonials/mike-cundall.webp`, 405×405, in colour. The quotes are in the `#testimonials` section.
