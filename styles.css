@@ -198,7 +198,7 @@ a { color: inherit; }
 }
 
 /* Short laptop windows: closer together, so the logos stay clear of the nav */
-@media (min-width: 62em) and (max-height: 46em) {
+@media (min-width: 62em) and (max-height: 49em) {
   .hero__body { padding-block: 11svh 1rem; }
   .hero__intro { margin-top: 4svh; }
   .hero__actions { margin-top: 1.25rem; }
