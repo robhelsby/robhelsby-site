@@ -1106,7 +1106,6 @@ a { color: inherit; }
 
 @media (min-width: 62em) {
   .voices__title { margin-bottom: 5rem; }
-  .voice:last-child .voice__quote p { max-width: 25.5em; }   /* three lines, like its neighbours */
   .voice--lead.voice .voice__quote p { max-width: none; }
   .voices__grid {
     display: grid;
